@@ -7,9 +7,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.Optional;
 
@@ -25,6 +27,18 @@ public class QrCodeController {
         this.qrCodeService = qrCodeService;
     }
 
+    // Query parameters keep slashes and other reserved characters out of path segments.
+    @GetMapping
+    public ResponseEntity<byte[]> generateQrCode(HttpServletRequest request,
+                                               @RequestParam String tenant,
+                                               @RequestParam String user,
+                                               @RequestParam String password,
+                                               @RequestParam Optional<String> ink,
+                                               @RequestParam Optional<String> paper) {
+        return generateQrCodeWithExternalParameters(request, tenant, user, password, ink, paper);
+    }
+
+    // Retain existing path-based links for backwards compatibility.
     @RequestMapping(method = RequestMethod.GET, value = {
             // with default/fallback colors
             "/{tenant}/{user}/{password}",
