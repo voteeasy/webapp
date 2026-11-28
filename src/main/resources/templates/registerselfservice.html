@@ -57,7 +57,7 @@
                     <td><a target="_blank"
                            th:href="@{/login(tt=${param.inittenant}, uu=${param.inittenant}+'-admin', pp=${param.initapw})}">
                         <img id="BARCODE-Admin" alt="BARCODE-Admin" loading="lazy"
-                             th:src="@{/qr/{tenant}/{username}/{pw}(tenant=${param.inittenant},username=${param.inittenant}+'-admin',pw=${param.initapw})}">
+                             th:src="@{/qr(tenant=${param.inittenant},user=${param.inittenant}+'-admin',password=${param.initapw})}">
                         <i class="fas fa-sign-in-alt"></i> <span
                             th:text="#{menu.login}"></span>
                     </a>
@@ -75,7 +75,7 @@
                     <td><a target="_blank"
                            th:href="@{/login(tt=${param.inittenant}, uu=${param.inittenant}, pp=${param.initpw})}">
                         <img id="BARCODE" alt="BARCODE-Login" loading="lazy"
-                             th:src="@{/qr/{tenant}/{username}/{pw}(tenant=${param.inittenant},username=${param.inittenant},pw=${param.initpw})}">
+                             th:src="@{/qr(tenant=${param.inittenant},user=${param.inittenant},password=${param.initpw})}">
                         <i
                                 class="fas fa-sign-in-alt"></i> <span
                             th:text="#{menu.login}"></span>

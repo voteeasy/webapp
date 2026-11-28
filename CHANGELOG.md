@@ -32,8 +32,14 @@ Entries are written in British English.
 
 ### Fixed
 
+- Fixed missing self-service login QR codes when generated passwords contain
+  slashes or other reserved characters. QR image links now use encoded query
+  parameters, and the login links inside QR codes encode each credential value.
+  Existing path-based QR links remain available for backwards compatibility
+  ([E2E PR #5]).
 - Prevented the Commons Lang update from changing numeric setting validation
   behaviour and allowing values that cannot be read as integers ([PR #19]).
 
 [PR #19]: https://github.com/voteeasy/webapp/pull/19
 [Issue #21]: https://github.com/voteeasy/webapp/issues/21
+[E2E PR #5]: https://github.com/voteeasy/webapp-e2e-tests/pull/5

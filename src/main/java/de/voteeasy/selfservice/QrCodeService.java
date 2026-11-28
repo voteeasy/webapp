@@ -14,6 +14,8 @@ import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 
 @Service
@@ -87,9 +89,9 @@ public class QrCodeService {
             url.append("http://localhost:8080");
         }
 
-        url.append("/login?tt=").append(qrCodeParameter.tenant()) //
-                .append("&uu=").append(qrCodeParameter.user()) //
-                .append("&pp=").append(qrCodeParameter.password());
+        url.append("/login?tt=").append(URLEncoder.encode(qrCodeParameter.tenant(), StandardCharsets.UTF_8)) //
+                .append("&uu=").append(URLEncoder.encode(qrCodeParameter.user(), StandardCharsets.UTF_8)) //
+                .append("&pp=").append(URLEncoder.encode(qrCodeParameter.password(), StandardCharsets.UTF_8));
 
         return url.toString();
     }

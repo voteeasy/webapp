@@ -8,6 +8,10 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.net.URI;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -45,6 +49,17 @@ class QrCodeServiceTest {
         when(httpServletRequest.getLocalName()).thenReturn("reallydeployed");
         String url = qrCodeService.generateLink(httpServletRequest, new QrCodeService.QrCodeParameter("myTenant", "myUser", "myPassword", Optional.empty(), Optional.empty()));
         assertThat(url).contains("http://localhost:8080/").contains("login?").contains("myTenant").contains("myUser").contains("myPassword");
+    }
+
+    @Test
+    void loginLinkPreservesReservedCharactersAndUnicode() {
+        var parameters = new QrCodeService.QrCodeParameter("Organisation & ä", "user/name+1", "test/+&%=#? ä", Optional.empty(), Optional.empty());
+        String url = qrCodeService.generateLink(httpServletRequest, parameters);
+        String[] query = URI.create(url).getRawQuery().split("&");
+        assertThat(query).hasSize(3);
+        assertThat(Arrays.stream(query).map(value -> URLDecoder.decode(value, StandardCharsets.UTF_8)))
+                .containsExactly("tt=" + parameters.tenant(), "uu=" + parameters.user(), "pp=" + parameters.password());
+        assertThat(qrCodeService.createQrCode(httpServletRequest, parameters).getContent()).isEqualTo(url);
     }
 
     @Test
