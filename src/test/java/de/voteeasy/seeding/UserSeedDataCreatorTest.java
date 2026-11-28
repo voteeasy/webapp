@@ -63,7 +63,7 @@ class UserSeedDataCreatorTest {
     void bootstrapUserRelatedData() {
         prepareMocks(true);
         new UserSeedDataCreator().bootstrapUserRelatedData(roleRepository, userRepository, tenantRepository);
-        verify(userRepository, times(9)).save(any());
+        verify(userRepository, times(12)).save(any());
     }
 
     @Test
