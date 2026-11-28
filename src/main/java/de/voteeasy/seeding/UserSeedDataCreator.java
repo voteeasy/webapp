@@ -79,15 +79,17 @@ public class UserSeedDataCreator {
                     log.warn("Current tenant has users with TENANT_ADMIN rights.");
                     userRepository.save(User.builder().organisation(targetTenant.get()).fullName("Gongbing").userName("gongbing").passwordHash("{bcrypt}$2a$10$YaeZWIX3MAgdV0i/O5VAD.SmOiQAPeQFD00iVwecEnwe7xZ98AiaG").roles(Arrays.asList(user, admin, tenantAdmin)).build());
                     userRepository.save(User.builder().organisation(targetTenant.get()).fullName("Emil").userName("emil").passwordHash("{bcrypt}$2a$10$pX5rXeUbru0eJHnVs25KuexoelApZ2jG4YIiap8atZ7bpgROacMNO").roles(Collections.singletonList(user)).build());
+                    userRepository.save(User.builder().organisation(targetTenant.get()).fullName("Traudel").userName("traudel").passwordHash("{bcrypt}$2a$10$WCAZLREfCASHpdOvz.OKeefuQG3U1Y13Y3StuIMntRZl8xP4n23oe").roles(Collections.singletonList(user)).build());
                     userRepository.save(User.builder().organisation(targetTenant.get()).fullName("Sandmann").userName("sandmann").passwordHash("{bcrypt}$2a$10$B7NvQNookfkGTDNYFb.TfuW.6NuyLhpQN9gCSVgN65GkXjKBRgOvO").roles(Arrays.asList(user, admin, tenantAdmin)).build());
                 } else {
                     userRepository.save(User.builder().organisation(targetTenant.get()).fullName("Gongbing").userName("gongbing").passwordHash("{bcrypt}$2a$10$YaeZWIX3MAgdV0i/O5VAD.SmOiQAPeQFD00iVwecEnwe7xZ98AiaG").roles(Arrays.asList(user, admin)).build());
                     userRepository.save(User.builder().organisation(targetTenant.get()).fullName("Emil").userName("emil").passwordHash("{bcrypt}$2a$10$pX5rXeUbru0eJHnVs25KuexoelApZ2jG4YIiap8atZ7bpgROacMNO").roles(Collections.singletonList(user)).build());
+                    userRepository.save(User.builder().organisation(targetTenant.get()).fullName("Traudel").userName("traudel").passwordHash("{bcrypt}$2a$10$WCAZLREfCASHpdOvz.OKeefuQG3U1Y13Y3StuIMntRZl8xP4n23oe").roles(Collections.singletonList(user)).build());
                     userRepository.save(User.builder().organisation(targetTenant.get()).fullName("Sandmann").userName("sandmann").passwordHash("{bcrypt}$2a$10$B7NvQNookfkGTDNYFb.TfuW.6NuyLhpQN9gCSVgN65GkXjKBRgOvO").roles(Arrays.asList(user, admin)).build());
                 }
             }
 
-            for (String username : Arrays.asList("gongbing", "emil", "sandmann")) {
+            for (String username : Arrays.asList("gongbing", "emil", "sandmann", "traudel")) {
                 log.info("Tenant {} is running with bootstrapped user {}", tenant, username);
             }
         }

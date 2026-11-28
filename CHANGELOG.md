@@ -9,6 +9,7 @@ Entries are written in British English.
 
 ### Added
 
+- Added `traudel` as a bootstrapped regular user. Her name is her default password. ([Issue #24]).
 - Introduced this changelog to document notable changes.
 - Added `AGENTS.md` with project guidance, build and test commands, data-safety
   rules and coding conventions for coding agents ([Issue #21]).
@@ -42,4 +43,5 @@ Entries are written in British English.
 
 [PR #19]: https://github.com/voteeasy/webapp/pull/19
 [Issue #21]: https://github.com/voteeasy/webapp/issues/21
+[Issue #24]: https://github.com/voteeasy/webapp/issues/24
 [E2E PR #5]: https://github.com/voteeasy/webapp-e2e-tests/pull/5
