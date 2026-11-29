@@ -12,6 +12,9 @@ public interface UserTokenRepository extends JpaRepository<UserToken, UUID> {
     // COUNT: all not-already redeemed token including disabled tokens
     long countByRedeemedAtIsNullAndOrganisation(Tenant organisation);
 
+    // COUNT: enabled, unredeemed tokens available for registration
+    long countByEnabledIsTrueAndRedeemedAtIsNullAndOrganisation(Tenant organisation);
+
     // COUNT: all disabled tokens
     long countByEnabledIsFalseAndOrganisation(Tenant organisation);
 

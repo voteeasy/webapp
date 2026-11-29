@@ -167,7 +167,7 @@ public class UserTokenService {
 
     long getOpenTokenCount() {
         Optional<User> user = applicationUserService.currentlyLoggedInUser();
-        return user.map(value -> userTokenRepository.countByRedeemedAtIsNullAndOrganisation(value.getOrganisation())).orElse(0L);
+        return user.map(value -> userTokenRepository.countByEnabledIsTrueAndRedeemedAtIsNullAndOrganisation(value.getOrganisation())).orElse(0L);
     }
 
     long getDisabledTokenCount() {

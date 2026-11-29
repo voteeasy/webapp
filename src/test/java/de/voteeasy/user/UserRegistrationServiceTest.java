@@ -91,6 +91,8 @@ class UserRegistrationServiceTest {
         when(userRepository.save(any())).thenReturn(userFromDb);
 
         UserToken userToken = mock(UserToken.class);
+        when(userToken.isEnabled()).thenReturn(true);
+        when(userToken.getRedeemedAt()).thenReturn(null);
         when(userTokenRepository.findByTokenIgnoreCase(anyString())).thenReturn(Optional.of(userToken));
         when(userTokenRepository.save(any())).thenReturn(userToken);
 

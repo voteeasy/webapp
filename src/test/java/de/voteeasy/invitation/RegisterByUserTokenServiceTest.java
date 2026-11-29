@@ -47,7 +47,7 @@ class RegisterByUserTokenServiceTest {
     }
 
     @Test
-    void redeemTokenWithDisabledTenant() {
+    void redeemTokenWithEnabledTenant() {
         String token = "DEADBEAF";
         Tenant tenant = new Tenant("TestTenant");
         RegisterByUserTokenForm form = RegisterByUserTokenForm.builder().token(token).build();
