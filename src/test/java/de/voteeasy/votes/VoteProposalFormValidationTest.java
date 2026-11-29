@@ -40,6 +40,14 @@ class VoteProposalFormValidationTest {
     }
 
     @Test
+    void punctuationInAgendaAndOptionsIsAccepted() {
+        form.setName("Budget / Ausblick");
+        form.setItemOfAgenda("Top 1, Finanzbericht / Budget \\ Rückfragen");
+        form.setOptions(List.of("Ja, Zustimmung / Unterstützung \\ Rückfragen", "Nein"));
+        assertThat(validator.validate(form)).isEmpty();
+    }
+
+    @Test
     void whenOptionsIsEmpty_thenValidationErrorTriggers() {
         form.setName("valid");
         Set<ConstraintViolation<VoteProposalForm>> violations = validator.validate(form);

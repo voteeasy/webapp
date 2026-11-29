@@ -50,6 +50,22 @@ class VoteProposalMapperTests {
     }
 
     @Test
+    void preserveCommasAndSpecialCharactersInAgendaAndOptions() {
+        String agenda = "Top 1, Finanzbericht / Budget \\ Rückfragen & Ausblick";
+        List<String> options = List.of("Ja, Zustimmung / Unterstützung \\ Rückfragen & Ausblick", "Nein", "Enthaltung, keine Zustimmung");
+        VoteProposalForm input = VoteProposalForm.builder().name("Budget, nächstes Jahr")
+                .itemOfAgenda(agenda).options(options).build();
+        VoteProposal entity = VoteProposalFormMapper.toEntity(input);
+        assertThat(entity.getItemOfAgenda()).isEqualTo(agenda);
+        assertThat(entity.getName()).isEqualTo(input.getName());
+        assertThat(entity.getOptions().stream().map(Option::getName).toList())
+                .asInstanceOf(InstanceOfAssertFactories.LIST).hasSameElementsAs(options);
+        VoteProposalForm output = VoteProposalFormMapper.toForm(entity);
+        assertThat(output.getItemOfAgenda()).isEqualTo(agenda);
+        assertThat(output.getOptions()).asInstanceOf(InstanceOfAssertFactories.LIST).hasSameElementsAs(options);
+    }
+
+    @Test
     void ensureValidationWorks() {
         VoteProposalForm invalidForm = new VoteProposalForm();
         invalidForm.setName(null);

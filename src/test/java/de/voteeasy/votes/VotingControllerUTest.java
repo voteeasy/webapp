@@ -7,6 +7,11 @@ import de.voteeasy.participation.ParticipationService;
 import de.voteeasy.serviceresult.ServiceResult;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.beans.MutablePropertyValues;
+import org.springframework.format.support.DefaultFormattingConversionService;
+import org.springframework.web.bind.WebDataBinder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -20,6 +25,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap;
 import org.springframework.web.servlet.view.RedirectView;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -48,6 +54,20 @@ class VotingControllerUTest {
 
     @Mock
     private BindingResult bindingResult;
+
+    @ParameterizedTest
+    @ValueSource(ints = {1, 2})
+    void voteBindingPreservesPunctuationInCompleteOptionValues(int count) {
+        List<String> choices = List.of("Ja, Zustimmung / Unterstützung \\ Rückfragen & Ausblick", "Enthaltung, keine Zustimmung").subList(0, count);
+        VoteForm form = new VoteForm();
+        WebDataBinder binder = new WebDataBinder(form, "vote");
+        binder.setConversionService(new DefaultFormattingConversionService());
+        votingController.preserveSelectedOptionNames(binder);
+        Object values = count == 1 ? choices.get(0) : choices.toArray(String[]::new);
+        binder.bind(new MutablePropertyValues().add("selectedOptions", values));
+        assertThat(binder.getBindingResult().hasErrors()).isFalse();
+        assertThat(form.getSelectedOptions()).containsExactlyElementsOf(choices);
+    }
 
     @Test
     void checkWiring() {

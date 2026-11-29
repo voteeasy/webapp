@@ -9,12 +9,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 class VoteProposalFormMapperTest {
 
     @Test
-    void toEntityRemovesSpecialCharactersInVoteProposalOptions() {
-        VoteProposalForm form = VoteProposalForm.builder().options(List.of("A;B", "C,D")).build();
-        final VoteProposal toEntity = VoteProposalFormMapper.toEntity(form);
-        assertThat(toEntity).isNotNull();
-        for (Option o : toEntity.getOptions()) {
-            assertThat(o.getName()).doesNotContain("C,D");
-        }
+    void toEntityPreservesPunctuationAndStillTrimsOptions() {
+        VoteProposalForm form = VoteProposalForm.builder().options(List.of(" A;B ", "C,D", "E/F", "G\\H", " ")).build();
+        final VoteProposal entity = VoteProposalFormMapper.toEntity(form);
+        assertThat(entity).isNotNull();
+        assertThat(entity.getOptions()).extracting(Option::getName)
+                .containsExactlyInAnyOrder("A;B", "C,D", "E/F", "G\\H");
     }
 }
