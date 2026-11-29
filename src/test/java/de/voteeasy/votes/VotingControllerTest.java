@@ -9,6 +9,9 @@ import de.voteeasy.serviceresult.ServiceResult;
 import de.voteeasy.tenant.Tenant;
 import org.assertj.core.util.Sets;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -157,6 +160,31 @@ class VotingControllerTest extends AbstractIT {
         )
                 // .andDo(print())
                 .andExpect(status().is3xxRedirection()).andExpect(view().name("redirect:/gatherings/participate/" + gatheringId));
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {1, 2})
+    @WithMockUser(username = "user", roles = {"USER", "ADMIN"})
+    void selectedOptionsWithCommasAreNotSplitDuringFormBinding(int count) throws Exception {
+        UUID meetingId = UUID.randomUUID();
+        Gathering gathering = new Gathering("Comma meeting", new Tenant());
+        gathering.setId(meetingId);
+        UUID proposalId = UUID.randomUUID();
+        VoteProposal proposal = VoteProposal.builder().id(proposalId).gathering(gathering).build();
+        Participation participation = new Participation();
+        participation.setEvent(gathering);
+        when(voteService.getVoteProposalByIdWithTenantCheck(proposalId)).thenReturn(Optional.of(proposal));
+        when(participationService.getCurrentParticipation()).thenReturn(Optional.of(participation));
+        when(voteService.performVote(any())).thenReturn(ServiceResult.builder().status(HttpStatus.OK).build());
+        List<String> choices = List.of("Ja, Zustimmung / Unterstützung \\ Rückfragen & Ausblick", "Enthaltung, keine Zustimmung").subList(0, count);
+        mvc.perform(post("/votings/vote/dovote").with(csrf())
+                        .param("voteProposalId", proposalId.toString())
+                        .param("selectedOptions", choices.toArray(String[]::new)))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/votings/proposals/" + meetingId));
+        ArgumentCaptor<VoteForm> form = ArgumentCaptor.forClass(VoteForm.class);
+        verify(voteService).performVote(form.capture());
+        assertThat(form.getValue().getSelectedOptions()).containsExactlyElementsOf(choices);
     }
 
     @Test

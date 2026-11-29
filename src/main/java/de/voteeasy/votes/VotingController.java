@@ -8,6 +8,7 @@ import de.voteeasy.serviceresult.ServiceResult;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.propertyeditors.CustomCollectionEditor;
 import org.springframework.http.HttpStatus;
 import org.springframework.lang.NonNull;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -15,7 +16,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.ui.ModelMap;
 import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.InitBinder;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -26,6 +29,7 @@ import org.springframework.web.servlet.view.RedirectView;
 
 import jakarta.validation.Valid;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 @Controller
@@ -50,6 +54,12 @@ public class VotingController {
         this.votingService = votingService;
         this.voteService = voteService;
         this.participationService = participationService;
+    }
+
+    @InitBinder("vote")
+    public void preserveSelectedOptionNames(WebDataBinder binder) {
+        // Each radio/checkbox value is one complete option, even when it contains commas.
+        binder.registerCustomEditor(Set.class, "selectedOptions", new CustomCollectionEditor(Set.class));
     }
 
     @GetMapping("/proposals/{id}")

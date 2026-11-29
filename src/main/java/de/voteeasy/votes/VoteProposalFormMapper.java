@@ -1,7 +1,6 @@
 package de.voteeasy.votes;
 
 import org.apache.commons.collections4.list.TreeList;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.lang.NonNull;
 import org.springframework.validation.annotation.Validated;
 
@@ -21,8 +20,7 @@ public final class VoteProposalFormMapper {
             fromForm.getOptions().forEach(name -> {
                 String trimmed = name.trim();
                 if (!trimmed.isEmpty()) {
-                    // workaround to prevent filter error as name is used as reference in views
-                    options.add(new Option(removeSpecialChars(trimmed)));
+                    options.add(new Option(trimmed));
                 }
             });
             voteProposalBuilder.options(options);
@@ -34,13 +32,6 @@ public final class VoteProposalFormMapper {
         voteProposalBuilder.isAdminAllowedToVote(fromForm.isAdminAllowedToVote());
 
         return voteProposalBuilder.build();
-    }
-
-    private static String removeSpecialChars(String trimmed) {
-        if (StringUtils.isNotEmpty(trimmed)) {
-            return trimmed.replaceAll(",", "");
-        }
-        return trimmed;
     }
 
     static VoteProposalForm toForm(@NonNull VoteProposal fromDatabase) {

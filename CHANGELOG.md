@@ -38,6 +38,10 @@ Entries are written in British English.
 
 ### Fixed
 
+- Preserved commas in voting option names instead of silently removing them, and
+  prevented comma-containing selections from being split into separate options
+  during form submission. Regression tests cover commas, slashes, backslashes
+  and HTML-sensitive characters in agenda items and options ([Issue #30]).
 - Fixed login failures when usernames or organisation names contain `13`.
   Internal login encoding now uses a shared Unicode line separator rather than
   the decimal value of a Unicode character category; inputs containing the
@@ -61,4 +65,5 @@ Entries are written in British English.
 [Issue #24]: https://github.com/voteeasy/webapp/issues/24
 [Issue #26]: https://github.com/voteeasy/webapp/issues/26
 [Issue #28]: https://github.com/voteeasy/webapp/issues/28
+[Issue #30]: https://github.com/voteeasy/webapp/issues/30
 [E2E PR #5]: https://github.com/voteeasy/webapp-e2e-tests/pull/5
