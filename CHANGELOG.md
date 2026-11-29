@@ -9,6 +9,7 @@ Entries are written in British English.
 
 ### Added
 
+- Added `traudel` as a bootstrapped regular user. Her name is her default password. ([Issue #24]).
 - Introduced this changelog to document notable changes.
 - Added `AGENTS.md` with project guidance, build and test commands, data-safety
   rules and coding conventions for coding agents ([Issue #21]).
@@ -19,6 +20,11 @@ Entries are written in British English.
 
 ### Changed
 
+- Centralised the example organisation, account and role definitions in
+  `SeedTenant`, `SeedUser` and `SeedRole` enums. Profile and user bootstrap share
+  the role definitions, and account creation uses a single loop, preserving
+  existing password hashes, role combinations, disabled organisations and the
+  rule that existing example accounts are not reseeded ([Issue #24]).
 - Updated Apache Commons Lang from 3.20.0 to 3.22.0 ([PR #19]).
 - Replaced wildcard imports throughout the Java sources and tests with explicit
   imports, and migrated the remaining JUnit assertions to AssertJ ([PR #19]).
@@ -42,4 +48,5 @@ Entries are written in British English.
 
 [PR #19]: https://github.com/voteeasy/webapp/pull/19
 [Issue #21]: https://github.com/voteeasy/webapp/issues/21
+[Issue #24]: https://github.com/voteeasy/webapp/issues/24
 [E2E PR #5]: https://github.com/voteeasy/webapp-e2e-tests/pull/5
