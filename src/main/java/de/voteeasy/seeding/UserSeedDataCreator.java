@@ -4,96 +4,87 @@ import de.voteeasy.tenant.Tenant;
 import de.voteeasy.tenant.TenantRepository;
 import de.voteeasy.user.Role;
 import de.voteeasy.user.RoleRepository;
-import de.voteeasy.user.RoleService;
 import de.voteeasy.user.User;
 import de.voteeasy.user.UserRepository;
+import jakarta.validation.constraints.NotNull;
 import lombok.extern.slf4j.Slf4j;
 
-import jakarta.validation.constraints.NotNull;
 import java.util.Arrays;
-import java.util.Collections;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 
-@SuppressWarnings("OptionalGetWithoutIsPresent")
 @Slf4j
 public class UserSeedDataCreator {
-    public static final String VOTE_EASY = "VoteEasy";
-    static final List<String> TENANTS = List.of("Gartenverein", "Partei", VOTE_EASY);
-
-    private static Optional<Role> get(String roleName, RoleRepository roleRepository) {
-        return roleRepository.findByName(RoleService.ROLE_PREFIX + roleName);
-    }
+    /**
+     * Retain name of the org for gathering seeding and tenant protection.
+     */
+    public static final String VOTE_EASY = SeedTenant.VOTE_EASY.getTenantName();
+    static final List<String> TENANTS = Arrays.stream(SeedTenant.values()).map(SeedTenant::getTenantName).toList();
 
     private static void prepareTenantData(TenantRepository tenantRepository) {
         log.info("Bootstrapping TENANT data ....");
-
-        for (String name : TENANTS) {
+        for (SeedTenant definition : SeedTenant.values()) {
+            String name = definition.getTenantName();
             if (tenantRepository.findByName(name).isPresent()) {
                 log.info("Tenant {} already exists, will skip tenant seeding for it.", name);
                 continue;
             }
-
-            if (name.equalsIgnoreCase("gartenverein")) {
-                Tenant t = new Tenant(name);
-                t.setEnabled(false);
-                tenantRepository.save(t);
+            Tenant tenant = new Tenant(name);
+            tenant.setEnabled(definition.isEnabled());
+            tenantRepository.save(tenant);
+            if (!definition.isEnabled()) {
                 log.warn("Tenant {} is disabled and no user will be allowed to login.", name);
-            } else {
-                tenantRepository.save(new Tenant(name));
             }
         }
-
         log.info("TENANT - Bootstrapping finished with {} tenants", tenantRepository.count());
     }
 
     public void bootstrapUserRelatedData(@NotNull RoleRepository roleRepository, @NotNull UserRepository userRepository, @NotNull TenantRepository tenantRepository) {
         log.info("Bootstrapping USER data ....");
-
         prepareTenantData(tenantRepository);
 
-        for (String tenant : TENANTS) {
-            Optional<Tenant> targetTenant = tenantRepository.findByName(tenant);
+        for (SeedTenant definition : SeedTenant.values()) {
+            String name = definition.getTenantName();
+            Optional<Tenant> targetTenant = tenantRepository.findByName(name);
             if (targetTenant.isEmpty()) {
-                log.error("Tenant {} not found - will shutdown immediately.", tenant);
+                log.error("Tenant {} not found - will shutdown immediately.", name);
                 System.exit(-1);
+                return;
             }
-
-            Role user = null;
-            Role admin = null;
-            Role tenantAdmin = null;
+            Tenant tenant = targetTenant.orElseThrow();
+            EnumMap<SeedRole, Role> roles = new EnumMap<>(SeedRole.class);
             try {
-                user = get("USER", roleRepository).get();
-                admin = get("ADMIN", roleRepository).get();
-                tenantAdmin = get("TENANT_ADMIN", roleRepository).get();
+                for (SeedRole role : SeedRole.values()) {
+                    roles.put(role, roleRepository.findByName(role.getAuthority()).orElseThrow());
+                }
             } catch (NoSuchElementException e) {
                 log.error("One of the expected roles does not exist. Will stop the application now.", e);
                 System.exit(-1);
+                return;
             }
 
-            if (userRepository.getByUserInTenant("gongbing", targetTenant.get()).isEmpty()) {
+            // Preserve the existing all-or-nothing gate; do not alter accounts on later starts.
+            if (userRepository.getByUserInTenant(SeedUser.GONGBING.getUsername(), tenant).isEmpty()) {
                 log.info("Bootstrapping example users");
-
-                if (VOTE_EASY.equals(tenant)) {
+                if (definition.isSuperAdmin()) {
                     log.warn("Current tenant has users with TENANT_ADMIN rights.");
-                    userRepository.save(User.builder().organisation(targetTenant.get()).fullName("Gongbing").userName("gongbing").passwordHash("{bcrypt}$2a$10$YaeZWIX3MAgdV0i/O5VAD.SmOiQAPeQFD00iVwecEnwe7xZ98AiaG").roles(Arrays.asList(user, admin, tenantAdmin)).build());
-                    userRepository.save(User.builder().organisation(targetTenant.get()).fullName("Emil").userName("emil").passwordHash("{bcrypt}$2a$10$pX5rXeUbru0eJHnVs25KuexoelApZ2jG4YIiap8atZ7bpgROacMNO").roles(Collections.singletonList(user)).build());
-                    userRepository.save(User.builder().organisation(targetTenant.get()).fullName("Traudel").userName("traudel").passwordHash("{bcrypt}$2a$10$WCAZLREfCASHpdOvz.OKeefuQG3U1Y13Y3StuIMntRZl8xP4n23oe").roles(Collections.singletonList(user)).build());
-                    userRepository.save(User.builder().organisation(targetTenant.get()).fullName("Sandmann").userName("sandmann").passwordHash("{bcrypt}$2a$10$B7NvQNookfkGTDNYFb.TfuW.6NuyLhpQN9gCSVgN65GkXjKBRgOvO").roles(Arrays.asList(user, admin, tenantAdmin)).build());
-                } else {
-                    userRepository.save(User.builder().organisation(targetTenant.get()).fullName("Gongbing").userName("gongbing").passwordHash("{bcrypt}$2a$10$YaeZWIX3MAgdV0i/O5VAD.SmOiQAPeQFD00iVwecEnwe7xZ98AiaG").roles(Arrays.asList(user, admin)).build());
-                    userRepository.save(User.builder().organisation(targetTenant.get()).fullName("Emil").userName("emil").passwordHash("{bcrypt}$2a$10$pX5rXeUbru0eJHnVs25KuexoelApZ2jG4YIiap8atZ7bpgROacMNO").roles(Collections.singletonList(user)).build());
-                    userRepository.save(User.builder().organisation(targetTenant.get()).fullName("Traudel").userName("traudel").passwordHash("{bcrypt}$2a$10$WCAZLREfCASHpdOvz.OKeefuQG3U1Y13Y3StuIMntRZl8xP4n23oe").roles(Collections.singletonList(user)).build());
-                    userRepository.save(User.builder().organisation(targetTenant.get()).fullName("Sandmann").userName("sandmann").passwordHash("{bcrypt}$2a$10$B7NvQNookfkGTDNYFb.TfuW.6NuyLhpQN9gCSVgN65GkXjKBRgOvO").roles(Arrays.asList(user, admin)).build());
+                }
+                for (SeedUser account : SeedUser.values()) {
+                    userRepository.save(User.builder()
+                            .organisation(tenant)
+                            .fullName(account.getDisplayName())
+                            .userName(account.getUsername())
+                            .passwordHash(account.getPasswordHash())
+                            .roles(account.rolesFor(definition).stream().map(roles::get).toList())
+                            .build());
                 }
             }
-
-            for (String username : Arrays.asList("gongbing", "emil", "sandmann", "traudel")) {
-                log.info("Tenant {} is running with bootstrapped user {}", tenant, username);
+            for (SeedUser account : SeedUser.values()) {
+                log.info("Tenant {} is running with bootstrapped user {}", name, account.getUsername());
             }
         }
         log.info("USER - Bootstrapping finished");
     }
-
 }
