@@ -312,17 +312,18 @@ class UserTokenServiceTest {
     @Test
     void getOpenTokenCountWithoutUser() {
         assertThat(userTokenService.getOpenTokenCount()).isEqualTo(0L);
-        verify(userTokenRepository, never()).countByRedeemedAtIsNullAndOrganisation(any());
+        verify(userTokenRepository, never()).countByEnabledIsTrueAndRedeemedAtIsNullAndOrganisation(any());
     }
 
     @Test
     void getOpenTokenCount() {
         long expectedCount = 47L;
         when(applicationUserService.currentlyLoggedInUser()).thenReturn(Optional.of(USER));
-        when(userTokenRepository.countByRedeemedAtIsNullAndOrganisation(eq(TENANT))).thenReturn(expectedCount);
+        when(userTokenRepository.countByEnabledIsTrueAndRedeemedAtIsNullAndOrganisation(eq(TENANT))).thenReturn(expectedCount);
 
         assertThat(userTokenService.getOpenTokenCount()).isEqualTo(47L);
-        verify(userTokenRepository).countByRedeemedAtIsNullAndOrganisation(any());
+        verify(userTokenRepository).countByEnabledIsTrueAndRedeemedAtIsNullAndOrganisation(eq(TENANT));
+        verify(userTokenRepository, never()).countByRedeemedAtIsNullAndOrganisation(any());
     }
 
     @Test

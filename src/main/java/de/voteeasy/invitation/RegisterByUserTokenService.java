@@ -41,10 +41,10 @@ public class RegisterByUserTokenService {
             return ERROR;
         }
 
-        // 2.and only allow redemption if tenant is enabled and token exists
+        // 2. Only active, unredeemed tokens in an enabled organisation may be used.
         Optional<UserToken> userToken = getToken(token.trim());
-        if (userToken.isEmpty()) {
-            log.info("Token '{}' cannot be redeemed as tenant is disabled or token itself unknown.", token);
+        if (userToken.isEmpty() || !userToken.get().isEnabled() || userToken.get().getRedeemedAt() != null) {
+            log.info("Token '{}' cannot be redeemed as the organisation or token is disabled, unknown or already redeemed.", token);
             return ERROR;
         }
 

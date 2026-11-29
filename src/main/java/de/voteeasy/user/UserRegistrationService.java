@@ -86,8 +86,8 @@ public class UserRegistrationService {
     private Optional<UserToken> redeemToken(String token) {
         // 4.set token to redeemed and save
         Optional<UserToken> t = userTokenRepository.findByTokenIgnoreCase(token);
-        if (t.isEmpty()) {
-            log.error("Unable to set redemption date on given token '{}'", token);
+        if (t.isEmpty() || !t.get().isEnabled() || t.get().getRedeemedAt() != null) {
+            log.warn("Cannot redeem unknown, disabled or already redeemed token '{}'", token);
             return Optional.empty();
         }
 

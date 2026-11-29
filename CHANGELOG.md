@@ -38,6 +38,12 @@ Entries are written in British English.
 
 ### Fixed
 
+- Prevented disabled or already redeemed invitation tokens from creating user
+  accounts, including direct calls to the user registration service. Reactivated,
+  unused tokens remain redeemable once ([Issue #26]).
+- Corrected the invitation overview's usable-token count to exclude disabled and
+  redeemed tokens while preserving the general administrative open-token count
+  ([Issue #26]).
 - Fixed missing self-service login QR codes when generated passwords contain
   slashes or other reserved characters. QR image links now use encoded query
   parameters, and the login links inside QR codes encode each credential value.
@@ -49,4 +55,5 @@ Entries are written in British English.
 [PR #19]: https://github.com/voteeasy/webapp/pull/19
 [Issue #21]: https://github.com/voteeasy/webapp/issues/21
 [Issue #24]: https://github.com/voteeasy/webapp/issues/24
+[Issue #26]: https://github.com/voteeasy/webapp/issues/26
 [E2E PR #5]: https://github.com/voteeasy/webapp-e2e-tests/pull/5
