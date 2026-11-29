@@ -14,6 +14,8 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import static de.voteeasy.login.LoginTenantAuthenticationFilter.USER_TENANT_SEPARATOR;
+
 @Configuration
 @Slf4j
 public class CustomUserDetailsServiceConfig {
@@ -22,8 +24,8 @@ public class CustomUserDetailsServiceConfig {
     @Transactional(readOnly = true)
     public UserDetailsService voteEasyUserDetailsService(final UserRepository userRepository) {
         return username -> {
-            String[] usernameTenant = StringUtils.split(username, String.valueOf(Character.LINE_SEPARATOR));
-            if (usernameTenant == null || usernameTenant.length != 2) {
+            String[] usernameTenant = StringUtils.split(username, USER_TENANT_SEPARATOR);
+            if (usernameTenant == null || usernameTenant.length != 2 || usernameTenant[1].contains(USER_TENANT_SEPARATOR)) {
                 log.info("LOGIN ATTEMPT: Wrong parameter count transferred");
                 throw new UsernameNotFoundException("Wrong parameters sent during login, tenant, username and password need to be sent.");
             }
