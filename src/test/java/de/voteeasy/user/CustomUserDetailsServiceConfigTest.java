@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -15,6 +16,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -23,6 +25,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -99,6 +103,27 @@ public class CustomUserDetailsServiceConfigTest {
         assertThat(applicationUser.getTenant()).isEqualTo(UserTenant.builder().tenantId(tenantId).tenantName(TENANTNAME).build());
         assertThat(applicationUser.getPassword()).isEqualTo(PASSWORD);
         assertThat(applicationUser.getAuthorities()).hasSize(1);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"user13, tenant", "user, tenant13", "user1313, tenant1313", "isolationb1795978024131-admin, isolationb1795978024131"})
+    void numericThirteenInNamesDoesNotCorruptLogin(String username, String tenantName) {
+        Tenant tenant = new Tenant(tenantName);
+        tenant.setId(UUID.randomUUID());
+        User user = User.builder().userName(username).organisation(tenant)
+                .roles(List.of(new Role("ROLE_USER"))).passwordHash(PASSWORD).build();
+        when(userRepository.getForLogin(username, tenantName)).thenReturn(Optional.of(user));
+        UserDetails details = userDetailsService.loadUserByUsername(toUserNameWithTenant(username, tenantName));
+        assertThat(details.getUsername()).isEqualTo(username);
+        assertThat(((ApplicationUser) details).getTenant().getTenantName()).isEqualTo(tenantName);
+        verify(userRepository).getForLogin(username, tenantName);
+    }
+
+    @Test
+    void multipleSeparatorsAreRejectedBeforeRepositoryLookup() {
+        assertThatThrownBy(() -> userDetailsService.loadUserByUsername("user\u2028tenant\u2028extra"))
+                .isInstanceOf(UsernameNotFoundException.class);
+        verifyNoInteractions(userRepository);
     }
 
     @Test

@@ -38,6 +38,10 @@ Entries are written in British English.
 
 ### Fixed
 
+- Fixed login failures when usernames or organisation names contain `13`.
+  Internal login encoding now uses a shared Unicode line separator rather than
+  the decimal value of a Unicode character category; inputs containing the
+  reserved separator and malformed encoded identities are rejected ([Issue #28]).
 - Prevented disabled or already redeemed invitation tokens from creating user
   accounts, including direct calls to the user registration service. Reactivated,
   unused tokens remain redeemable once ([Issue #26]).
@@ -56,4 +60,5 @@ Entries are written in British English.
 [Issue #21]: https://github.com/voteeasy/webapp/issues/21
 [Issue #24]: https://github.com/voteeasy/webapp/issues/24
 [Issue #26]: https://github.com/voteeasy/webapp/issues/26
+[Issue #28]: https://github.com/voteeasy/webapp/issues/28
 [E2E PR #5]: https://github.com/voteeasy/webapp-e2e-tests/pull/5

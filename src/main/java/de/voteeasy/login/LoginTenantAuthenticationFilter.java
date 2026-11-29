@@ -5,6 +5,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.lang.Nullable;
 import org.springframework.security.authentication.AuthenticationServiceException;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
@@ -15,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 public class LoginTenantAuthenticationFilter extends UsernamePasswordAuthenticationFilter {
     public static final String FORM_FIELD_TENANT = "organisation";
     private static final String ORDER_OF_PARAMS = "%s%s%s";
-    private static final String DELIMITER = String.valueOf(Character.LINE_SEPARATOR);
+    public static final String USER_TENANT_SEPARATOR = "\u2028";
 
     // for testing and consistent usage
     public static String toUserNameWithTenant(@Nullable String userName, @Nullable String tenantName) {
@@ -26,7 +27,10 @@ public class LoginTenantAuthenticationFilter extends UsernamePasswordAuthenticat
             tenantName = "";
         }
 
-        return String.format(ORDER_OF_PARAMS, userName.trim().toLowerCase(), DELIMITER, tenantName.trim().toLowerCase());
+        if (userName.contains(USER_TENANT_SEPARATOR) || tenantName.contains(USER_TENANT_SEPARATOR)) {
+            throw new BadCredentialsException("Username and organisation must not contain the reserved login separator.");
+        }
+        return String.format(ORDER_OF_PARAMS, userName.trim().toLowerCase(), USER_TENANT_SEPARATOR, tenantName.trim().toLowerCase());
     }
 
     @Override
