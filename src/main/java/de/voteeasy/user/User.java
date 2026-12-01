@@ -10,7 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import lombok.AccessLevel;
@@ -67,8 +67,8 @@ public class User implements Serializable, Comparable<User> {
     private Collection<Role> roles = new HashSet<>();
 
     // explicitly set to eager to avoid no session errors
-    @OneToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "tenant_name")
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+    @JoinColumn(name = "tenant_name", nullable = false)
     private Tenant organisation;
 
     public User() {

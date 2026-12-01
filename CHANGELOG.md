@@ -9,6 +9,11 @@ Entries are written in British English.
 
 ### Added
 
+- Added PostgreSQL-backed HTTP integration regressions for voting before the
+  start, voting from an existing session after organisation deactivation, and
+  cross-organisation proposal disclosure, deletion and state changes. Separate
+  checks confirm that the voting link is only rendered while voting is open and
+  that authorised participants and administrators retain access ([Issue #37]).
 - Added `traudel` as a bootstrapped regular user. Her name is her default password. ([Issue #24]).
 - Introduced this changelog to document notable changes.
 - Added `AGENTS.md` with project guidance, build and test commands, data-safety
@@ -36,8 +41,26 @@ Entries are written in British English.
   exponential notation, `NaN`, infinity, whitespace and out-of-range values are
   rejected. `ALPHANUMERIC` and `UUID` validation remain unchanged ([PR #19]).
 
+### Security
+
+- Reject votes before voting on a proposal has started or after it has closed,
+  and reject votes from existing sessions when their organisation has been
+  deactivated. The same state checks also prevent unavailable voting forms from
+  being served through direct URLs ([Issue #37]).
+- Enforce organisation ownership when looking up proposals, preventing foreign
+  administrators from viewing voting details, deleting proposals or changing
+  their voting state ([Issue #37]).
+
 ### Fixed
 
+- Corrected ten entity relationships from one-to-one to many-to-one so an
+  organisation can have multiple users, meetings, invitations and settings;
+  users can create multiple meetings and settings, participate repeatedly and
+  vote on multiple proposals; meetings and proposals can have multiple
+  participants and votes. Each user still belongs to exactly one organisation,
+  and usernames remain unique within that organisation. The mappings now agree
+  with the existing Liquibase schema; no database migration is required
+  ([Issue #37]).
 - Preserved commas in voting option names instead of silently removing them, and
   prevented comma-containing selections from being split into separate options
   during form submission. Regression tests cover commas, slashes, backslashes
@@ -66,4 +89,5 @@ Entries are written in British English.
 [Issue #26]: https://github.com/voteeasy/webapp/issues/26
 [Issue #28]: https://github.com/voteeasy/webapp/issues/28
 [Issue #30]: https://github.com/voteeasy/webapp/issues/30
+[Issue #37]: https://github.com/voteeasy/webapp/issues/37
 [E2E PR #5]: https://github.com/voteeasy/webapp-e2e-tests/pull/5

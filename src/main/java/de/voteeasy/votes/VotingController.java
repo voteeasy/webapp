@@ -154,6 +154,12 @@ public class VotingController {
             return new ModelAndView("redirect:/gatherings/");
         }
 
+        Optional<String> restriction = voteService.getVotingRestriction(voteProposal.get());
+        if (restriction.isPresent()) {
+            redirectAttributes.addFlashAttribute(FLASH_MESSAGE, restriction.get());
+            return new ModelAndView("redirect:/gatherings/");
+        }
+
         final Optional<Participation> participation = participationService.getCurrentParticipation();
         if (participation.isEmpty() || !participation.get().getEvent().equals(voteProposal.get().getGathering())) {
             redirectAttributes.addFlashAttribute(FLASH_MESSAGE, "votes.need.participation");
@@ -171,6 +177,15 @@ public class VotingController {
     @PostMapping(value = "/vote/dovote")
     public String doVote(@Valid @ModelAttribute("vote") final VoteForm vote, final BindingResult result, Model model, RedirectAttributes redirectAttributes) {
         Optional<VoteProposal> voteProposal = voteService.getVoteProposalByIdWithTenantCheck(vote.getVoteProposalId());
+        if (voteProposal.isEmpty()) {
+            redirectAttributes.addFlashAttribute(FLASH_MESSAGE, "error.unknownId");
+            return "redirect:/gatherings/";
+        }
+        Optional<String> restriction = voteService.getVotingRestriction(voteProposal.get());
+        if (restriction.isPresent()) {
+            redirectAttributes.addFlashAttribute(FLASH_MESSAGE, restriction.get());
+            return "redirect:/gatherings/";
+        }
         if (result.hasErrors()) {
             // we need to add these attributes as they are not present within above form itself
             if (voteProposal.isPresent()) {

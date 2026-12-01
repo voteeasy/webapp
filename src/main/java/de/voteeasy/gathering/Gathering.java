@@ -11,7 +11,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OrderBy;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
@@ -38,7 +38,7 @@ public class Gathering implements Serializable, Comparable<Gathering> {
     private UUID id;
 
     // explicitly set to eager to avoid no session errors
-    @OneToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.EAGER)
     private User startedBy;
 
     @Column
@@ -54,7 +54,7 @@ public class Gathering implements Serializable, Comparable<Gathering> {
     private Set<VoteProposal> voteProposals = new TreeSet<>();
 
     // explicitly set to eager to avoid no session errors
-    @OneToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.EAGER)
     private Tenant organisation;
 
     public Gathering() {

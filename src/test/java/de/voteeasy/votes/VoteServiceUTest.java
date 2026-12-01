@@ -7,8 +7,11 @@ import de.voteeasy.tenant.Tenant;
 import de.voteeasy.user.ApplicationUserService;
 import de.voteeasy.user.User;
 import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -40,6 +43,18 @@ import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class VoteServiceUTest {
+    private final Tenant tenant = new Tenant("Voting test organisation");
+
+    @AfterEach
+    void clearSecurityContext() {
+        SecurityContextHolder.clearContext();
+    }
+
+    private VoteProposal testProposal(UUID id) {
+        return VoteProposal.builder().id(id).startedAt(0L)
+                .gathering(new Gathering("Voting test meeting", tenant)).build();
+    }
+
     @Mock
     private VoteRepository voteRepository;
     @Mock
@@ -94,6 +109,38 @@ class VoteServiceUTest {
         assertThat(result.getMessageKey()).isEqualTo("vote.deletion.forbidden");
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"notStarted", "future", "closed", "disabled"})
+    void votingRestrictionsAreEnforcedByTheServiceWithoutControllerChecks(String state) {
+        UUID id = UUID.randomUUID();
+        VoteProposal proposal = testProposal(id);
+        String expectedKey;
+        switch (state) {
+            case "notStarted" -> {
+                proposal.setStartedAt(null);
+                expectedKey = "voting.notStarted";
+            }
+            case "future" -> {
+                proposal.setStartedAt(System.currentTimeMillis() + 60_000);
+                expectedKey = "voting.notStarted";
+            }
+            case "closed" -> {
+                proposal.setStoppedAt(0L);
+                expectedKey = "error.closedAlready";
+            }
+            default -> {
+                tenant.setEnabled(false);
+                expectedKey = "error.organisationDisabled";
+            }
+        }
+        when(voteProposalRepository.findById(id)).thenReturn(Optional.of(proposal));
+        ServiceResult result = voteService.performVote(VoteForm.builder().voteProposalId(id).selectedOptions(Set.of("Ja")).build());
+        assertThat(result.getStatus()).isEqualTo(HttpStatus.FORBIDDEN);
+        assertThat(result.getMessageKey()).isEqualTo(expectedKey);
+        verify(voteRepository, never()).save(any());
+        verify(optionRepository, never()).findByNameInAndVoteProposalEquals(any(), any(), any());
+    }
+
     @Test
     void voteIfVotingIsStoppedAlreadyReturnsStatusForbidden() {
         final UUID voteProposalId = UUID.randomUUID();
@@ -115,7 +162,7 @@ class VoteServiceUTest {
         final VoteForm form = new VoteForm();
         form.setVoteProposalId(voteProposalId);
 
-        final VoteProposal voteProposal = VoteProposal.builder().id(voteProposalId).build();
+        final VoteProposal voteProposal = testProposal(voteProposalId);
         when(voteProposalRepository.findById(eq(voteProposalId))).thenReturn(Optional.of(voteProposal));
 
         ServiceResult result = voteService.performVote(form);
@@ -130,7 +177,7 @@ class VoteServiceUTest {
         final UUID voteProposalId = UUID.randomUUID();
         final VoteForm form = VoteForm.builder().voteProposalId(voteProposalId).availableOptions(Set.of(o.getName())).selectedOptions(Set.of(o.getName())).build();
 
-        final VoteProposal voteProposal = VoteProposal.builder().id(voteProposalId).build();
+        final VoteProposal voteProposal = testProposal(voteProposalId);
         when(voteProposalRepository.findById(eq(voteProposalId))).thenReturn(Optional.of(voteProposal));
 
         when(optionRepository.findByNameInAndVoteProposalEquals(any(), any(VoteProposal.class), any(Sort.class))).thenReturn(Set.of(o));
@@ -153,7 +200,7 @@ class VoteServiceUTest {
         final UUID voteProposalId = UUID.randomUUID();
         final VoteForm form = VoteForm.builder().voteProposalId(voteProposalId).build();
 
-        final VoteProposal voteProposal = VoteProposal.builder().id(voteProposalId).build();
+        final VoteProposal voteProposal = testProposal(voteProposalId);
         when(voteProposalRepository.findById(eq(voteProposalId))).thenReturn(Optional.of(voteProposal));
 
         setDummyUserAsCurrentlyLoggedIn();
@@ -170,7 +217,7 @@ class VoteServiceUTest {
         final UUID voteProposalId = UUID.randomUUID();
         final VoteForm form = VoteForm.builder().voteProposalId(voteProposalId).build();
 
-        final VoteProposal voteProposal = VoteProposal.builder().id(voteProposalId).build();
+        final VoteProposal voteProposal = testProposal(voteProposalId);
         when(voteProposalRepository.findById(eq(voteProposalId))).thenReturn(Optional.of(voteProposal));
 
         setDummyUserAsCurrentlyLoggedIn();
@@ -188,7 +235,7 @@ class VoteServiceUTest {
         final UUID voteProposalId = UUID.randomUUID();
         final VoteForm invalidForm = VoteForm.builder().selectedOptions(null).voteProposalId(voteProposalId).build();
 
-        final VoteProposal voteProposal = VoteProposal.builder().id(voteProposalId).build();
+        final VoteProposal voteProposal = testProposal(voteProposalId);
         when(voteProposalRepository.findById(eq(voteProposalId))).thenReturn(Optional.of(voteProposal));
 
         ServiceResult result = voteService.performVote(invalidForm);
@@ -198,7 +245,7 @@ class VoteServiceUTest {
     }
 
     private User setDummyUserAsCurrentlyLoggedIn() {
-        return setDummyUserAsCurrentlyLoggedIn(new Tenant());
+        return setDummyUserAsCurrentlyLoggedIn(tenant);
     }
 
     private User setDummyUserAsCurrentlyLoggedIn(@NotNull Tenant t) {
@@ -242,7 +289,7 @@ class VoteServiceUTest {
         UUID voteProposalId = UUID.randomUUID();
         setDummyUserAsCurrentlyLoggedIn();
 
-        final VoteProposal voteProposal = VoteProposal.builder().id(voteProposalId).build();
+        final VoteProposal voteProposal = testProposal(voteProposalId);
         when(voteProposalRepository.findById(eq(voteProposalId))).thenReturn(Optional.of(voteProposal));
         final Vote vote = new Vote();
         when(voteRepository.findByVoterAndProposal(any(), any())).thenReturn(Optional.of(vote));
@@ -254,7 +301,8 @@ class VoteServiceUTest {
     @Test
     void startVotingResultsInStartTimeOnVoteProposal() {
         UUID voteProposalId = UUID.randomUUID();
-        final VoteProposal voteProposal = VoteProposal.builder().id(voteProposalId).build();
+        final VoteProposal voteProposal = testProposal(voteProposalId);
+        voteProposal.setStartedAt(null);
         assertThat(voteProposal.getStartedAt()).isNull();
         when(voteProposalRepository.findById(eq(voteProposalId))).thenReturn(Optional.of(voteProposal));
         setDummyUserAsCurrentlyLoggedIn();
@@ -267,7 +315,7 @@ class VoteServiceUTest {
     @Test
     void stopVotingResultsInStartTimeOnVoteProposal() {
         UUID voteProposalId = UUID.randomUUID();
-        final VoteProposal voteProposal = VoteProposal.builder().id(voteProposalId).startedAt(0L).build();
+        final VoteProposal voteProposal = testProposal(voteProposalId);
         assertThat(voteProposal.getStoppedAt()).isNull();
         when(voteProposalRepository.findById(eq(voteProposalId))).thenReturn(Optional.of(voteProposal));
         setDummyUserAsCurrentlyLoggedIn();
