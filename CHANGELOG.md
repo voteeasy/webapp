@@ -9,6 +9,12 @@ Entries are written in British English.
 
 ### Added
 
+- Extended deletion integration coverage to populated and deactivated
+  organisations, multiple meetings, redeemed and unused invitations, settings,
+  option links and preservation of foreign data. Database failure injection
+  verifies rollback after partial deletion. Direct option-deletion regressions
+  verify that removing an unused option preserves its proposal and sibling
+  options, including when other options have received votes ([Issue #37]).
 - Added PostgreSQL-backed HTTP integration regressions for voting before the
   start, voting from an existing session after organisation deactivation, and
   cross-organisation proposal disclosure, deletion and state changes. Separate
@@ -53,6 +59,12 @@ Entries are written in British English.
 
 ### Fixed
 
+- Removed the deletion cascade from an option to its parent proposal. Deleting
+  an unused option no longer deletes the entire proposal or fails because
+  another option has received votes. Options referenced by existing votes remain
+  protected by their foreign key; deleting a whole proposal still removes its
+  votes, option links and options. No database migration or reset is required.
+  See [deletion behaviour](docs/deletion-behaviour.md) ([Issue #37]).
 - Restored deletion of organisations containing votes after the proposal ownership
   checks were tightened. Privileged organisation cleanup now removes votes and
   their option links before deleting proposals, while ordinary organisation

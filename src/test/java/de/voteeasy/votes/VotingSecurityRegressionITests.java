@@ -5,6 +5,9 @@ import de.voteeasy.gathering.Gathering;
 import de.voteeasy.gathering.GatheringRepository;
 import de.voteeasy.participation.Participation;
 import de.voteeasy.participation.ParticipationRepository;
+import de.voteeasy.invitation.UserToken;
+import de.voteeasy.settings.tenant.Setting;
+import de.voteeasy.settings.tenant.SettingType;
 import de.voteeasy.tenant.Tenant;
 import de.voteeasy.tenant.TenantRepository;
 import de.voteeasy.user.Role;
@@ -17,6 +20,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.transaction.TestTransaction;
@@ -29,10 +33,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -222,7 +230,8 @@ class VotingSecurityRegressionITests extends AbstractIT {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"proposal", "organisation"})
+    @ValueSource(strings = {"proposal", "meeting", "organisation", "disabledOrganisation",
+            "proposalRollback", "meetingRollback", "organisationRollback"})
     void authorisedDeletionCommitsWithMultipleVotes(String target) throws Exception {
         startProposal();
         UUID voteId = persistVote().getId();
@@ -244,35 +253,167 @@ class VotingSecurityRegressionITests extends AbstractIT {
         siblingVote.setProposal(sibling);
         siblingVote.setChosenOptions(Set.of(siblingOption));
         votes.saveAndFlush(siblingVote);
+        Gathering otherMeeting = gatherings.save(new Gathering("Another meeting", owner, ownerAdmin));
+        VoteProposal otherProposal = proposals.save(VoteProposal.builder().name("Another meeting proposal").gathering(otherMeeting).build());
+        Option otherOption = options.save(new Option("Another choice", otherProposal));
+        Vote otherVote = new Vote();
+        otherVote.setVoter(users.findById(voter.getId()).orElseThrow());
+        otherVote.setProposal(otherProposal);
+        otherVote.setChosenOptions(Set.of(otherOption));
+        votes.saveAndFlush(otherVote);
+        participations.save(new Participation(users.findById(voter.getId()).orElseThrow(), otherMeeting));
+        Gathering foreignMeeting = gatherings.save(new Gathering("Foreign meeting", foreignAdmin.getOrganisation(), foreignAdmin));
+        VoteProposal foreignProposal = proposals.save(VoteProposal.builder().name("Foreign proposal").gathering(foreignMeeting).build());
+        Option foreignOption = options.save(new Option("Foreign choice", foreignProposal));
+        Vote foreignVote = new Vote();
+        foreignVote.setVoter(foreignAdmin);
+        foreignVote.setProposal(foreignProposal);
+        foreignVote.setChosenOptions(Set.of(foreignOption));
+        votes.saveAndFlush(foreignVote);
+        entityManager.persist(UserToken.builder().token(UUID.randomUUID().toString()).organisation(owner).build());
+        entityManager.persist(UserToken.builder().token(UUID.randomUUID().toString()).organisation(owner).redeemedAt(1L).build());
+        entityManager.persist(Setting.builder().key("deletion.setting").value("kept unless organisation removed")
+                .type(SettingType.ALPHANUMERIC).tenant(owner).createdBy(ownerAdmin).build());
+        if (target.equals("disabledOrganisation")) {
+            Tenant storedOwner = tenants.findById(ownerId).orElseThrow();
+            storedOwner.setEnabled(false);
+        }
         TestTransaction.flagForCommit();
         TestTransaction.end();
+        boolean rollback = target.endsWith("Rollback");
+        String operation = target.replace("Rollback", "").replace("disabledOrganisation", "organisation");
+        String trigger = "test_delete_failure_" + UUID.randomUUID().toString().replace("-", "");
+        Map<String, List<Map<String, Object>>> before = snapshot(ownerId);
+        Map<String, List<Map<String, Object>>> foreignBefore = snapshot(visitorId);
         try {
-            MockHttpSession session = login(target.equals("proposal") ? ownerAdmin : supervisor);
-            String path = target.equals("proposal") ? "/votings/proposals/delete/" + proposal.getId()
-                    : "/settings/tenant/delete/" + ownerId;
-            mvc.perform(post(path).with(csrf()).session(session))
-                    .andExpect(status().is3xxRedirection());
+            if (rollback) {
+                // The first proposal's votes are flushed before this database failure. The HTTP transaction must restore them.
+                UUID blocked = operation.equals("proposal") ? proposal.getId() : sibling.getId();
+                jdbc.execute("create function " + trigger + "() returns trigger language plpgsql as $$ begin "
+                        + "if OLD.id = '" + blocked + "'::uuid then raise exception 'injected deletion failure'; end if; return OLD; end $$");
+                jdbc.execute("create trigger " + trigger + " before delete on vote_proposal for each row execute function " + trigger + "()");
+            }
+            MockHttpSession session = login(operation.equals("organisation") ? supervisor : ownerAdmin);
+            String path = switch (operation) {
+                case "proposal" -> "/votings/proposals/delete/" + proposal.getId();
+                case "meeting" -> "/gatherings/delete/" + meeting.getId();
+                default -> "/settings/tenant/delete/" + ownerId;
+            };
+            if (rollback) {
+                assertThatThrownBy(() -> mvc.perform(post(path).with(csrf()).session(session)))
+                        .hasStackTraceContaining("injected deletion failure");
+                assertThat(snapshot(ownerId)).as("all fixture rows and links restored after rollback").isEqualTo(before);
+                assertThat(snapshot(visitorId)).as("foreign data unaffected by rollback").isEqualTo(foreignBefore);
+                return;
+            }
+            mvc.perform(post(path).with(csrf()).session(session)).andExpect(status().is3xxRedirection());
             assertThat(proposals.findById(proposal.getId())).isEmpty();
             assertThat(votes.findById(voteId)).isEmpty();
             assertThat(gatherings.existsById(meeting.getId())).isEqualTo(target.equals("proposal"));
             assertThat(tenants.existsById(visitorId)).isTrue();
             assertThat(users.existsById(foreignAdmin.getId())).isTrue();
+            assertThat(snapshot(visitorId)).as("foreign meeting, proposal, options and votes preserved").isEqualTo(foreignBefore);
             assertThat(proposals.existsById(sibling.getId())).isEqualTo(target.equals("proposal"));
             assertThat(votes.existsById(siblingVote.getId())).isEqualTo(target.equals("proposal"));
-        } finally {
-            // This test must cross a real commit boundary; remove only its committed fixtures afterwards.
-            for (UUID tenantId : new UUID[]{ownerId, visitorId, managementId}) {
-                jdbc.update("delete from vote_chosen_options where vote_id in (select v.id from vote v join vote_proposal p on p.id=v.proposal_id join gathering g on g.id=p.gathering_id where g.organisation_id=?)", tenantId);
-                jdbc.update("delete from vote where proposal_id in (select p.id from vote_proposal p join gathering g on g.id=p.gathering_id where g.organisation_id=?)", tenantId);
-                jdbc.update("delete from option where vote_proposal_id in (select p.id from vote_proposal p join gathering g on g.id=p.gathering_id where g.organisation_id=?)", tenantId);
-                jdbc.update("delete from vote_proposal where gathering_id in (select id from gathering where organisation_id=?)", tenantId);
-                jdbc.update("delete from participation where event_id in (select id from gathering where organisation_id=?)", tenantId);
-                jdbc.update("delete from gathering where organisation_id=?", tenantId);
-                jdbc.update("delete from users_roles where user_id in (select id from public.user where tenant_name=?)", tenantId);
-                jdbc.update("delete from public.user where tenant_name=?", tenantId);
-                jdbc.update("delete from tenant where id=?", tenantId);
+            assertThat(gatherings.existsById(otherMeeting.getId())).isEqualTo(!operation.equals("organisation"));
+            assertThat(proposals.existsById(otherProposal.getId())).isEqualTo(!operation.equals("organisation"));
+            assertThat(votes.existsById(otherVote.getId())).isEqualTo(!operation.equals("organisation"));
+            Map<String, List<Map<String, Object>>> after = snapshot(ownerId);
+            int remainingChoices = operation.equals("proposal") ? 2 : operation.equals("meeting") ? 1 : 0;
+            for (String table : List.of("options", "votes", "choices")) {
+                assertThat(after.get(table)).as("remaining %s after deletion", table).hasSize(remainingChoices);
             }
+            assertThat(after.get("participations")).hasSize(operation.equals("proposal") ? 2 : operation.equals("meeting") ? 1 : 0);
+            if (operation.equals("organisation")) {
+                after.forEach((table, rows) -> assertThat(rows).as("removed organisation rows in %s", table).isEmpty());
+            } else {
+                for (String table : List.of("users", "roles", "tokens", "settings", "tenant")) {
+                    assertThat(after.get(table)).as("unrelated %s preserved", table).isEqualTo(before.get(table));
+                }
+            }
+        } finally {
+            jdbc.execute("drop trigger if exists " + trigger + " on vote_proposal");
+            jdbc.execute("drop function if exists " + trigger + "()");
+            cleanupCommittedFixtures(ownerId, visitorId, managementId);
         }
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void removingAnUnusedOptionMustNotRemoveItsProposalOrOtherOptions(boolean hasVotes) {
+        if (hasVotes) {
+            persistVote();
+        }
+        Option unused = options.saveAndFlush(new Option("Unused choice", proposals.findById(proposal.getId()).orElseThrow()));
+        UUID ownerId = owner.getId();
+        UUID visitorId = foreignAdmin.getOrganisation().getId();
+        UUID managementId = supervisor.getOrganisation().getId();
+        TestTransaction.flagForCommit();
+        TestTransaction.end();
+        try {
+            assertThatCode(() -> options.deleteById(unused.getId())).doesNotThrowAnyException();
+            assertThat(options.existsById(unused.getId())).isFalse();
+            assertThat(proposals.existsById(proposal.getId())).as("deleting a child must not remove its parent").isTrue();
+            assertThat(options.existsById(yes.getId())).as("sibling option must survive").isTrue();
+            assertThat(gatherings.existsById(meeting.getId())).isTrue();
+            assertThat(snapshot(ownerId).get("votes")).hasSize(hasVotes ? 1 : 0);
+        } finally {
+            cleanupCommittedFixtures(ownerId, visitorId, managementId);
+        }
+    }
+
+    @Test
+    void removingAnOptionAlreadyChosenByAVoteMustRollBackWithoutDeletingItsProposal() {
+        persistVote();
+        UUID ownerId = owner.getId();
+        UUID visitorId = foreignAdmin.getOrganisation().getId();
+        UUID managementId = supervisor.getOrganisation().getId();
+        TestTransaction.flagForCommit();
+        TestTransaction.end();
+        Map<String, List<Map<String, Object>>> before = snapshot(ownerId);
+        try {
+            assertThatThrownBy(() -> options.deleteById(yes.getId()))
+                    .isInstanceOf(DataIntegrityViolationException.class);
+            assertThat(snapshot(ownerId)).as("a rejected option deletion must leave all data intact").isEqualTo(before);
+        } finally {
+            cleanupCommittedFixtures(ownerId, visitorId, managementId);
+        }
+    }
+
+    private void cleanupCommittedFixtures(UUID... tenantIds) {
+        // Delete only these tests' UUID-scoped committed fixtures, even after a failure.
+        for (UUID tenantId : tenantIds) {
+            jdbc.update("delete from vote_chosen_options where vote_id in (select v.id from vote v join vote_proposal p on p.id=v.proposal_id join gathering g on g.id=p.gathering_id where g.organisation_id=?)", tenantId);
+            jdbc.update("delete from vote where proposal_id in (select p.id from vote_proposal p join gathering g on g.id=p.gathering_id where g.organisation_id=?)", tenantId);
+            jdbc.update("delete from option where vote_proposal_id in (select p.id from vote_proposal p join gathering g on g.id=p.gathering_id where g.organisation_id=?)", tenantId);
+            jdbc.update("delete from vote_proposal where gathering_id in (select id from gathering where organisation_id=?)", tenantId);
+            jdbc.update("delete from participation where event_id in (select id from gathering where organisation_id=?)", tenantId);
+            jdbc.update("delete from gathering where organisation_id=?", tenantId);
+            jdbc.update("delete from user_token where tenant_name=?", tenantId);
+            jdbc.update("delete from setting where tenant_id=?", tenantId);
+            jdbc.update("delete from users_roles where user_id in (select id from public.user where tenant_name=?)", tenantId);
+            jdbc.update("delete from public.user where tenant_name=?", tenantId);
+            jdbc.update("delete from tenant where id=?", tenantId);
+        }
+    }
+
+    private Map<String, List<Map<String, Object>>> snapshot(UUID tenantId) {
+        Map<String, String> conditions = new LinkedHashMap<>();
+        conditions.put("tenant", "select * from tenant where id=? order by id");
+        conditions.put("users", "select * from public.user where tenant_name=? order by id");
+        conditions.put("roles", "select * from users_roles where user_id in (select id from public.user where tenant_name=?) order by user_id,role_id");
+        conditions.put("tokens", "select * from user_token where tenant_name=? order by id");
+        conditions.put("settings", "select * from setting where tenant_id=? order by id");
+        conditions.put("meetings", "select * from gathering where organisation_id=? order by id");
+        conditions.put("participations", "select * from participation where event_id in (select id from gathering where organisation_id=?) order by id");
+        String ownedProposals = "select p.id from vote_proposal p join gathering g on g.id=p.gathering_id where g.organisation_id=?";
+        conditions.put("proposals", "select * from vote_proposal where id in (" + ownedProposals + ") order by id");
+        conditions.put("options", "select * from option where vote_proposal_id in (" + ownedProposals + ") order by id");
+        conditions.put("votes", "select * from vote where proposal_id in (" + ownedProposals + ") order by id");
+        conditions.put("choices", "select * from vote_chosen_options where vote_id in (select id from vote where proposal_id in (" + ownedProposals + ")) order by vote_id,chosen_options_id");
+        Map<String, List<Map<String, Object>>> rows = new LinkedHashMap<>();
+        conditions.forEach((name, sql) -> rows.put(name, jdbc.queryForList(sql, tenantId)));
+        return rows;
     }
 
     @ParameterizedTest

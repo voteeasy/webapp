@@ -1,6 +1,5 @@
 package de.voteeasy.votes;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -34,8 +33,8 @@ public class Option implements Serializable, Comparable<Option> {
     @NotEmpty(message = "{NotEmpty.option.name}")
     private String name;
 
-    // do not use CascadeType.ALL as this causes detached objects saved errors
-    @ManyToOne(cascade = CascadeType.REMOVE, fetch = FetchType.LAZY)
+    // The proposal owns its options' lifecycle; deleting an option must never delete its parent.
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "vote_proposal_id")
     private VoteProposal voteProposal;
 
