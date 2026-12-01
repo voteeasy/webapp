@@ -18,7 +18,11 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mock.web.MockHttpSession;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.transaction.TestTransaction;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,6 +33,7 @@ import java.util.Set;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -43,6 +48,8 @@ class VotingSecurityRegressionITests extends AbstractIT {
     private static final String PROPOSAL_NAME = "Private integration proposal";
 
     @Autowired private MockMvc mvc;
+    @Autowired private JdbcTemplate jdbc;
+    @Autowired private VoteService voteService;
     @Autowired private EntityManager entityManager;
     @Autowired private TenantRepository tenants;
     @Autowired private UserRepository users;
@@ -204,6 +211,68 @@ class VotingSecurityRegressionITests extends AbstractIT {
         entityManager.clear();
         assertThat(proposals.findById(proposal.getId())).isEmpty();
         assertThat(votes.findById(voteId)).isEmpty();
+    }
+
+    @Test
+    @WithMockUser(roles = {"USER", "ADMIN"})
+    void organisationAdministratorsCannotUseThePrivilegedDeletionService() {
+        assertThatThrownBy(() -> voteService.deleteProposalByIdAsTenantAdmin(proposal.getId()))
+                .isInstanceOf(AccessDeniedException.class);
+        assertThat(proposals.existsById(proposal.getId())).isTrue();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"proposal", "organisation"})
+    void authorisedDeletionCommitsWithMultipleVotes(String target) throws Exception {
+        startProposal();
+        UUID voteId = persistVote().getId();
+        UUID ownerId = owner.getId();
+        UUID visitorId = foreignAdmin.getOrganisation().getId();
+        UUID managementId = supervisor.getOrganisation().getId();
+        options.save(new Option("Nein", proposals.findById(proposal.getId()).orElseThrow()));
+        User secondVoter = createUser(owner, "second-voter", "USER");
+        Vote secondVote = new Vote();
+        secondVote.setVoter(secondVoter);
+        secondVote.setProposal(proposals.findById(proposal.getId()).orElseThrow());
+        secondVote.setChosenOptions(Set.of(options.findById(yes.getId()).orElseThrow()));
+        votes.saveAndFlush(secondVote);
+        VoteProposal sibling = proposals.save(VoteProposal.builder().name("Unrelated proposal")
+                .gathering(gatherings.findById(meeting.getId()).orElseThrow()).build());
+        Option siblingOption = options.save(new Option("Keep this option", sibling));
+        Vote siblingVote = new Vote();
+        siblingVote.setVoter(users.findById(voter.getId()).orElseThrow());
+        siblingVote.setProposal(sibling);
+        siblingVote.setChosenOptions(Set.of(siblingOption));
+        votes.saveAndFlush(siblingVote);
+        TestTransaction.flagForCommit();
+        TestTransaction.end();
+        try {
+            MockHttpSession session = login(target.equals("proposal") ? ownerAdmin : supervisor);
+            String path = target.equals("proposal") ? "/votings/proposals/delete/" + proposal.getId()
+                    : "/settings/tenant/delete/" + ownerId;
+            mvc.perform(post(path).with(csrf()).session(session))
+                    .andExpect(status().is3xxRedirection());
+            assertThat(proposals.findById(proposal.getId())).isEmpty();
+            assertThat(votes.findById(voteId)).isEmpty();
+            assertThat(gatherings.existsById(meeting.getId())).isEqualTo(target.equals("proposal"));
+            assertThat(tenants.existsById(visitorId)).isTrue();
+            assertThat(users.existsById(foreignAdmin.getId())).isTrue();
+            assertThat(proposals.existsById(sibling.getId())).isEqualTo(target.equals("proposal"));
+            assertThat(votes.existsById(siblingVote.getId())).isEqualTo(target.equals("proposal"));
+        } finally {
+            // This test must cross a real commit boundary; remove only its committed fixtures afterwards.
+            for (UUID tenantId : new UUID[]{ownerId, visitorId, managementId}) {
+                jdbc.update("delete from vote_chosen_options where vote_id in (select v.id from vote v join vote_proposal p on p.id=v.proposal_id join gathering g on g.id=p.gathering_id where g.organisation_id=?)", tenantId);
+                jdbc.update("delete from vote where proposal_id in (select p.id from vote_proposal p join gathering g on g.id=p.gathering_id where g.organisation_id=?)", tenantId);
+                jdbc.update("delete from option where vote_proposal_id in (select p.id from vote_proposal p join gathering g on g.id=p.gathering_id where g.organisation_id=?)", tenantId);
+                jdbc.update("delete from vote_proposal where gathering_id in (select id from gathering where organisation_id=?)", tenantId);
+                jdbc.update("delete from participation where event_id in (select id from gathering where organisation_id=?)", tenantId);
+                jdbc.update("delete from gathering where organisation_id=?", tenantId);
+                jdbc.update("delete from users_roles where user_id in (select id from public.user where tenant_name=?)", tenantId);
+                jdbc.update("delete from public.user where tenant_name=?", tenantId);
+                jdbc.update("delete from tenant where id=?", tenantId);
+            }
+        }
     }
 
     @ParameterizedTest

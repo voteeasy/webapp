@@ -7,6 +7,7 @@ import de.voteeasy.user.User;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -55,13 +56,21 @@ public class VoteService {
     @Transactional
     public void deleteProposalById(@NotNull UUID voteProposalId) {
         Optional<VoteProposal> proposal = getVoteProposalByIdWithTenantCheck(voteProposalId);
-        if (proposal.isPresent()) {
-            // delete all votes before removing votingProposal itself
-            log.info("Successfully removed {} votes of proposal with id {}", voteRepository.deleteAllByProposal(proposal.get()), voteProposalId);
+        proposal.ifPresent(this::removeProposal);
+    }
 
-            voteProposalRepository.deleteById(voteProposalId);
-            log.info("Successfully removed vote proposal with id {}", voteProposalId);
-        }
+    @PreAuthorize("hasRole('ROLE_TENANT_ADMIN')")
+    @Transactional
+    public void deleteProposalByIdAsTenantAdmin(@NotNull UUID voteProposalId) {
+        voteProposalRepository.findById(voteProposalId).ifPresent(this::removeProposal);
+    }
+
+    private void removeProposal(VoteProposal proposal) {
+        // Delete votes and their option links before cascading deletion to the proposal's options.
+        log.info("Successfully removed {} votes of proposal with id {}", voteRepository.deleteAllByProposal(proposal), proposal.getId());
+        voteRepository.flush();
+        voteProposalRepository.deleteById(proposal.getId());
+        log.info("Successfully removed vote proposal with id {}", proposal.getId());
     }
 
     @Transactional

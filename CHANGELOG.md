@@ -53,6 +53,11 @@ Entries are written in British English.
 
 ### Fixed
 
+- Restored deletion of organisations containing votes after the proposal ownership
+  checks were tightened. Privileged organisation cleanup now removes votes and
+  their option links before deleting proposals, while ordinary organisation
+  administrators remain restricted to their own data. Regression tests exercise
+  committed HTTP transactions with multiple votes ([Issue #37]).
 - Corrected ten entity relationships from one-to-one to many-to-one so an
   organisation can have multiple users, meetings, invitations and settings;
   users can create multiple meetings and settings, participate repeatedly and

@@ -21,6 +21,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 @Service
 @Slf4j
@@ -90,7 +91,7 @@ public class GatheringService {
         Set<Gathering> gatherings = gatheringRepository.findByOrganisation(tenant);
         if (!gatherings.isEmpty() && AuthorityUtils.authorityListToSet(SecurityContextHolder.getContext().getAuthentication().getAuthorities()).contains("ROLE_TENANT_ADMIN")) {
             log.info("Removing {} gatherings", gatherings.size());
-            gatherings.forEach(this::removeGathering);
+            gatherings.forEach(gathering -> removeGathering(gathering, voteService::deleteProposalByIdAsTenantAdmin));
         }
     }
 
@@ -101,14 +102,14 @@ public class GatheringService {
      * <li>VoteProposal
      * <li>Gathering
      */
-    private void removeGathering(@NotNull Gathering g) {
+    private void removeGathering(@NotNull Gathering g, Consumer<UUID> deleteProposal) {
         log.warn("Will remove gathering {}", g.getId());
         // remove all participations
         participationService.deleteFor(g);
 
         // remove all VoteProposals and their votes respectively before deleting the gathering itself
         for (VoteProposal voteProposal : g.getVoteProposals()) {
-            voteService.deleteProposalById(voteProposal.getId());
+            deleteProposal.accept(voteProposal.getId());
         }
         gatheringRepository.deleteById(g.getId());
         log.info("Successfully removed gathering with gatheringId.");
@@ -118,7 +119,7 @@ public class GatheringService {
     public void deleteCascadinglyWithoutTenantCheck(@NotNull UUID gatheringId) {
         Optional<Gathering> g = getWithTenantCheck(gatheringId);
         if (g.isPresent() && AuthorityUtils.authorityListToSet(SecurityContextHolder.getContext().getAuthentication().getAuthorities()).contains("ROLE_ADMIN")) {
-            removeGathering(g.get());
+            removeGathering(g.get(), voteService::deleteProposalById);
         }
     }
 
