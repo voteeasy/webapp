@@ -49,6 +49,11 @@ Entries are written in British English.
 
 ### Security
 
+- Mask rejected invitation tokens in registration logs as three leading
+  characters, `...` and three trailing characters (for example `ABC...345`).
+  Tokens shorter than nine characters are fully masked as `...`, and control
+  characters in the visible fragments are replaced to prevent forged log lines.
+  Token lookup and redemption behaviour remain unchanged ([Issue #37]).
 - Reject votes before voting on a proposal has started or after it has closed,
   and reject votes from existing sessions when their organisation has been
   deactivated. The same state checks also prevent unavailable voting forms from

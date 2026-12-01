@@ -44,10 +44,19 @@ public class RegisterByUserTokenService {
         // 2. Only active, unredeemed tokens in an enabled organisation may be used.
         Optional<UserToken> userToken = getToken(token.trim());
         if (userToken.isEmpty() || !userToken.get().isEnabled() || userToken.get().getRedeemedAt() != null) {
-            log.info("Token '{}' cannot be redeemed as the organisation or token is disabled, unknown or already redeemed.", token);
+            log.info("Token '{}' cannot be redeemed as the organisation or token is disabled, unknown or already redeemed.", maskTokenForLog(token));
             return ERROR;
         }
 
         return userRegistrationService.createUserFromToken(form, userToken.get().getOrganisation());
+    }
+
+    private static String maskTokenForLog(String token) {
+        // Never reveal a short token or allow user-supplied line breaks to forge log entries.
+        String safeToken = token.trim().replaceAll("[\\p{Cntrl}\\p{Zl}\\p{Zp}]", "?");
+        if (safeToken.length() < 9) {
+            return "...";
+        }
+        return safeToken.substring(0, 3) + "..." + safeToken.substring(safeToken.length() - 3);
     }
 }
