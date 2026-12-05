@@ -198,7 +198,7 @@ class GatheringServiceUTest {
 
         // verify deletion took place recursively
         verify(participationService).deleteFor(eq(g));
-        verify(voteService, times(2)).deleteProposalById(any());
+        verify(voteService, times(2)).deleteProposalByIdAsTenantAdmin(any());
         verify(gatheringRepository).deleteById(eq(gatheringId));
     }
 

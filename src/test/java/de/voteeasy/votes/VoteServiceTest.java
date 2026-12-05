@@ -1,6 +1,7 @@
 package de.voteeasy.votes;
 
 import de.voteeasy.AbstractIT;
+import de.voteeasy.gathering.Gathering;
 import de.voteeasy.serviceresult.ServiceResult;
 import de.voteeasy.tenant.Tenant;
 import de.voteeasy.user.ApplicationUserService;
@@ -77,11 +78,12 @@ class VoteServiceTest extends AbstractIT {
     @WithMockUser(username = "user", roles = {"USER", "ADMIN"})
     void adminCanVoteOnAVoteProposalThatIsOpenForAdmins_emulateOptionLostCase() {
         UUID voteProposalId = UUID.randomUUID();
-        VoteProposal adminAllowed = VoteProposal.builder().id(voteProposalId).isAdminAllowedToVote(true).build();
+        VoteProposal adminAllowed = VoteProposal.builder().id(voteProposalId).startedAt(0L).isAdminAllowedToVote(true).build();
         when(voteProposalRepository.findById(eq(voteProposalId))).thenReturn(Optional.of(adminAllowed));
 
         Tenant tenant = new Tenant("adminCanVoteOnAVoteProposalThatIsOpenForAdmins_emulateOptionLostCase");
         tenant.setId(UUID.randomUUID());
+        adminAllowed.setGathering(new Gathering("Admin voting meeting", tenant));
         User user = User.builder().userName("adminCanVoteOnAVoteProposalThatIsOpenForAdmins_emulateOptionLostCase").id(UUID.randomUUID()).organisation(tenant).build();
         when(applicationUserService.currentlyLoggedInUser()).thenReturn(Optional.of(user));
 
@@ -97,7 +99,9 @@ class VoteServiceTest extends AbstractIT {
     @WithMockUser(username = "user", roles = {"USER", "ADMIN"})
     void adminCannotVoteOnAVoteProposalThatIsNotOpenForAdminsIfUserHasAdminRights() {
         UUID voteProposalId = UUID.randomUUID();
-        VoteProposal noAdminAllowed = VoteProposal.builder().id(voteProposalId).isAdminAllowedToVote(false).build();
+        VoteProposal noAdminAllowed = VoteProposal.builder().id(voteProposalId).startedAt(0L)
+                .gathering(new Gathering("Admin exclusion meeting", new Tenant("Admin exclusion organisation")))
+                .isAdminAllowedToVote(false).build();
         when(voteProposalRepository.findById(eq(voteProposalId))).thenReturn(Optional.of(noAdminAllowed));
 
         User admin = User.builder().userName("adminCannotVoteOnAVoteProposalThatIsNotOpenForAdminsIfUserHasAdminRights").build();

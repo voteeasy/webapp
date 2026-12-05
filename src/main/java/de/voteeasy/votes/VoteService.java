@@ -7,6 +7,7 @@ import de.voteeasy.user.User;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -49,19 +50,27 @@ public class VoteService {
             }
         }
 
-        return voteProposal;
+        return Optional.empty();
     }
 
     @Transactional
     public void deleteProposalById(@NotNull UUID voteProposalId) {
         Optional<VoteProposal> proposal = getVoteProposalByIdWithTenantCheck(voteProposalId);
-        if (proposal.isPresent()) {
-            // delete all votes before removing votingProposal itself
-            log.info("Successfully removed {} votes of proposal with id {}", voteRepository.deleteAllByProposal(proposal.get()), voteProposalId);
+        proposal.ifPresent(this::removeProposal);
+    }
 
-            voteProposalRepository.deleteById(voteProposalId);
-            log.info("Successfully removed vote proposal with id {}", voteProposalId);
-        }
+    @PreAuthorize("hasRole('ROLE_TENANT_ADMIN')")
+    @Transactional
+    public void deleteProposalByIdAsTenantAdmin(@NotNull UUID voteProposalId) {
+        voteProposalRepository.findById(voteProposalId).ifPresent(this::removeProposal);
+    }
+
+    private void removeProposal(VoteProposal proposal) {
+        // Delete votes and their option links before cascading deletion to the proposal's options.
+        log.info("Successfully removed {} votes of proposal with id {}", voteRepository.deleteAllByProposal(proposal), proposal.getId());
+        voteRepository.flush();
+        voteProposalRepository.deleteById(proposal.getId());
+        log.info("Successfully removed vote proposal with id {}", proposal.getId());
     }
 
     @Transactional
@@ -99,10 +108,9 @@ public class VoteService {
             return ServiceResult.builder().status(HttpStatus.NOT_FOUND).messageKey("error.unknownId").build();
         }
 
-        final Long stoppedAt = voteProposal.get().getStoppedAt();
-        if (stoppedAt != null && System.currentTimeMillis() >= stoppedAt) {
-            log.info("Disallowed voting after vote has already been stopped for proposal id {}", voteForm.getVoteProposalId());
-            return ServiceResult.builder().status(HttpStatus.FORBIDDEN).messageKey("error.closedAlready").build();
+        Optional<String> restriction = getVotingRestriction(voteProposal.get());
+        if (restriction.isPresent()) {
+            return ServiceResult.builder().status(HttpStatus.FORBIDDEN).messageKey(restriction.get()).build();
         }
 
         Vote vote = new Vote();
@@ -146,6 +154,25 @@ public class VoteService {
         Vote savedVote = voteRepository.save(vote);
         log.info("Successfully saved vote with id {}", savedVote.getId());
         return ServiceResult.builder().status(HttpStatus.OK).messageKey("success.voted").build();
+    }
+
+    /** Checks the persisted proposal and organisation state, not the login-time session snapshot. */
+    @Transactional(readOnly = true)
+    public Optional<String> getVotingRestriction(VoteProposal proposal) {
+        if (proposal.getStoppedAt() != null) {
+            return Optional.of("error.closedAlready");
+        }
+        if (proposal.getStartedAt() == null || proposal.getStartedAt() > System.currentTimeMillis()) {
+            return Optional.of("voting.notStarted");
+        }
+        Gathering gathering = proposal.getGathering();
+        if (gathering == null || gathering.getOrganisation() == null) {
+            return Optional.of("error.unknownId");
+        }
+        if (!gathering.getOrganisation().isEnabled()) {
+            return Optional.of("error.organisationDisabled");
+        }
+        return Optional.empty();
     }
 
     @Transactional(readOnly = true)

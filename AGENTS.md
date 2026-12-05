@@ -75,6 +75,7 @@ selected tests. Run `git diff --check` before handing changes back.
   explicit authorisation. A different HTTP port does not isolate the database.
 - Treat the Compose credentials as local-development configuration, not as
   production configuration. Never add production credentials or secrets.
+- Do not log any personal data (e.g. credentials, names, cast votes). Prefer UUIDs instead.
 
 ## Making changes
 
