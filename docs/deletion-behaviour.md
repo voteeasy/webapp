@@ -13,12 +13,6 @@ A proposal owns the lifecycle of its options:
 - `Option.voteProposal` is a `@ManyToOne` reference without a removal cascade.
   Removing an option must not remove its proposal or its sibling options.
 
-Previously, `CascadeType.REMOVE` on `Option.voteProposal` propagated deletion
-back up to the parent. Deleting an unused option could remove the entire
-proposal when no votes existed, or fail with a foreign-key violation when
-another option was referenced by a vote. Removing that upward cascade fixes
-both cases without changing the database schema.
-
 An option which is itself referenced by a vote remains protected by the
 `vote_chosen_options` foreign key. Direct repository deletion of that option
 is rejected and rolled back; the proposal, votes and other options remain
@@ -64,5 +58,4 @@ blocks.
 
 The option-cascade correction is a Java persistence-mapping change. Existing
 Liquibase foreign keys remain correct and unchanged; no changeset, data rewrite
-or database reset is needed. Deploy or restart the application with the rebuilt
-code for the corrected mapping to take effect.
+or database reset is needed.
