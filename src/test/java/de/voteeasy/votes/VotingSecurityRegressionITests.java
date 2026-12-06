@@ -15,6 +15,7 @@ import de.voteeasy.user.RoleRepository;
 import de.voteeasy.user.User;
 import de.voteeasy.user.UserRepository;
 import jakarta.persistence.EntityManager;
+import org.jsoup.Jsoup;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -144,6 +145,34 @@ class VotingSecurityRegressionITests extends AbstractIT {
         entityManager.clear();
         mvc.perform(get("/votings/vote/" + proposal.getId()).session(session))
                 .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/gatherings/"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"de", "en"})
+    void resultOverviewExplainsWhyCastVotesAreHiddenUntilClosing(String language) throws Exception {
+        startProposal();
+        persistVote();
+        MockHttpSession regularSession = login(voter);
+        String resultsPath = "/results/" + meeting.getId();
+        String before = mvc.perform(get(resultsPath).param("lang", language).session(regularSession))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        String emptyText = language.equals("de")
+                ? "Momentan sind keine Abstimmungsergebnisse zur Anzeige verfügbar."
+                : "There are currently no voting results available to display.";
+        String visibilityHint = language.equals("de")
+                ? "Abgegebene Stimmen werden in dieser Übersicht erst angezeigt, wenn die jeweilige Abstimmung beendet wurde."
+                : "Votes are only shown in this overview once voting on the respective proposal has ended.";
+        assertThat(Jsoup.parse(before).select("[data-cy=no-results]").text()).contains(emptyText, visibilityHint);
+        assertThat(Jsoup.parse(before).select("tr.table-warning")).isEmpty();
+        assertThat(before).doesNotContain(PROPOSAL_NAME);
+
+        mvc.perform(get("/votings/proposals/endVoting/" + proposal.getId()).session(login(ownerAdmin)))
+                .andExpect(status().is3xxRedirection());
+        String after = mvc.perform(get(resultsPath).param("lang", language).session(regularSession))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertThat(Jsoup.parse(after).select("[data-cy=no-results]")).isEmpty();
+        assertThat(Jsoup.parse(after).select("tr.table-warning")).hasSize(1);
+        assertThat(after).contains(PROPOSAL_NAME).doesNotContain(emptyText, visibilityHint);
     }
 
     @Test

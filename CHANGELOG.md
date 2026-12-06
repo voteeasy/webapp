@@ -31,6 +31,11 @@ Entries are written in British English.
 
 ### Changed
 
+- Clarified the empty voting-results overview: no results
+  are currently available, and cast votes only appear in this overview once
+  voting on the respective proposal has ended. This avoids suggesting that no
+  votes have been cast while a vote is still open. Individual vote-view permissions
+  remain unchanged.
 - Centralised the example organisation, account and role definitions in
   `SeedTenant`, `SeedUser` and `SeedRole` enums. Profile and user bootstrap share
   the role definitions, and account creation uses a single loop, preserving
