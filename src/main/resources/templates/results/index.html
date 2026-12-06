@@ -22,8 +22,10 @@
 
     <h3 class="text-wrap" th:if="${voteResult.isPresent()}"
         th:text="#{title.results.overview(${voteResult.get().getGathering().getName()}, ${#dates.format(voteResult.get().generatedAt, 'yyyy-MM-dd HH:mm:ss')})}"></h3>
-    <span th:if="${voteResult.isEmpty() || voteResult.get().voteProposals.isEmpty()}"
-          th:text="#{results.noresults}"></span>
+    <div data-cy="no-results" th:if="${voteResult.isEmpty() || voteResult.get().voteProposals.isEmpty()}">
+        <p th:text="#{results.noresults}"></p>
+        <p class="text-muted" th:text="#{results.visibilityHint}"></p>
+    </div>
     <div class="table-responsive-md table-hover"
          th:unless="${voteResult.isEmpty() || voteResult.get().voteProposals.isEmpty()}">
         <table class="table">
