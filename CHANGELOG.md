@@ -58,6 +58,10 @@ Entries are written in British English.
 
 ### Fixed
 
+- Restored Remember-me login for regular users and administrators. Signed cookies
+  retain the organisation, restore the correct roles after the browser session
+  ends, and are cleared on logout. Invalid cookies and deactivated organisations
+  cannot restore access ([Issue #44]).
 - Fixed invitation-page rendering with populated tokens: clipboard buttons now
   read escaped token data from an HTML attribute instead of embedding it in
   an executable event-handler expression ([Issue #32]).
@@ -128,4 +132,5 @@ Entries are written in British English.
 [Issue #30]: https://github.com/voteeasy/webapp/issues/30
 [Issue #32]: https://github.com/voteeasy/webapp/issues/32
 [Issue #37]: https://github.com/voteeasy/webapp/issues/37
+[Issue #44]: https://github.com/voteeasy/webapp/issues/44
 [E2E PR #5]: https://github.com/voteeasy/webapp-e2e-tests/pull/5
