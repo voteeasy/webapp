@@ -135,10 +135,13 @@ class UserTokenControllerTest extends AbstractIT {
                 .andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
         var page = Jsoup.parse(html);
+        assertThat(page.select("#navbarDropdown i")).hasSize(1);
+        assertThat(page.select("#navbarDropdown i").text()).isEmpty();
+        assertThat(page.select("#navbarDropdown > span").text()).isNotBlank();
         assertThat(page.select("head link[rel=stylesheet]").eachAttr("href")).contains(
                 "/css/bootstrap.min.css", "/css/style.css", "/css/show-password-toggle.min.css",
-                "https://cdn.jsdelivr.net/npm/flag-icon-css@3.5.0/css/flag-icon.min.css",
-                "https://use.fontawesome.com/releases/v5.4.1/css/all.css");
+                "/css/vendor/flag-icons/css/flag-icons.min.css",
+                "/css/vendor/fontawesome/css/all.min.css");
         var buttons = page.select("button[data-token]");
         assertThat(buttons).hasSize(1);
         assertThat(buttons.first().attr("data-token")).isEqualTo(text);

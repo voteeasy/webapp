@@ -2,3 +2,28 @@
 body {
     padding-top: 4.5rem;
 }
+
+/* Keep icon, label and Bootstrap's caret in separate, non-overlapping boxes. */
+.navbar .nav-link.dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.navbar .nav-link.dropdown-toggle > i,
+.navbar .nav-link.dropdown-toggle > span,
+.navbar .nav-link.dropdown-toggle::after {
+    flex-shrink: 0;
+}
+
+.navbar .nav-link.dropdown-toggle::after {
+    margin-left: 0;
+}
+
+.navbar-dark .navbar-nav .nav-link.admin-menu-organisation {
+    color: #ed9b57;
+}
+
+.navbar-dark .navbar-nav .nav-link.admin-menu-superadmin {
+    color: firebrick;
+}

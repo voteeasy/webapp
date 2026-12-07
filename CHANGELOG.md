@@ -31,6 +31,8 @@ Entries are written in British English.
 
 ### Changed
 
+- Updated Font Awesome Free to 7.3.1 and flag-icons to 7.6.0. Icon stylesheets,
+  webfonts and flag SVGs are served locally instead of from CDNs ([Issue #47]).
 - Migrated to Spring Boot 4.2.0, including modular MVC, Liquibase and test
   starters, relocated test imports and JSpecify nullability annotations.
   Three-part login, session persistence and logout remain covered by
@@ -58,6 +60,9 @@ Entries are written in British English.
 
 ### Fixed
 
+- Separated navigation icons, labels and dropdown arrows to prevent overlap
+  after the icon-library update. The complete admin-menu toggle remains orange
+  for organisation administrators and red for superadmins ([Issue #47]).
 - Restored Remember-me login for regular users and administrators. Signed cookies
   retain the organisation, restore the correct roles after the browser session
   ends, and are cleared on logout. Invalid cookies and deactivated organisations
@@ -133,4 +138,5 @@ Entries are written in British English.
 [Issue #32]: https://github.com/voteeasy/webapp/issues/32
 [Issue #37]: https://github.com/voteeasy/webapp/issues/37
 [Issue #44]: https://github.com/voteeasy/webapp/issues/44
+[Issue #47]: https://github.com/voteeasy/webapp/issues/47
 [E2E PR #5]: https://github.com/voteeasy/webapp-e2e-tests/pull/5
