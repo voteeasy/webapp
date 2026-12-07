@@ -60,6 +60,9 @@ Entries are written in British English.
 
 ### Fixed
 
+- Fixed role display in the footer and change-name/password forms: only
+  `ROLE_USER`, `ROLE_ADMIN` and `ROLE_TENANT_ADMIN` are shown, excluding technical
+  authentication authorities ([Issue #47]).
 - Separated navigation icons, labels and dropdown arrows to prevent overlap
   after the icon-library update. The complete admin-menu toggle remains orange
   for organisation administrators and red for superadmins ([Issue #47]).
