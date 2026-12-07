@@ -2,7 +2,6 @@ package de.voteeasy.admin;
 
 import de.voteeasy.AbstractIT;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
@@ -18,7 +17,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
 class LoginControllerITests extends AbstractIT {
-    @InjectMocks
+    @Autowired
     private LoginController loginController;
 
     @Autowired
@@ -31,7 +30,7 @@ class LoginControllerITests extends AbstractIT {
 
     @Test
     void controllerNeedsAuthentication() throws Exception {
-        mvc.perform(get("/app/flashmessage")).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("http://localhost/login"));
+        mvc.perform(get("/app/flashmessage")).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login"));
     }
 
     @Test

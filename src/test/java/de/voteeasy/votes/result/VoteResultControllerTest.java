@@ -35,7 +35,7 @@ class VoteResultControllerTest extends AbstractIT {
     void showResultsForGatheringNeedsAuthentication() throws Exception {
         mvc.perform(get("http://localhost/results/" + UUID.randomUUID()).with(csrf()))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("http://localhost/login"));
+                .andExpect(redirectedUrl("/login"));
     }
 
     @Test

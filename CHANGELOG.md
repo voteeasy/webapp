@@ -31,6 +31,10 @@ Entries are written in British English.
 
 ### Changed
 
+- Migrated to Spring Boot 4.2.0, including modular MVC, Liquibase and test
+  starters, relocated test imports and JSpecify nullability annotations.
+  Three-part login, session persistence and logout remain covered by
+  PostgreSQL-backed integration tests ([Issue #32]).
 - Clarified the empty voting-results overview: no results
   are currently available, and cast votes only appear in this overview once
   voting on the respective proposal has ended. This avoids suggesting that no
@@ -51,6 +55,12 @@ Entries are written in British English.
   Optional `+` or `-` signs and leading zeroes are accepted; decimal numbers,
   exponential notation, `NaN`, infinity, whitespace and out-of-range values are
   rejected. `ALPHANUMERIC` and `UUID` validation remain unchanged ([PR #19]).
+
+### Fixed
+
+- Fixed invitation-page rendering with populated tokens: clipboard buttons now
+  read escaped token data from an HTML attribute instead of embedding it in
+  an executable event-handler expression ([Issue #32]).
 
 ### Security
 
@@ -116,5 +126,6 @@ Entries are written in British English.
 [Issue #26]: https://github.com/voteeasy/webapp/issues/26
 [Issue #28]: https://github.com/voteeasy/webapp/issues/28
 [Issue #30]: https://github.com/voteeasy/webapp/issues/30
+[Issue #32]: https://github.com/voteeasy/webapp/issues/32
 [Issue #37]: https://github.com/voteeasy/webapp/issues/37
 [E2E PR #5]: https://github.com/voteeasy/webapp-e2e-tests/pull/5

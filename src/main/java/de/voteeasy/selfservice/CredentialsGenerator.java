@@ -1,7 +1,7 @@
 package de.voteeasy.selfservice;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.lang.NonNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import java.security.MessageDigest;

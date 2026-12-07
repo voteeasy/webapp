@@ -73,7 +73,8 @@
                     <div>
                         <button class="btn btn-light"
                                 data-placement="bottom"
-                                th:attr="onclick='javascript:copyToClipboard(\'' + ${token.token}+  '\');'"
+                                th:data-token="${token.token}"
+                                onclick="copyToClipboard(this.getAttribute('data-token'))"
                                 th:id="${'c-t-'+token.token}"
                                 type="button"><i
                                 class="fas fa-clipboard"></i> <span th:text="#{menu.toclipboard}"></span>

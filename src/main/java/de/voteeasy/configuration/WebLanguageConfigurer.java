@@ -3,7 +3,7 @@ package de.voteeasy.configuration;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.lang.NonNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.web.servlet.LocaleResolver;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -49,7 +49,7 @@ public class WebLanguageConfigurer implements WebMvcConfigurer {
             Locale locale = super.resolveLocale(request);
             log.debug("Language seen: {}", locale);
             if (!allowedLocales.contains(locale)) {
-                //return determineDefaultLocale(request); - does not properly fallback to the i18n.properties file without language
+                //return determineDefaultLocale(request); - does not properly fall back to the i18n.properties file without language
                 log.debug("Fallback to EN as default");
                 return Locale.ENGLISH;
             }

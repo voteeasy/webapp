@@ -97,7 +97,7 @@ class ParticipationControllerTest extends AbstractIT {
     @Test
     void showAllForUserNeedsAuthentication() throws Exception {
         mvc.perform(get("/participation/").with(csrf()))
-                .andExpect(redirectedUrl("http://localhost/login"))
+                .andExpect(redirectedUrl("/login"))
                 .andExpect(status().is3xxRedirection());
     }
 

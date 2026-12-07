@@ -32,14 +32,14 @@ class LoginLogoutControllerTest extends AbstractIT {
 
     @Test
     void welcomePageRedirectsToLoginIfNotAuthenticated() throws Exception {
-        mvc.perform(get("/")).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("http://localhost/login"));
+        mvc.perform(get("/")).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login"));
     }
 
     @Test
     void loginAfterSecurityRedirectDefaultsToGerman() throws Exception {
         // The security filter redirects before the MVC lang interceptor runs.
         mvc.perform(get("/?lang=de").header("Accept-Language", "en-US,en;q=0.9"))
-                .andExpect(redirectedUrl("http://localhost/login"));
+                .andExpect(redirectedUrl("/login"));
         mvc.perform(get("/login").header("Accept-Language", "en-US,en;q=0.9"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Zurück zur Webseite")));

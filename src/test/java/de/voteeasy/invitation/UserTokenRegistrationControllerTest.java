@@ -3,7 +3,6 @@ package de.voteeasy.invitation;
 import de.voteeasy.AbstractIT;
 import de.voteeasy.serviceresult.ServiceResult;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -33,7 +32,7 @@ class UserTokenRegistrationControllerTest extends AbstractIT {
     @Autowired
     private MockMvc mvc;
 
-    @InjectMocks
+    @Autowired
     private UserTokenRegistrationController userTokenRegistrationController;
 
     @Test

@@ -98,6 +98,31 @@ class VotingSecurityRegressionITests extends AbstractIT {
         entityManager.clear();
     }
 
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void threePartLoginPersistsAcrossRequestsAndLogoutInvalidatesTheSession(boolean admin) throws Exception {
+        MockHttpSession session = login(admin ? ownerAdmin : voter);
+        mvc.perform(get("/gatherings/").session(session)).andExpect(status().isOk());
+        mvc.perform(get("/gatherings/").session(session)).andExpect(status().isOk());
+        mvc.perform(get("/logout").session(session))
+                .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login?success"));
+        assertThat(session.isInvalid()).isTrue();
+        mvc.perform(get("/gatherings/"))
+                .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login"));
+    }
+
+    @Test
+    void validCredentialsWithoutAnOrganisationCannotEstablishAuthentication() throws Exception {
+        MvcResult result = mvc.perform(post("/login")
+                        .param("username", voter.getUserName()).param("password", PASSWORD))
+                .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login?error"))
+                .andReturn();
+        MockHttpSession session = (MockHttpSession) result.getRequest().getSession(false);
+        assertThat(session).isNotNull();
+        mvc.perform(get("/gatherings/").session(session))
+                .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login"));
+    }
+
     @Test
     void votingLinkIsVisibleOnlyWhileVotingIsOpen() throws Exception {
         MockHttpSession session = login(voter);

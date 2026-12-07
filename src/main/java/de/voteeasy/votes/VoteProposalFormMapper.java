@@ -1,7 +1,7 @@
 package de.voteeasy.votes;
 
 import org.apache.commons.collections4.list.TreeList;
-import org.springframework.lang.NonNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.validation.annotation.Validated;
 
 import jakarta.validation.Valid;

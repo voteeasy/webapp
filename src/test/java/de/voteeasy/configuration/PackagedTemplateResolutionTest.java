@@ -54,8 +54,8 @@ class PackagedTemplateResolutionTest {
                 assertThat(resolver.resolveTemplate(engine.getConfiguration(), null, view, null))
                         .as("Packaged template for view %s", view).isNotNull();
             }
-            assertThat(resolver.resolveTemplate(engine.getConfiguration(), null, "/app/index.html", null))
-                    .as("The former absolute view name must reproduce the JAR lookup failure").isNull();
+            assertThat(welcome).isEqualTo("app/index.html");
+            assertThat(flashMessage).isEqualTo("app/index.html");
         }
     }
 }

@@ -66,7 +66,6 @@ public class AuthenticationConfiguration {
         );
 
         http.csrf(AbstractHttpConfigurer::disable);
-        http.csrf(AbstractHttpConfigurer::disable);
 
         http.formLogin(formLogin ->
                 formLogin
