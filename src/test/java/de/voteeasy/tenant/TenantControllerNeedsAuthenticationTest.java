@@ -3,7 +3,6 @@ package de.voteeasy.tenant;
 import de.voteeasy.AbstractIT;
 import de.voteeasy.user.ApplicationUserService;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -26,7 +25,7 @@ class TenantControllerNeedsAuthenticationTest extends AbstractIT {
     @Autowired
     private MockMvc mvc;
 
-    @InjectMocks
+    @Autowired
     private TenantController tenantController;
 
     @Test
@@ -37,31 +36,31 @@ class TenantControllerNeedsAuthenticationTest extends AbstractIT {
 
     @Test
     void listNeedsAuth() throws Exception {
-        mvc.perform(get("/settings/tenant/")).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("http://localhost/login"));
+        mvc.perform(get("/settings/tenant/")).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login"));
     }
 
     @Test
     void createTenantNeedsAuth() throws Exception {
-        mvc.perform(post("/settings/tenant/add")).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("http://localhost/login"));
+        mvc.perform(post("/settings/tenant/add")).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login"));
     }
 
     @Test
     void showCreateTenantFormNeedsAuth() throws Exception {
-        mvc.perform(get("/settings/tenant/add")).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("http://localhost/login"));
+        mvc.perform(get("/settings/tenant/add")).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login"));
     }
 
     @Test
     void toggleTenantNeedsAuth() throws Exception {
-        mvc.perform(post("/settings/tenant/toggle/" + UUID.randomUUID())).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("http://localhost/login"));
+        mvc.perform(post("/settings/tenant/toggle/" + UUID.randomUUID())).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login"));
     }
 
     @Test
     void deleteTenantNeedsAuth() throws Exception {
-        mvc.perform(post("/settings/tenant/delete/" + UUID.randomUUID())).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("http://localhost/login"));
+        mvc.perform(post("/settings/tenant/delete/" + UUID.randomUUID())).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login"));
     }
 
     @Test
     void exportNeedsAuth() throws Exception {
-        mvc.perform(get("/settings/tenant/export")).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("http://localhost/login"));
+        mvc.perform(get("/settings/tenant/export")).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login"));
     }
 }

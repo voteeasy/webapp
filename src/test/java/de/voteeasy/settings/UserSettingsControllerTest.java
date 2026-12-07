@@ -60,7 +60,7 @@ class UserSettingsControllerTest extends AbstractIT {
                 get("/settings/changeName"))
                 .andExpect(
                         status().is3xxRedirection()
-                ).andExpect(redirectedUrl("http://localhost/login"));
+                ).andExpect(redirectedUrl("/login"));
     }
 
     @Test
@@ -144,6 +144,6 @@ class UserSettingsControllerTest extends AbstractIT {
                 get("/settings/changePassword"))
                 .andExpect(
                         status().is3xxRedirection()
-                ).andExpect(redirectedUrl("http://localhost/login"));
+                ).andExpect(redirectedUrl("/login"));
     }
 }

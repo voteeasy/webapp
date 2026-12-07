@@ -15,6 +15,8 @@ import de.voteeasy.user.RoleRepository;
 import de.voteeasy.user.User;
 import de.voteeasy.user.UserRepository;
 import jakarta.persistence.EntityManager;
+import jakarta.servlet.http.Cookie;
+import de.voteeasy.user.ApplicationUser;
 import org.jsoup.Jsoup;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -46,6 +48,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.authenticated;
+import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.unauthenticated;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -96,6 +100,89 @@ class VotingSecurityRegressionITests extends AbstractIT {
         participations.save(new Participation(voter, meeting));
         entityManager.flush();
         entityManager.clear();
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void threePartLoginPersistsAcrossRequestsAndLogoutInvalidatesTheSession(boolean admin) throws Exception {
+        MockHttpSession session = login(admin ? ownerAdmin : voter);
+        mvc.perform(get("/gatherings/").session(session)).andExpect(status().isOk());
+        mvc.perform(get("/gatherings/").session(session)).andExpect(status().isOk());
+        mvc.perform(get("/logout").session(session))
+                .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login?success"));
+        assertThat(session.isInvalid()).isTrue();
+        mvc.perform(get("/gatherings/"))
+                .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void rememberMeRestoresTheCorrectOrganisationAndLogoutClearsTheCookie(boolean admin) throws Exception {
+        User user = admin ? ownerAdmin : voter;
+        createUser(foreignAdmin.getOrganisation(), user.getUserName(), "USER");
+        Cookie cookie = rememberCookie(user);
+        assertThat(cookie.getMaxAge()).isEqualTo(20_000);
+        assertThat(cookie.isHttpOnly()).isTrue();
+        MvcResult restored = mvc.perform(get("/gatherings/").cookie(cookie))
+                .andExpect(status().isOk()).andExpect(authenticated().withUsername(user.getUserName()))
+                .andExpect(authenticated().withAuthentication(authentication -> {
+                    ApplicationUser principal = (ApplicationUser) authentication.getPrincipal();
+                    assertThat(principal.getTenant().getTenantId()).isEqualTo(owner.getId());
+                    assertThat(principal.getAuthorities().stream().anyMatch(role -> role.getAuthority().equals("ROLE_ADMIN")))
+                            .isEqualTo(admin);
+                })).andReturn();
+        MockHttpSession session = (MockHttpSession) restored.getRequest().getSession(false);
+        MvcResult loggedOut = mvc.perform(get("/logout").session(session).cookie(cookie))
+                .andExpect(redirectedUrl("/login?success")).andReturn();
+        assertThat(loggedOut.getResponse().getCookie("remember-me").getMaxAge()).isZero();
+        assertThat(session.isInvalid()).isTrue();
+    }
+
+    @Test
+    void loginWithoutRememberMeDoesNotIssueAPersistentCookie() throws Exception {
+        MvcResult result = mvc.perform(post("/login").param("organisation", owner.getName())
+                        .param("username", voter.getUserName()).param("password", PASSWORD))
+                .andExpect(redirectedUrl("/")).andReturn();
+        assertThat(result.getResponse().getCookie("remember-me")).isNull();
+        mvc.perform(get("/gatherings/")).andExpect(redirectedUrl("/login")).andExpect(unauthenticated());
+    }
+
+    @Test
+    void manipulatedRememberMeCookieCannotRestoreAuthentication() throws Exception {
+        Cookie cookie = rememberCookie(voter);
+        cookie.setValue(cookie.getValue().substring(0, cookie.getValue().length() / 2));
+        mvc.perform(get("/gatherings/").cookie(cookie))
+                .andExpect(redirectedUrl("/login")).andExpect(unauthenticated());
+    }
+
+    @Test
+    void rememberMeCannotRestoreADeactivatedOrganisation() throws Exception {
+        Cookie cookie = rememberCookie(voter);
+        owner.setEnabled(false);
+        tenants.saveAndFlush(owner);
+        mvc.perform(get("/gatherings/").cookie(cookie))
+                .andExpect(redirectedUrl("/login")).andExpect(unauthenticated());
+    }
+
+    private Cookie rememberCookie(User user) throws Exception {
+        MvcResult login = mvc.perform(post("/login").param("organisation", user.getOrganisation().getName())
+                        .param("username", user.getUserName()).param("password", PASSWORD).param("remember-me", "on"))
+                .andExpect(redirectedUrl("/")).andReturn();
+        Cookie cookie = login.getResponse().getCookie("remember-me");
+        assertThat(cookie != null).as("Remember-me cookie was issued").isTrue();
+        return cookie;
+    }
+
+    @Test
+    void validCredentialsWithoutAnOrganisationCannotEstablishAuthentication() throws Exception {
+        MvcResult result = mvc.perform(post("/login")
+                        .param("username", voter.getUserName()).param("password", PASSWORD))
+                .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login?error"))
+                .andReturn();
+        MockHttpSession session = (MockHttpSession) result.getRequest().getSession(false);
+        assertThat(session).isNotNull();
+        mvc.perform(get("/gatherings/").session(session))
+                .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login"));
     }
 
     @Test

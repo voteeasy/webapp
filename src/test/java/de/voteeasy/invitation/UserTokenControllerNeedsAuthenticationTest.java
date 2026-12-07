@@ -3,7 +3,6 @@ package de.voteeasy.invitation;
 import de.voteeasy.AbstractIT;
 import de.voteeasy.user.ApplicationUserService;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -27,7 +26,7 @@ class UserTokenControllerNeedsAuthenticationTest extends AbstractIT {
     @Autowired
     private MockMvc mvc;
 
-    @InjectMocks
+    @Autowired
     private UserTokenController userTokenController;
 
     @Test
@@ -40,21 +39,21 @@ class UserTokenControllerNeedsAuthenticationTest extends AbstractIT {
     void exportNeedsAuth() throws Exception {
         mvc.perform(get("/settings/invitation/export"))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("http://localhost/login"));
+                .andExpect(redirectedUrl("/login"));
     }
 
     @Test
     void exportAsExcelNeedsAuth() throws Exception {
         mvc.perform(get("/settings/invitation/exportXLS"))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("http://localhost/login"));
+                .andExpect(redirectedUrl("/login"));
     }
 
     @Test
     void listNeedsAuth() throws Exception {
         mvc.perform(get("/settings/invitation"))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("http://localhost/login"));
+                .andExpect(redirectedUrl("/login"));
     }
 
     @Test
@@ -68,7 +67,7 @@ class UserTokenControllerNeedsAuthenticationTest extends AbstractIT {
     void toggleNeedsAuth() throws Exception {
         mvc.perform(post("/settings/invitation/toggle/" + UUID.randomUUID()))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("http://localhost/login"));
+                .andExpect(redirectedUrl("/login"));
     }
 
     @Test
@@ -82,7 +81,7 @@ class UserTokenControllerNeedsAuthenticationTest extends AbstractIT {
     void deleteTokenAuth() throws Exception {
         mvc.perform(post("/settings/invitation/delete/" + UUID.randomUUID()))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("http://localhost/login"));
+                .andExpect(redirectedUrl("/login"));
     }
 
     @Test
@@ -96,7 +95,7 @@ class UserTokenControllerNeedsAuthenticationTest extends AbstractIT {
     void createTokensAuth() throws Exception {
         mvc.perform(get("/settings/invitation/create"))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("http://localhost/login"));
+                .andExpect(redirectedUrl("/login"));
     }
 
     @Test
@@ -110,7 +109,7 @@ class UserTokenControllerNeedsAuthenticationTest extends AbstractIT {
     void redeemTokenAuth() throws Exception {
         mvc.perform(post("/settings/invitation/redeem/" + UUID.randomUUID()))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("http://localhost/login"));
+                .andExpect(redirectedUrl("/login"));
     }
 
     @Test

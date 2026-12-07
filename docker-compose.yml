@@ -5,6 +5,7 @@
 # 3. $ docker volume ls/rm to really delete existing data
 services:
   postgres:
+# TODO: keep in sync with AbstractIT in java source tree
     image: postgres:14.3
     restart: always
     ports:

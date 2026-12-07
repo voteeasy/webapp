@@ -9,8 +9,10 @@ import de.voteeasy.tenant.TenantService;
 import de.voteeasy.user.ApplicationUserService;
 import de.voteeasy.user.User;
 import de.voteeasy.votes.VotingController;
+import org.jsoup.Jsoup;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.internal.util.collections.Sets;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -60,7 +62,7 @@ class UserTokenControllerTest extends AbstractIT {
     @Autowired
     private MockMvc mvc;
 
-    @InjectMocks
+    @Autowired
     private UserTokenController userTokenController;
 
     @Test
@@ -112,6 +114,37 @@ class UserTokenControllerTest extends AbstractIT {
                 .andExpect(view().name("settings/invitation/index.html"))
                 .andExpect(model().attributeExists("tokens", "redeemedCount", "openCount", "disabledCount"))
         ;
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"usable", "disabled", "redeemed"})
+    @WithMockUser(username = "admin", roles = {"ADMIN"})
+    void populatedInvitationPageRendersClipboardDataWithoutExecutableTokenText(String state) throws Exception {
+        Tenant tenant = new Tenant("render-test");
+        User admin = new User();
+        admin.setOrganisation(tenant);
+        String text = "test'\"<&token";
+        UserToken token = UserToken.builder().id(UUID.randomUUID()).token(text).organisation(tenant)
+                .enabled(!state.equals("disabled"))
+                .redeemedAt(state.equals("redeemed") ? System.currentTimeMillis() : null).build();
+        when(userTokenService.getToken()).thenReturn(Collections.singleton(token));
+        when(applicationUserService.currentlyLoggedInUserHasAtLeastOneOfRoles(anyString()))
+                .thenReturn(Optional.of(admin));
+
+        String html = mvc.perform(get("/settings/invitation/"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        var page = Jsoup.parse(html);
+        assertThat(page.select("head link[rel=stylesheet]").eachAttr("href")).contains(
+                "/css/bootstrap.min.css", "/css/style.css", "/css/show-password-toggle.min.css",
+                "https://cdn.jsdelivr.net/npm/flag-icon-css@3.5.0/css/flag-icon.min.css",
+                "https://use.fontawesome.com/releases/v5.4.1/css/all.css");
+        var buttons = page.select("button[data-token]");
+        assertThat(buttons).hasSize(1);
+        assertThat(buttons.first().attr("data-token")).isEqualTo(text);
+        assertThat(buttons.first().attr("onclick"))
+                .isEqualTo("copyToClipboard(this.getAttribute('data-token'))");
+        assertThat(Jsoup.parse(html).select("span[data-cy=tkn]").text()).isEqualTo(text);
     }
 
     @Test

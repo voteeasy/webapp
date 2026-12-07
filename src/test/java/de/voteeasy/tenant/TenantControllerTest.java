@@ -6,7 +6,6 @@ import de.voteeasy.user.ApplicationUserService;
 import de.voteeasy.user.User;
 import de.voteeasy.votes.VotingController;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
 import org.mockito.internal.util.collections.Sets;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -49,7 +48,7 @@ class TenantControllerTest extends AbstractIT {
     @Autowired
     private MockMvc mvc;
 
-    @InjectMocks
+    @Autowired
     private TenantController tenantController;
 
     @Test

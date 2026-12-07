@@ -2,6 +2,7 @@ package de.voteeasy.configuration;
 
 import de.voteeasy.login.LeaveEventsUponLogoutSuccessHandler;
 import de.voteeasy.login.LoginTenantAuthenticationFilter;
+import de.voteeasy.login.TenantRememberMeServices;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
@@ -20,7 +21,6 @@ import org.springframework.security.web.authentication.SimpleUrlAuthenticationFa
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.authentication.rememberme.JdbcTokenRepositoryImpl;
 import org.springframework.security.web.authentication.rememberme.PersistentTokenRepository;
-import org.springframework.security.web.authentication.rememberme.TokenBasedRememberMeServices;
 import org.springframework.security.web.context.DelegatingSecurityContextRepository;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.RequestAttributeSecurityContextRepository;
@@ -34,6 +34,7 @@ import java.util.List;
 @EnableMethodSecurity(securedEnabled = true, jsr250Enabled = true) // to make PreAuthorize work
 @EnableWebSecurity
 public class AuthenticationConfiguration {
+    private static final String REMEMBER_ME_KEY = "voteEasyRememberMeKey";
 
     @SuppressWarnings("SpringJavaAutowiredFieldsWarningInspection")
     @Qualifier("VoteEasyUserDetailsService")
@@ -55,7 +56,7 @@ public class AuthenticationConfiguration {
     @Bean
     @Order(1)
     public SecurityFilterChain filterChain(HttpSecurity http, RememberMeServices rememberMeServices) throws Exception {
-        http.addFilterBefore(loginTenantAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class);
+        http.addFilterBefore(loginTenantAuthenticationFilter(rememberMeServices), UsernamePasswordAuthenticationFilter.class);
         http.securityContext(
                 (securityContext) -> securityContext.securityContextRepository(securityContextRepository()));
 
@@ -65,7 +66,6 @@ public class AuthenticationConfiguration {
                         .anyRequest().authenticated()
         );
 
-        http.csrf(AbstractHttpConfigurer::disable);
         http.csrf(AbstractHttpConfigurer::disable);
 
         http.formLogin(formLogin ->
@@ -90,8 +90,8 @@ public class AuthenticationConfiguration {
 
         http.rememberMe(rememberMeConfiguration ->
                 rememberMeConfiguration
+                        .key(REMEMBER_ME_KEY)
                         .rememberMeServices(rememberMeServices)
-                        .tokenValiditySeconds(20_000)
         );
 
         return http.build();
@@ -99,10 +99,8 @@ public class AuthenticationConfiguration {
 
     @Bean
     public RememberMeServices rememberMeServices(@Autowired final UserDetailsService userDetailsService) {
-        TokenBasedRememberMeServices.RememberMeTokenAlgorithm encodingAlgorithm = TokenBasedRememberMeServices.RememberMeTokenAlgorithm.SHA256;
-        TokenBasedRememberMeServices rememberMe = new TokenBasedRememberMeServices("myKey", userDetailsService,
-                encodingAlgorithm);
-        rememberMe.setMatchingAlgorithm(TokenBasedRememberMeServices.RememberMeTokenAlgorithm.MD5);
+        TenantRememberMeServices rememberMe = new TenantRememberMeServices(REMEMBER_ME_KEY, userDetailsService);
+        rememberMe.setTokenValiditySeconds(20_000);
         return rememberMe;
     }
 
@@ -114,11 +112,12 @@ public class AuthenticationConfiguration {
     }
 
     @Bean
-    public LoginTenantAuthenticationFilter loginTenantAuthenticationFilter() throws Exception {
+    public LoginTenantAuthenticationFilter loginTenantAuthenticationFilter(RememberMeServices rememberMeServices) throws Exception {
         final LoginTenantAuthenticationFilter filter = new LoginTenantAuthenticationFilter();
         filter.setAuthenticationManager(authenticationManager(null));
         filter.setSecurityContextRepository(securityContextRepository());
         filter.setAuthenticationFailureHandler(failureHandler());
+        filter.setRememberMeServices(rememberMeServices);
         return filter;
     }
 
@@ -134,7 +133,7 @@ public class AuthenticationConfiguration {
     }
 
     @Bean
-    public AuthenticationManager authenticationManager(final HttpSecurity http) throws Exception {
+    public AuthenticationManager authenticationManager(final HttpSecurity http) {
         return http.getSharedObject(AuthenticationManagerBuilder.class).build();
     }
 

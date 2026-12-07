@@ -1,12 +1,15 @@
 package de.voteeasy;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -22,13 +25,20 @@ class SecurityITests extends AbstractIT {
                 .andExpect(status().is4xxClientError());
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"/css/bootstrap.min.css", "/css/style.css", "/css/show-password-toggle.min.css"})
+    void stylesheetsAreAvailableWithoutAuthentication(String path) throws Exception {
+        mvc.perform(get(path)).andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith("text/css"));
+    }
+
     @Test
     void privateApplicationPartShouldBeProtected() throws Exception {
         mvc.perform(
                 get("/gatherings/"))
                 .andExpect(
                         status().is3xxRedirection()
-                ).andExpect(redirectedUrl("http://localhost/login"));
+                ).andExpect(redirectedUrl("/login"));
     }
 
     @Test

@@ -61,6 +61,6 @@ class SettingServiceITest extends AbstractIT {
                 get("http://localhost/tsettings/properties/"))
                 .andExpect(
                         status().is3xxRedirection()
-                ).andExpect(redirectedUrl("http://localhost/login"));
+                ).andExpect(redirectedUrl("/login"));
     }
 }
