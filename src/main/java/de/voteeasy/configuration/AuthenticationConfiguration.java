@@ -133,7 +133,7 @@ public class AuthenticationConfiguration {
     }
 
     @Bean
-    public AuthenticationManager authenticationManager(final HttpSecurity http) throws Exception {
+    public AuthenticationManager authenticationManager(final HttpSecurity http) {
         return http.getSharedObject(AuthenticationManagerBuilder.class).build();
     }
 
