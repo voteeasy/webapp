@@ -31,6 +31,10 @@ Entries are written in British English.
 
 ### Changed
 
+- Standardised Docker Compose and integration tests on PostgreSQL 19, using
+  the versioned Docker data-directory layout and SCRAM authentication in Compose.
+  Existing older clusters require migration or an explicit disposable-data
+  reset ([Issue #46]).
 - Updated Font Awesome Free to 7.3.1 and flag-icons to 7.6.0. Icon stylesheets,
   webfonts and flag SVGs are served locally instead of from CDNs ([Issue #47]).
 - Migrated to Spring Boot 4.2.0, including modular MVC, Liquibase and test
@@ -141,5 +145,6 @@ Entries are written in British English.
 [Issue #32]: https://github.com/voteeasy/webapp/issues/32
 [Issue #37]: https://github.com/voteeasy/webapp/issues/37
 [Issue #44]: https://github.com/voteeasy/webapp/issues/44
+[Issue #46]: https://github.com/voteeasy/webapp/issues/46
 [Issue #47]: https://github.com/voteeasy/webapp/issues/47
 [E2E PR #5]: https://github.com/voteeasy/webapp-e2e-tests/pull/5

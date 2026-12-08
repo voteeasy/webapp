@@ -59,6 +59,7 @@ if [[ "$confirmed" != true ]]; then
     fi
 fi
 
+# PostgreSQL 19 uses /var/lib/postgresql; resetting also removes the old 14.x layout (issue #46).
 # Scope deletion to this Compose project; never prune unrelated Docker data.
 # Fail rather than starting with old data if the reset cannot be completed.
 "${COMPOSE[@]}" -f "$PROJECT_ROOT/docker-compose.yml" down --volumes

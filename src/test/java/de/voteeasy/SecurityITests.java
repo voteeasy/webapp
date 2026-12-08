@@ -42,6 +42,20 @@ class SecurityITests extends AbstractIT {
         mvc.perform(get(path)).andExpect(status().isOk());
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"/actuator/health/readiness", "/actuator/health/liveness"})
+    void probesAreAnonymousAndExposeOnlyTheStatus(String path) throws Exception {
+        mvc.perform(get(path).accept(MediaType.APPLICATION_JSON)).andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(content().string("{\"status\":\"UP\"}"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/actuator/health", "/actuator/env", "/actuator/beans"})
+    void otherActuatorPathsAreNotAnonymous(String path) throws Exception {
+        mvc.perform(get(path)).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login"));
+    }
+
     @Test
     void privateApplicationPartShouldBeProtected() throws Exception {
         mvc.perform(
