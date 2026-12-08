@@ -8,6 +8,29 @@ Docker Compose and the integration tests based on `AbstractIT` use `postgres:19-
 mounted at `/var/lib/postgresql`; PostgreSQL stores its cluster under
 `/var/lib/postgresql/19/docker`. Database connections use SCRAM-SHA-256 in Compose.
 
+## Health probes
+
+Spring Boot Actuator is included in all Maven profiles. Two GET endpoints are
+available without login and expose only `{"status":"UP"}` or a failure status:
+
+- `/actuator/health/liveness`: application liveness, independent of the database.
+- `/actuator/health/readiness`: application readiness including a connection check
+  through the configured JDBC DataSource. An unavailable database returns HTTP 503.
+
+Only health is exposed through Actuator, and the other Actuator paths still
+require authentication. Component details and connection errors are not exposed.
+The shared configuration is in `src/main/resources/health.properties`.
+
+Check readiness with:
+
+```sh
+curl -f -H 'Accept: application/json' http://localhost:8080/actuator/health/readiness
+```
+
+The E2E suite runs this check before starting specs and aborts if the application
+is not ready.
+It does not replace account/configuration checks or business workflow tests.
+
 ## Fast development loop (Maven + Docker database)
 
 For everyday development, run Java/Maven on the host and only PostgreSQL in

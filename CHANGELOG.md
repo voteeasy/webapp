@@ -9,6 +9,8 @@ Entries are written in British English.
 
 ### Added
 
+- Included Actuator in all Maven profiles, with minimal anonymous liveness and
+  database-aware readiness probes for monitoring and E2E startup checks.
 - Extended deletion integration coverage to populated and deactivated
   organisations, multiple meetings, redeemed and unused invitations, settings,
   option links and preservation of foreign data. Database failure injection
