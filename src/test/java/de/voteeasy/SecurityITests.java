@@ -26,10 +26,20 @@ class SecurityITests extends AbstractIT {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"/css/bootstrap.min.css", "/css/style.css", "/css/show-password-toggle.min.css"})
+    @ValueSource(strings = {"/css/bootstrap.min.css", "/css/style.css", "/css/show-password-toggle.min.css",
+            "/css/vendor/fontawesome/css/all.min.css", "/css/vendor/flag-icons/css/flag-icons.min.css"})
     void stylesheetsAreAvailableWithoutAuthentication(String path) throws Exception {
         mvc.perform(get(path)).andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith("text/css"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/css/vendor/fontawesome/webfonts/fa-solid-900.woff2",
+            "/css/vendor/fontawesome/webfonts/fa-regular-400.woff2",
+            "/css/vendor/flag-icons/flags/1x1/de.svg", "/css/vendor/flag-icons/flags/1x1/gb.svg",
+            "/css/vendor/flag-icons/flags/4x3/de.svg", "/css/vendor/flag-icons/flags/4x3/gb.svg"})
+    void iconFilesAreAvailableWithoutAuthentication(String path) throws Exception {
+        mvc.perform(get(path)).andExpect(status().isOk());
     }
 
     @Test

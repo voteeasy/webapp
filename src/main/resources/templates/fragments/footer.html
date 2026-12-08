@@ -21,8 +21,10 @@
         | <a target="_blank" th:href="#{footer.agb.link}"><span th:text="#{footer.agb.txt}"></span></a>
         <span sec:authorize="isAuthenticated()">
             | <span th:text="#{footer.loggedInAs(${#authentication.name})}"></span>
-             | <span class="badge" id="footerroles" th:each="role : ${#authentication.getAuthorities()}">
-                <span th:switch="${role.toString()}">
+             | <span class="badge" id="footerroles" th:each="role : ${#authentication.getAuthorities()}"
+                      th:if="${role.authority == 'ROLE_USER' or role.authority == 'ROLE_ADMIN' or role.authority == 'ROLE_TENANT_ADMIN'}"
+                      th:data-role="${role.authority}">
+                <span th:switch="${role.authority}">
                     <i aria-hidden="true" class="fa fa-circle border-dark rounded-circle border"
                        style="color:darkgreen;" th:case="ROLE_USER"></i>
                     <i aria-hidden="true" class="fa fa-circle border-dark rounded-circle border" style="color:yellow;"
