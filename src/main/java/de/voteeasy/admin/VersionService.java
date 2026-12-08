@@ -7,8 +7,8 @@ import org.springframework.boot.info.BuildProperties;
 import org.springframework.boot.info.GitProperties;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.Comparator;
 import java.util.Map;
 import java.util.TreeMap;
@@ -16,6 +16,8 @@ import java.util.TreeMap;
 @Service
 @Slf4j
 public class VersionService {
+    private static final DateTimeFormatter DISPLAY_TIME =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss").withZone(ZoneOffset.UTC);
     private final BuildProperties buildProperties;
     private final GitProperties gitProperties;
 
@@ -29,7 +31,7 @@ public class VersionService {
         Map<String, String> resultingProperties = new TreeMap<>(Comparator.comparing(String::toString));
 
         if (buildProperties != null && buildProperties.getTime() != null && Strings.isNotEmpty(buildProperties.getVersion()) && Strings.isNotEmpty(buildProperties.getName())) {
-            resultingProperties.put("buildTime", "" + LocalDateTime.ofInstant(buildProperties.getTime(), ZoneOffset.UTC));
+            resultingProperties.put("buildTime", DISPLAY_TIME.format(buildProperties.getTime()));
             resultingProperties.put("version", buildProperties.getVersion());
             resultingProperties.put("name", buildProperties.getName());
         }
@@ -43,7 +45,7 @@ public class VersionService {
         if (gitProperties != null) {
             resultingProperties.put("commitId", gitProperties.getShortCommitId() == null? "\uD83E\uDEB9" : gitProperties.getShortCommitId());
             if (gitProperties.getCommitTime() != null) {
-                resultingProperties.put("lastCommitTime", "" + LocalDateTime.ofInstant(gitProperties.getCommitTime(), ZoneOffset.UTC));
+                resultingProperties.put("lastCommitTime", DISPLAY_TIME.format(gitProperties.getCommitTime()));
             }
             resultingProperties.put("branch", gitProperties.getBranch() == null? "\uD83E\uDEB9" : gitProperties.getBranch());
         }

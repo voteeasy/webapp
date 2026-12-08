@@ -66,6 +66,9 @@ Entries are written in British English.
 
 ### Fixed
 
+- Display the actual build start time in the version information instead of
+  Maven's fixed reproducible-build timestamp from 1980. Build and last-commit
+  times are displayed as `yyyy-MM-dd HH:mm:ss`, retaining UTC without a zone suffix.
 - Fixed role display in the footer and change-name/password forms: only
   `ROLE_USER`, `ROLE_ADMIN` and `ROLE_TENANT_ADMIN` are shown, excluding technical
   authentication authorities ([Issue #47]).

@@ -7,6 +7,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.boot.info.BuildProperties;
 import org.springframework.boot.info.GitProperties;
 
+import java.time.Instant;
 import java.util.Map;
 import java.util.Properties;
 
@@ -51,7 +52,20 @@ class VersionServiceTest {
         final Map<String, String> properties = versionService.getGitProperties();
         assertThat(properties).isNotNull().containsEntry("commitId", "0cdac352-36e2-48bf-99de-bca7b12c68ce");
         assertThat(properties).containsEntry("branch", "master");
-        assertThat(properties).containsEntry("lastCommitTime", "1970-01-01T00:00");
+        assertThat(properties).containsEntry("lastCommitTime", "1970-01-01 00:00:00");
+    }
+
+    @Test
+    void formatsBuildAndCommitTimesWithSecondsAndWithoutFractionOrZone() {
+        String timestamp = String.valueOf(Instant.parse("2026-12-07T12:34:45.123Z").toEpochMilli());
+        Properties build = prepareBuildProperties();
+        build.setProperty("time", timestamp);
+        Properties git = prepareGitProperties();
+        git.setProperty("commit.time", String.valueOf(Instant.parse("2026-12-07T12:34:45Z").getEpochSecond()));
+        VersionService service = new VersionService(new BuildProperties(build), new GitProperties(git));
+
+        assertThat(service.getBuildProperties()).containsEntry("buildTime", "2026-12-07 12:34:45");
+        assertThat(service.getGitProperties()).containsEntry("lastCommitTime", "2026-12-07 12:34:45");
     }
 
     @Test
@@ -61,6 +75,6 @@ class VersionServiceTest {
         final Map<String, String> properties = versionService.getBuildProperties();
         assertThat(properties).isNotNull().containsEntry("name", "myTestName");
         assertThat(properties).containsEntry("version", "4711");
-        assertThat(properties).containsEntry("buildTime", "1970-01-01T00:00");
+        assertThat(properties).containsEntry("buildTime", "1970-01-01 00:00:00");
     }
 }

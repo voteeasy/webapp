@@ -527,6 +527,7 @@
               <goal>build-info</goal>
             </goals>
             <configuration>
+              <time>${maven.build.timestamp}</time>
               <additionalProperties>
                 <encoding.source>UTF-8</encoding.source>
                 <encoding.reporting>UTF-8</encoding.reporting>
