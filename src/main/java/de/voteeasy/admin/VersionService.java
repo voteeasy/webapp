@@ -17,7 +17,7 @@ import java.util.TreeMap;
 @Slf4j
 public class VersionService {
     private static final DateTimeFormatter DISPLAY_TIME =
-            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss").withZone(ZoneOffset.UTC);
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss '(UTC)'").withZone(ZoneOffset.UTC);
     private final BuildProperties buildProperties;
     private final GitProperties gitProperties;
 
