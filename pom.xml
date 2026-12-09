@@ -341,6 +341,25 @@
   </profiles>
   <build>
     <defaultGoal>clean clover:instrument install</defaultGoal>
+    <resources>
+      <resource>
+        <directory>${project.build.directory}/minified-resources</directory>
+        <filtering>true</filtering>
+        <includes>
+          <include>**/application*.yml</include>
+          <include>**/application*.yaml</include>
+          <include>**/application*.properties</include>
+        </includes>
+      </resource>
+      <resource>
+        <directory>${project.build.directory}/minified-resources</directory>
+        <excludes>
+          <exclude>**/application*.yml</exclude>
+          <exclude>**/application*.yaml</exclude>
+          <exclude>**/application*.properties</exclude>
+        </excludes>
+      </resource>
+    </resources>
     <pluginManagement>
       <plugins>
         <plugin>
@@ -464,28 +483,32 @@
         <executions>
           <execution>
             <id>install-minifier-runtime</id>
-            <phase>prepare-package</phase>
+            <phase>generate-resources</phase>
             <goals><goal>install-node-and-npm</goal></goals>
             <configuration><nodeVersion>v22.23.5</nodeVersion></configuration>
           </execution>
           <execution>
             <id>install-minifiers</id>
-            <phase>prepare-package</phase>
+            <phase>generate-resources</phase>
             <goals><goal>npm</goal></goals>
             <configuration><arguments>ci --ignore-scripts --no-audit --no-fund</arguments></configuration>
           </execution>
           <execution>
             <id>test-minifiers</id>
-            <phase>prepare-package</phase>
+            <phase>generate-resources</phase>
             <goals><goal>npm</goal></goals>
             <configuration><arguments>test</arguments></configuration>
           </execution>
           <execution>
             <id>minify-packaged-resources</id>
-            <phase>prepare-package</phase>
+            <phase>generate-resources</phase>
             <goals><goal>npm</goal></goals>
             <configuration>
-              <arguments>run minify -- "${project.basedir}/src/main/resources" "${project.build.outputDirectory}"</arguments>
+              <arguments>run minify</arguments>
+              <environmentVariables>
+                <VOTEEASY_RESOURCE_SOURCE>${project.basedir}/src/main/resources</VOTEEASY_RESOURCE_SOURCE>
+                <VOTEEASY_RESOURCE_OUTPUT>${project.build.directory}/minified-resources</VOTEEASY_RESOURCE_OUTPUT>
+              </environmentVariables>
             </configuration>
           </execution>
         </executions>

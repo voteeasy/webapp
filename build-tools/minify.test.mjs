@@ -33,7 +33,7 @@ test('JavaScript preserves global functions and CSS keeps relative asset URLs', 
     await assert.rejects(() => compress('function {', '.js'))
 })
 
-test('CLI honours Maven output paths, including Clover and spaces, without a target/classes directory', async () => {
+test('CLI prepares resources in a separate directory with spaces before Maven copies them', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'voteeasy clover '))
     try {
         const source = join(directory, 'src/main/resources')
@@ -47,7 +47,13 @@ test('CLI honours Maven output paths, including Clover and spaces, without a tar
         assert.equal(await readFile(join(output, 'static/css/signin.css'), 'utf8'), '.example{color:red}')
         assert.equal(await readFile(join(source, 'static/css/signin.css'), 'utf8'), input)
         const pom = await readFile(new URL('../pom.xml', import.meta.url), 'utf8')
-        assert.ok(pom.includes('run minify -- "${project.basedir}/src/main/resources" "${project.build.outputDirectory}"'))
+        assert.ok(pom.includes('<VOTEEASY_RESOURCE_OUTPUT>${project.build.directory}/minified-resources</VOTEEASY_RESOURCE_OUTPUT>'))
+        assert.ok(pom.includes('<directory>${project.build.directory}/minified-resources</directory>'))
+        const envOutput = join(directory, 'Maven staged resources')
+        execFileSync(process.execPath, [fileURLToPath(new URL('./minify.mjs', import.meta.url))], {
+            env: { ...process.env, VOTEEASY_RESOURCE_SOURCE: source, VOTEEASY_RESOURCE_OUTPUT: envOutput },
+        })
+        assert.equal(await readFile(join(envOutput, 'static/css/signin.css'), 'utf8'), '.example{color:red}')
     } finally {
         await rm(directory, { recursive: true, force: true })
     }
@@ -72,7 +78,7 @@ test('packaging is repeatable and leaves sources and third-party minified files 
         assert.ok(first.after < first.before)
         assert.equal(await readFile(join(output, 'static/example.js'), 'utf8'), content)
         assert.equal(await readFile(join(source, 'static/example.js'), 'utf8'), original)
-        assert.equal(await readFile(join(output, 'static/library.min.js'), 'utf8'), 'unchanged upstream output')
+        assert.equal(await readFile(join(output, 'static/library.min.js'), 'utf8'), 'upstream source')
         await assert.rejects(() => minifyResources(source, source))
     } finally {
         await rm(directory, { recursive: true, force: true })

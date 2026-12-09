@@ -1,4 +1,4 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises'
+import { cp, readdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve, relative, join, extname } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import CleanCSS from 'clean-css'
@@ -35,9 +35,12 @@ export async function compress(text, extension) {
 export async function minifyResources(source, output) {
     const sourceRoot = resolve(source)
     const outputRoot = resolve(output)
-    if (sourceRoot === outputRoot || sourceRoot.startsWith(outputRoot + '/')) {
+    if (sourceRoot === outputRoot || sourceRoot.startsWith(outputRoot + '/') || outputRoot.startsWith(sourceRoot + '/')) {
         throw new Error('Minification output must be separate from source resources')
     }
+    // Prepare a complete resource tree. Maven copies it into the actual classes directory,
+    // which Clover may redirect after plugin configuration has already been interpolated.
+    await cp(sourceRoot, outputRoot, { recursive: true })
     let files = 0
     let before = 0
     let after = 0
@@ -66,9 +69,11 @@ export async function minifyResources(source, output) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-    if (process.argv.length !== 4) {
-        throw new Error('Usage: node minify.mjs <source resources> <Maven output directory>')
+    const source = process.argv[2] || process.env.VOTEEASY_RESOURCE_SOURCE
+    const output = process.argv[3] || process.env.VOTEEASY_RESOURCE_OUTPUT
+    if (!source || !output) {
+        throw new Error('Supply source resources and Maven output directory as arguments or VOTEEASY_RESOURCE_SOURCE/VOTEEASY_RESOURCE_OUTPUT')
     }
-    const result = await minifyResources(process.argv[2], process.argv[3])
+    const result = await minifyResources(source, output)
     console.log(`Minified ${result.files} resource files: ${result.before} -> ${result.after} bytes`)
 }
