@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test minify.test.mjs",
-    "minify": "node minify.mjs ../src/main/resources ../target/classes"
+    "minify": "node minify.mjs"
   },
   "devDependencies": {
     "clean-css": "5.3.3",

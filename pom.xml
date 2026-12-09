@@ -484,7 +484,9 @@
             <id>minify-packaged-resources</id>
             <phase>prepare-package</phase>
             <goals><goal>npm</goal></goals>
-            <configuration><arguments>run minify</arguments></configuration>
+            <configuration>
+              <arguments>run minify -- "${project.basedir}/src/main/resources" "${project.build.outputDirectory}"</arguments>
+            </configuration>
           </execution>
         </executions>
       </plugin>

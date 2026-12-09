@@ -4,6 +4,8 @@ import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import vm from 'node:vm'
+import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 import { compress, minifyResources } from './minify.mjs'
 
 test('HTML retains Thymeleaf attributes, comments, inline code and significant whitespace', async () => {
@@ -29,6 +31,26 @@ test('JavaScript preserves global functions and CSS keeps relative asset URLs', 
     assert.ok(css.includes('../img/logo.png'))
     assert.ok(css.includes('licence'))
     await assert.rejects(() => compress('function {', '.js'))
+})
+
+test('CLI honours Maven output paths, including Clover and spaces, without a target/classes directory', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'voteeasy clover '))
+    try {
+        const source = join(directory, 'src/main/resources')
+        const output = join(directory, 'target/clover/classes')
+        for (const root of [source, output]) await mkdir(join(root, 'static/css'), { recursive: true })
+        const input = '.example {\n    color: red;\n}\n'
+        await writeFile(join(source, 'static/css/signin.css'), input)
+        const result = execFileSync(process.execPath,
+            [fileURLToPath(new URL('./minify.mjs', import.meta.url)), source, output], { encoding: 'utf8' })
+        assert.match(result, /Minified 1 resource files/)
+        assert.equal(await readFile(join(output, 'static/css/signin.css'), 'utf8'), '.example{color:red}')
+        assert.equal(await readFile(join(source, 'static/css/signin.css'), 'utf8'), input)
+        const pom = await readFile(new URL('../pom.xml', import.meta.url), 'utf8')
+        assert.ok(pom.includes('run minify -- "${project.basedir}/src/main/resources" "${project.build.outputDirectory}"'))
+    } finally {
+        await rm(directory, { recursive: true, force: true })
+    }
 })
 
 test('packaging is repeatable and leaves sources and third-party minified files unchanged', async () => {

@@ -12,9 +12,10 @@ mounted at `/var/lib/postgresql`; PostgreSQL stores its cluster under
 
 Implemented as part of [issue #48](https://github.com/voteeasy/webapp/issues/48).
 
-`./mvnw package` minifies application CSS, JavaScript and Thymeleaf HTML under
-`target/classes` during `prepare-package`, before creating and repackaging the
-JAR. Sources under `src/main/resources` are never changed. Development runs
+`./mvnw package` minifies application CSS, JavaScript and Thymeleaf HTML in
+Maven's `${project.build.outputDirectory}` during `prepare-package`, before
+creating and repackaging the JAR. Maven passes the paths explicitly: regular
+builds use `target/classes`, Clover-instrumented builds use `target/clover/classes`. Sources under `src/main/resources` are never changed. Development runs
 continue to use the readable source files.
 
 Maven provisions a pinned Node.js runtime under `target/frontend` and installs

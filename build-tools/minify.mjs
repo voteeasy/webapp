@@ -66,6 +66,9 @@ export async function minifyResources(source, output) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+    if (process.argv.length !== 4) {
+        throw new Error('Usage: node minify.mjs <source resources> <Maven output directory>')
+    }
     const result = await minifyResources(process.argv[2], process.argv[3])
     console.log(`Minified ${result.files} resource files: ${result.before} -> ${result.after} bytes`)
 }
