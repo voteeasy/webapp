@@ -12,6 +12,7 @@ PostgreSQL, Liquibase migrations and server-rendered HTML templates.
 - Use the Maven wrapper (`./mvnw`), not a separately installed Maven.
 - Read `README.md` for local development and database setup.
 - Write new documentation and changelog entries in British English.
+- Refer changes to an GitHub issue or PR if available, do not guess any numbers/URLs.
 
 ## Repository layout
 

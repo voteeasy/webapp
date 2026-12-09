@@ -1,0 +1,36 @@
+package de.voteeasy.configuration;
+
+import org.jsoup.Jsoup;
+import org.junit.jupiter.api.Test;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+class LocalFrontendAssetsTest {
+    private static final Path RESOURCES = Path.of("src/main/resources");
+
+    @Test
+    void templatesDoNotDownloadScriptsOrStylesheetsFromOtherOrigins() throws Exception {
+        try (var templates = Files.walk(RESOURCES.resolve("templates"))) {
+            for (Path template : templates.filter(path -> path.toString().endsWith(".html")).toList()) {
+                var document = Jsoup.parse(Files.readString(template));
+                for (var asset : document.select("script[src], link[rel=stylesheet][href]")) {
+                    String url = asset.attr(asset.tagName().equals("script") ? "src" : "href");
+                    assertThat(url).as("Local asset in %s", template)
+                            .doesNotStartWith("http:").doesNotStartWith("https:").doesNotStartWith("//");
+                }
+            }
+        }
+    }
+
+    @Test
+    void bootstrapCssAndBundleUseTheSameLatestFourXRelease() throws Exception {
+        assertThat(Files.readString(RESOURCES.resolve("static/css/bootstrap.min.css"))).contains("Bootstrap v4.6.2");
+        assertThat(Files.readString(RESOURCES.resolve("static/js/bootstrap.bundle.min.js"))).contains("Bootstrap v4.6.2");
+        String scripts = Files.readString(RESOURCES.resolve("templates/fragments/loadJs.html"));
+        assertThat(scripts.indexOf("/js/jquery.min.js")).isLessThan(scripts.indexOf("/js/bootstrap.bundle.min.js"));
+        assertThat(scripts).doesNotContain("/js/popper", "/js/bootstrap.min.js");
+    }
+}

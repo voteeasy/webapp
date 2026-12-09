@@ -41,9 +41,8 @@
             </div>
         </div>
 
-        <div class="d-flex align-items-center">
-            <div aria-hidden="true" class="spinner-border ml-auto" role="status"></div>
-            <div id="piechart_3d" style="width: 900px; height: 500px;"></div>
+        <div class="position-relative w-100" style="height: 500px;">
+            <canvas id="cardinality-chart" role="img" th:aria-label="#{menu.admin.cardinality}"></canvas>
         </div>
 
     </div>
@@ -51,33 +50,14 @@
 </main>
 <script th:replace="~{fragments/loadJs :: script}"></script>
 
-<script src="https://www.gstatic.com/charts/loader.js" type="text/javascript"></script>
-<script th:inline="javascript" type="text/javascript">
-    google.charts.load("current", {packages: ["corechart"]});
-    google.charts.setOnLoadCallback(drawChart);
-    let i18nTitle = '[[#{menu.admin.cardinality}]]';
-    i18nTitle = i18nTitle.slice(1, -1);
-
-    function drawChart() {
-        let data = new google.visualization.DataTable();
-        data.addColumn('string', 'Table');
-        data.addColumn('number', '#rows');
-        data.addRows([            /*[# th:each="row : ${cardinalityMapChart}"]*/
-            [[${row}]],            /*[/]*/
-        ]);
-        let options = {
-            title: i18nTitle,
-            is3D: true,
-            pieSliceText: 'value-and-percentage',
-        };
-
-        let chart = new google.visualization.PieChart(document.getElementById('piechart_3d'));
-        chart.draw(data, options);
-    }
-
-    $(document).ready(function () {
-        $('.spinner-border').hide();
-    });
+<script th:src="@{/js/chart.umd.min.js}"></script>
+<script th:src="@{/js/voteeasyCharts.js}"></script>
+<script th:inline="javascript">
+    drawVoteEasyPieChart('cardinality-chart', [[#{menu.admin.cardinality}]], [
+        /*[# th:each="row : ${cardinalityMapChart}"]*/
+        [[${row}]],
+        /*[/]*/
+    ]);
 </script>
 
 </body>

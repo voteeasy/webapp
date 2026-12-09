@@ -454,19 +454,39 @@
         <artifactId>clover-maven-plugin</artifactId>
       </plugin>
       <plugin>
-        <groupId>net.alchim31.maven</groupId>
-        <artifactId>yuicompressor-maven-plugin</artifactId>
-        <version>1.5.1</version>
+        <groupId>com.github.eirslett</groupId>
+        <artifactId>frontend-maven-plugin</artifactId>
+        <version>1.15.1</version>
+        <configuration>
+          <workingDirectory>build-tools</workingDirectory>
+          <installDirectory>${project.build.directory}/frontend</installDirectory>
+        </configuration>
         <executions>
           <execution>
-            <goals>
-              <goal>compress</goal>
-            </goals>
+            <id>install-minifier-runtime</id>
+            <phase>prepare-package</phase>
+            <goals><goal>install-node-and-npm</goal></goals>
+            <configuration><nodeVersion>v22.23.5</nodeVersion></configuration>
+          </execution>
+          <execution>
+            <id>install-minifiers</id>
+            <phase>prepare-package</phase>
+            <goals><goal>npm</goal></goals>
+            <configuration><arguments>ci --ignore-scripts --no-audit --no-fund</arguments></configuration>
+          </execution>
+          <execution>
+            <id>test-minifiers</id>
+            <phase>prepare-package</phase>
+            <goals><goal>npm</goal></goals>
+            <configuration><arguments>test</arguments></configuration>
+          </execution>
+          <execution>
+            <id>minify-packaged-resources</id>
+            <phase>prepare-package</phase>
+            <goals><goal>npm</goal></goals>
+            <configuration><arguments>run minify</arguments></configuration>
           </execution>
         </executions>
-        <configuration>
-          <nosuffix>true</nosuffix>
-        </configuration>
       </plugin>
       <plugin>
         <artifactId>maven-surefire-plugin</artifactId>

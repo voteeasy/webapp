@@ -8,6 +8,40 @@ Docker Compose and the integration tests based on `AbstractIT` use `postgres:19-
 mounted at `/var/lib/postgresql`; PostgreSQL stores its cluster under
 `/var/lib/postgresql/19/docker`. Database connections use SCRAM-SHA-256 in Compose.
 
+## Minified packaged resources
+
+Implemented as part of [issue #48](https://github.com/voteeasy/webapp/issues/48).
+
+`./mvnw package` minifies application CSS, JavaScript and Thymeleaf HTML under
+`target/classes` during `prepare-package`, before creating and repackaging the
+JAR. Sources under `src/main/resources` are never changed. Development runs
+continue to use the readable source files.
+
+Maven provisions a pinned Node.js runtime under `target/frontend` and installs
+the locked minifier dependencies from `build-tools/package-lock.json`. No global
+Node.js/npm installation is required. The initial build needs network access to
+download these build tools; the application itself has no runtime dependency on
+them. See `build-tools/package.json` for the pinned Terser, Clean CSS and HTML
+Minifier Terser versions.
+
+Already minified third-party files and the `css/vendor` directory are copied
+unchanged, preserving licences and source maps. HTML compression retains
+Thymeleaf attributes/comments, inline scripts/styles, text spacing, `pre` and
+`textarea` content. JavaScript global names are not renamed. Each packaging run
+reads the original sources, so incremental builds cannot repeatedly compress
+previous output. The build reports file counts and byte totals and fails on
+minifier errors; minifier regression tests run before compression.
+
+## Local UI assets
+
+Bootstrap 4.6.2 CSS and its JavaScript bundle, jQuery 3.7.1, Font Awesome,
+flag-icons and Chart.js are included in the application. Pages do not load
+scripts, stylesheets, fonts or charts from CDNs. Bootstrap's bundle includes
+Popper and is loaded after jQuery. No npm install is needed to build the Webapp.
+The two former Google Charts views use responsive local 2D pie charts; their
+data tables remain available. Release files and licences are documented in
+`src/main/resources/static/licenses/README.md` ([issue #48](https://github.com/voteeasy/webapp/issues/48)).
+
 ## Health probes
 
 Spring Boot Actuator is included in all Maven profiles. Two GET endpoints are

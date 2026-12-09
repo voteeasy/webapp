@@ -33,6 +33,14 @@ Entries are written in British English.
 
 ### Changed
 
+- Minify application CSS, JavaScript and Thymeleaf HTML in packaged JARs before
+  packaging, replacing the timestamp-skipping YUI step. Readable sources,
+  pre-minified vendor assets and executable Thymeleaf template syntax are preserved
+  ([Issue #48]).
+- Updated Bootstrap CSS and JavaScript to 4.6.2 and jQuery to 3.7.1, served locally
+  with Popper included in the Bootstrap bundle. Replaced remote Google Charts
+  with local Chart.js pie charts (2D), keeping the data tables unchanged. UI assets
+  no longer require external downloads ([Issue #48]).
 - Standardised Docker Compose and integration tests on PostgreSQL 19, using
   the versioned Docker data-directory layout and SCRAM authentication in Compose.
   Existing older clusters require migration or an explicit disposable-data
@@ -152,4 +160,5 @@ Entries are written in British English.
 [Issue #44]: https://github.com/voteeasy/webapp/issues/44
 [Issue #46]: https://github.com/voteeasy/webapp/issues/46
 [Issue #47]: https://github.com/voteeasy/webapp/issues/47
+[Issue #48]: https://github.com/voteeasy/webapp/issues/48
 [E2E PR #5]: https://github.com/voteeasy/webapp-e2e-tests/pull/5
