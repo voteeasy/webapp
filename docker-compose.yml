@@ -1,12 +1,12 @@
-# local cleanup docker ps -a -q -f status=exited | xargs docker rm
+# PostgreSQL 19 baseline: https://github.com/voteeasy/webapp/issues/46
 # Build and start the webapp and database: docker compose up --build -d
 # Start only the database for a local Maven run: docker compose up -d postgres
 # Database shell: docker compose exec postgres bash
-# 3. $ docker volume ls/rm to really delete existing data
+# Destructive local test-data reset: ./sh/resetLocal.sh
 services:
   postgres:
-# TODO: keep in sync with AbstractIT in java source tree
-    image: postgres:14.3
+    # Keep in sync with VoteEasyDatabaseContainer, used by AbstractIT.
+    image: postgres:19-alpine
     restart: always
     ports:
       - "5432:5432"
@@ -19,9 +19,9 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_USER: postgres
       POSTGRES_DB: voteeasy
-      POSTGRES_HOST_AUTH_METHOD: password
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
     volumes:
-      - postgres:/var/lib/postgresql/data
+      - postgres:/var/lib/postgresql
 
   webapp:
     build:

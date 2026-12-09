@@ -1,6 +1,36 @@
 # webapp
 VoteEasy - web application
 
+## Database usage: PostgreSQL 19
+
+Docker Compose and the integration tests based on `AbstractIT` use `postgres:19-alpine`
+([issue #46](https://github.com/voteeasy/webapp/issues/46)). The Docker volume is
+mounted at `/var/lib/postgresql`; PostgreSQL stores its cluster under
+`/var/lib/postgresql/19/docker`. Database connections use SCRAM-SHA-256 in Compose.
+
+## Health probes
+
+Spring Boot Actuator is included in all Maven profiles. Two GET endpoints are
+available without login and expose only `{"status":"UP"}` or a failure status:
+
+- `/actuator/health/liveness`: application liveness, independent of the database.
+- `/actuator/health/readiness`: application readiness including a connection check
+  through the configured JDBC DataSource. An unavailable database returns HTTP 503.
+
+Only health is exposed through Actuator, and the other Actuator paths still
+require authentication. Component details and connection errors are not exposed.
+The shared configuration is in `src/main/resources/health.properties`.
+
+Check readiness with:
+
+```sh
+curl -f -H 'Accept: application/json' http://localhost:8080/actuator/health/readiness
+```
+
+The E2E suite runs this check before starting specs and aborts if the application
+is not ready.
+It does not replace account/configuration checks or business workflow tests.
+
 ## Fast development loop (Maven + Docker database)
 
 For everyday development, run Java/Maven on the host and only PostgreSQL in
@@ -96,9 +126,6 @@ WEBAPP_PORT=18080 docker compose up --build -d
 
 The application is then available at <http://localhost:18080>.
 
-HTML templates and static assets (CSS, JavaScript and images) are included
-in the application JAR. Compose configures Spring to load them from the
-classpath; no source-directory mounts are required.
 The application defaults to German on both the host and in Docker, including
 login/logout redirects without a language parameter. Use `?lang=en` to select
 English explicitly.
@@ -124,12 +151,6 @@ After changing the source code, run `docker compose up --build -d` again.
 Plain `docker compose up` (or `docker-compose up`) reuses an existing image;
 it does not rebuild it after source changes.
 
-If login works but the welcome page returns HTTP 500 with
-`Error resolving template [/app/index.html]`, rebuild the image to include
-the corrected relative template names. The templates are present in the JAR;
-view names must not start with `/` when loading them from the classpath.
-No database-volume deletion is necessary.
-
 The image build skips tests because the integration tests require Docker.
 Run the tests separately:
 
@@ -147,4 +168,4 @@ docker compose up -d postgres
 ```
 
 The Compose configuration uses fixed database credentials and is intended
-for local development, not production use.
+for local development, not production use!

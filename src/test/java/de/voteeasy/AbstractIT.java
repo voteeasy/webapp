@@ -10,10 +10,10 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 @ActiveProfiles("test")
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-// ?@ContextConfiguration(initializers = AbstractIT.DockerPostgresDataSourceInitializer.class)
 @Testcontainers
 @AutoConfigureMockMvc
 public abstract class AbstractIT {
+    // PostgreSQL 19 is selected centrally in VoteEasyDatabaseContainer (issue #46).
     @Container
     public static final VoteEasyDatabaseContainer postgreSQLContainer = VoteEasyDatabaseContainer.getInstance();
 

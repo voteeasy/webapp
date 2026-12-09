@@ -5,7 +5,8 @@ import org.testcontainers.containers.PostgreSQLContainer;
 
 @Slf4j
 final class VoteEasyDatabaseContainer extends PostgreSQLContainer<VoteEasyDatabaseContainer> {
-    private static final String IMAGE_VERSION = "postgres:16.9"; // keep in sync with version of live deployment
+    // Keep in sync with docker-compose.yml (https://github.com/voteeasy/webapp/issues/46).
+    private static final String IMAGE_VERSION = "postgres:19-alpine";
     private static VoteEasyDatabaseContainer container;
 
     private VoteEasyDatabaseContainer() {
@@ -25,7 +26,7 @@ final class VoteEasyDatabaseContainer extends PostgreSQLContainer<VoteEasyDataba
         System.setProperty("VE_DB_URL", container.getJdbcUrl());
         System.setProperty("VE_DB_USERNAME", container.getUsername());
         System.setProperty("VE_DB_PASSWORD", container.getPassword());
-        log.info("Starting with URL: {}, USER: {}, PW: {}", container.getJdbcUrl(), container.getUsername(), container.getPassword());
+        log.info("Starting with JDBC URL: {}", container.getJdbcUrl());
         log.info("Finished starting our own PostgreSQL-container and set environment variables.");
 
         // make sure that containers will stop faster as Ryuk can be slow

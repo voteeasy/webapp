@@ -22,7 +22,7 @@ PostgreSQL, Liquibase migrations and server-rendered HTML templates.
 - `src/main/resources/`: application configuration and translation resources.
 - `src/test/java/de/voteeasy/`: unit and integration tests.
 - `src/test/resources/`: test configuration.
-- `sh/`: local development and database management scripts.
+- `sh/`: local development and database management scripts. These need to run on various operating systems (macOS and Linux).
 - `.github/workflows/main.yml`: CI build configuration.
 - `CHANGELOG.md`: notable changes, following Keep a Changelog 1.0.0.
 - `target/`: generated build output; do not edit or commit it.

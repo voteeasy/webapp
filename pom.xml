@@ -76,6 +76,10 @@
   </properties>
   <dependencies>
     <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-actuator</artifactId>
+    </dependency>
+    <dependency>
       <groupId>org.apache.maven.skins</groupId>
       <artifactId>maven-fluido-skin</artifactId>
       <version>2.1.0</version>
@@ -316,10 +320,6 @@
       <dependencies>
         <dependency>
           <groupId>org.springframework.boot</groupId>
-          <artifactId>spring-boot-starter-actuator</artifactId>
-        </dependency>
-        <dependency>
-          <groupId>org.springframework.boot</groupId>
           <artifactId>spring-boot-devtools</artifactId>
           <scope>runtime</scope>
           <optional>true</optional>
@@ -527,6 +527,7 @@
               <goal>build-info</goal>
             </goals>
             <configuration>
+              <time>${maven.build.timestamp}</time>
               <additionalProperties>
                 <encoding.source>UTF-8</encoding.source>
                 <encoding.reporting>UTF-8</encoding.reporting>
