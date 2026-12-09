@@ -25,13 +25,13 @@
                         <input name="userName" th:value="${account.userName}" type="hidden"/>
 
                         <div class="row">
-                            <div class="form-group col-md-8">
+                            <div class="mb-3 col-md-8">
                                 <label class="col-form-label" for="name" th:text="#{login.form.username}"></label>:
                                 <span th:placeholder="#{login.form.username}"
                                       th:text="*{userName}"></span>
                             </div>
                             <div th:replace="~{fragments/showRoles :: showRoles}"></div>
-                            <div class="form-group col-md-8">
+                            <div class="mb-3 col-md-8">
                                 <label class="col-form-label" for="name" th:text="#{changeuser.fullname}"></label>
                                 <input
                                         class="form-control" id="name" th:field="*{fullName}"
@@ -44,11 +44,11 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6 pt-2">
-                                <input class="btn btn-primary ml-2" th:value="#{changeuser.submit}" type="submit">
-                                <input class="btn btn-danger ml-2" th:value="#{menu.resetForm}" type="reset"/>
+                                <input class="btn btn-primary ms-2" th:value="#{changeuser.submit}" type="submit">
+                                <input class="btn btn-danger ms-2" th:value="#{menu.resetForm}" type="reset"/>
                             </div>
 
-                            <div class="form-group col-md-8"></div>
+                            <div class="mb-3 col-md-8"></div>
                         </div>
                     </form>
                 </div>

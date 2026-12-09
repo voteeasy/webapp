@@ -26,9 +26,21 @@ class LocalFrontendAssetsTest {
     }
 
     @Test
-    void bootstrapCssAndBundleUseTheSameLatestFourXRelease() throws Exception {
-        assertThat(Files.readString(RESOURCES.resolve("static/css/bootstrap.min.css"))).contains("Bootstrap v4.6.2");
-        assertThat(Files.readString(RESOURCES.resolve("static/js/bootstrap.bundle.min.js"))).contains("Bootstrap v4.6.2");
+    void templatesUseBootstrapFiveAttributesAndUtilities() throws Exception {
+        try (var templates = Files.walk(RESOURCES.resolve("templates"))) {
+            for (Path path : templates.filter(file -> file.toString().endsWith(".html")).toList()) {
+                String html = Files.readString(path);
+                assertThat(html).as("Bootstrap 5 template %s", path)
+                        .doesNotContain("data-toggle=", "data-target=", "data-dismiss=", "data-backdrop=", "data-keyboard=",
+                                "form-group", "sr-only", "btn-block", "class=\"close\"");
+            }
+        }
+    }
+
+    @Test
+    void bootstrapCssAndBundleUseTheSameFiveXRelease() throws Exception {
+        assertThat(Files.readString(RESOURCES.resolve("static/css/bootstrap.min.css"))).containsPattern("Bootstrap\\s+v5\\.3\\.9");
+        assertThat(Files.readString(RESOURCES.resolve("static/js/bootstrap.bundle.min.js"))).contains("Bootstrap v5.3.9");
         String scripts = Files.readString(RESOURCES.resolve("templates/fragments/loadJs.html"));
         assertThat(scripts.indexOf("/js/jquery.min.js")).isLessThan(scripts.indexOf("/js/bootstrap.bundle.min.js"));
         assertThat(scripts).doesNotContain("/js/popper", "/js/bootstrap.min.js");

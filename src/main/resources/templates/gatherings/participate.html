@@ -13,7 +13,7 @@
         <h1 th:text="#{gathering.participate.head(${gathering.get().name})}"></h1>
         <div th:replace="~{fragments/flashmessage :: flashmessage}"></div>
         <ul>
-            <li><a th:href="@{/gatherings/}"><i class="fas fa-swimmer ml-2"></i> <span th:text="#{menu.gatherings}"></span></a>
+            <li><a th:href="@{/gatherings/}"><i class="fas fa-swimmer ms-2"></i> <span th:text="#{menu.gatherings}"></span></a>
             </li>
             <li><a th:replace="~{fragments/historyBack}"></a></li>
         </ul>
@@ -33,13 +33,13 @@
                 <tr>
                     <td>
                         <a class="btn btn-primary" th:href="@{/votings/proposals/{id}(id=${gathering.get().id})}">
-                            <i class="fas fa-id-card ml-2"></i> <span th:text="#{menu.voteOptions}"></span></a>
+                            <i class="fas fa-id-card ms-2"></i> <span th:text="#{menu.voteOptions}"></span></a>
 
                         <div class="pt-3">
                             <a class="btn btn-success"
                                th:href="@{/votings/proposals/add/{id}(id=${gathering.get().getId()})}"
                                th:if="${#authorization.expression('hasRole(''ROLE_ADMIN'')')}"><i
-                                    class="fas fa-handshake ml-2"></i> <span
+                                    class="fas fa-handshake ms-2"></i> <span
                                     th:text="#{menu.newVoteProposal}"></span></a>
                         </div>
                     </td>

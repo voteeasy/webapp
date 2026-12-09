@@ -43,9 +43,9 @@
                         th:text="${property.createdBy?.userName}"></span></td>
                 <td>
                     <div class="pt-1">
-                        <button class="btn btn-danger" data-toggle="modal"
-                                th:data-target="'#staticBackdrop-'+${property.id}">
-                            <i class="fa fa-trash-alt ml-2"></i> <span th:text="#{properties.delete}"></span>
+                        <button class="btn btn-danger" data-bs-toggle="modal"
+                                th:data-bs-target="'#staticBackdrop-'+${property.id}">
+                            <i class="fa fa-trash-alt ms-2"></i> <span th:text="#{properties.delete}"></span>
                         </button>
 
                         <form action="#" method="post"
@@ -54,21 +54,19 @@
                         </form>
 
                         <div aria-hidden="true" aria-labelledby="staticBackdropLabel" class="modal fade"
-                             data-backdrop="static"
-                             data-keyboard="false" tabindex="-1" th:id="'staticBackdrop-'+${property.id}">
+                             data-bs-backdrop="static"
+                             data-bs-keyboard="false" tabindex="-1" th:id="'staticBackdrop-'+${property.id}">
                             <div class="modal-dialog modal-dialog-centered">
                                 <div class="modal-content">
                                     <div class="modal-header">
                                         <h5 class="modal-title" id="staticBackdropLabel" th:text="#{modal.title}"></h5>
-                                        <button class="close" data-dismiss="modal" th:aria-label="#{modal.close}"
-                                                type="button">
-                                            <span aria-hidden="true">&times;</span>
-                                        </button>
+                                        <button class="btn-close" data-bs-dismiss="modal" th:aria-label="#{modal.close}"
+                                                type="button"></button>
                                     </div>
                                     <div class="modal-body" th:text="#{properties.delete.modal(${property.key})}">
                                     </div>
                                     <div class="modal-footer">
-                                        <button class="btn btn-secondary" data-dismiss="modal"
+                                        <button class="btn btn-secondary" data-bs-dismiss="modal"
                                                 th:text="#{tenants.delete.modal.no}"
                                                 type="button"></button>
                                         <button class="btn btn-primary"

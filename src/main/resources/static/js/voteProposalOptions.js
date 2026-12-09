@@ -12,8 +12,8 @@ $(document).ready(function () {
             x++;
 
             $(wrapper).append('<div class="row">'
-                + '<div id="optionsRow' + x + '" class="form-group col-md-4">'
-                + '<div class="form-group col-md-3">'
+                + '<div id="optionsRow' + x + '" class="mb-3 col-md-4">'
+                + '<div class="mb-3 col-md-3">'
                 + '<label htmlFor="options' + x + '" className="col-form-label">Inhalt</label>'
                 + '<input id="options" th:field="*{options}" type="text" className="form-control" placeholder="Deine Wahloption"/>'
                 + '<span th:if="${#fields.hasErrors(\'options\')}" th:errors="*{options}" className="text-danger"></span>'

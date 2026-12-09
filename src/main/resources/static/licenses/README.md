@@ -5,13 +5,18 @@ or external asset download is needed when building or running VoteEasy.
 
 | Package | Version | Local files |
 | --- | --- | --- |
-| bootstrap | 4.6.2 | `css/bootstrap.min.css`, `js/bootstrap.bundle.min.js` and source maps |
+| bootstrap | 5.3.9 | `css/bootstrap.min.css`, `js/bootstrap.bundle.min.js` and source maps |
 | jquery | 3.7.1 | `js/jquery.min.js` and source map |
 | chart.js | 4.5.1 | `js/chart.umd.min.js` and source map |
 
-Bootstrap's bundle includes Popper 1.x; do not load a second Popper or Bootstrap
-script. jQuery must precede the bundle. Licence files are retained alongside
-this document; Bootstrap's bundle also contains Popper's licence notice.
+Bootstrap's bundle includes Popper 2; do not load a second Popper or Bootstrap
+script. Bootstrap uses native JavaScript APIs and `data-bs-*` attributes. jQuery
+is retained only for VoteEasy's existing form scripts. Licence files are retained
+alongside this document; Bootstrap's bundle also contains Popper's licence notice.
+
+Bootstrap release archive: https://registry.npmjs.org/bootstrap/-/bootstrap-5.3.9.tgz
+The CSS/JavaScript distributions and source maps are copied unchanged from
+`package/dist`; `package/LICENSE` is retained as `bootstrap-LICENSE`.
 
 ## Charts: origin and local replacement
 

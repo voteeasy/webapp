@@ -31,7 +31,7 @@
                 <div class="card-body">
                     <div class="col-md-10">
                         <div class="row">
-                            <div class="form-group col-md-8">
+                            <div class="mb-3 col-md-8">
                                 <label class="col-form-label" for="key"
                                        th:text="#{headers.key}"></label>
                                 <input
@@ -45,7 +45,7 @@
                         </div>
 
                         <div class="row">
-                            <div class="form-group col-md-8">
+                            <div class="mb-3 col-md-8">
                                 <label class="col-form-label" for="value"
                                        th:text="#{headers.value}"></label>
                                 <input
@@ -59,10 +59,10 @@
                         </div>
 
                         <div class="row">
-                            <div class="form-group col-md-8">
+                            <div class="mb-3 col-md-8">
                                 <label class="col-form-label" for="type"
                                        th:text="#{headers.type}"></label>
-                                <select class="form-control" id="type" th:field="*{type}">
+                                <select class="form-select" id="type" th:field="*{type}">
                                     <option th:each="settingType : ${T(de.voteeasy.settings.tenant.SettingType).values()}"
                                             th:text="#{'property.type.'+ ${settingType}}"
                                             th:value="${settingType}"></option>
@@ -73,10 +73,10 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="form-group col-md-8">
+                            <div class="mb-3 col-md-8">
                                 <label class="col-form-label" for="scope"
                                        th:text="#{headers.scope}"></label>
-                                <select class="form-control" id="scope" th:field="*{scope}">
+                                <select class="form-select" id="scope" th:field="*{scope}">
                                     <option th:each="settingScope : ${T(de.voteeasy.settings.tenant.SettingScope).values()}"
                                             th:text="#{'property.scope.'+ ${settingScope}}"
                                             th:value="${settingScope}"></option>
@@ -89,12 +89,12 @@
                     </div>
                     <div class="row">
                         <div class="col-md-8 pt-1">
-                            <input class="btn btn-primary ml-2" th:value="#{property.create.save}"
+                            <input class="btn btn-primary ms-2" th:value="#{property.create.save}"
                                    type="submit">
-                            <input class="btn btn-danger ml-2" th:value="#{menu.resetForm}" type="reset"/>
+                            <input class="btn btn-danger ms-2" th:value="#{menu.resetForm}" type="reset"/>
                         </div>
 
-                        <div class="form-group col-md-8"></div>
+                        <div class="mb-3 col-md-8"></div>
                     </div>
                 </div>
             </div>

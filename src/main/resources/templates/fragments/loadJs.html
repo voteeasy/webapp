@@ -3,12 +3,12 @@
 <body>
 <div th:fragment="loadJs">
     <script th:src="@{/js/jquery.min.js}"></script>
-    <!-- Bootstrap 4.6.2 bundle includes Popper; jQuery must be loaded first. -->
+    <!-- Bootstrap 5 includes Popper 2; jQuery is retained for VoteEasy's own form scripts. -->
     <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
     <script>
-        $(function () {
-            $('[data-toggle="refresh-tooltip"]').tooltip()
-        })
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (element) {
+            bootstrap.Tooltip.getOrCreateInstance(element);
+        });
     </script>
 </div>
 </body>

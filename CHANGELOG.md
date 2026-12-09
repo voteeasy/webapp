@@ -33,6 +33,11 @@ Entries are written in British English.
 
 ### Changed
 
+- Migrated all templates to Bootstrap 5.3.9, served locally with Popper 2.
+  Updated form/spacing utilities, dark navigation, modal and alert controls, and
+  native tooltip APIs. Retained jQuery for existing application form scripts.
+  E2E tests cover menus, role colours, mobile navigation, dialogs and clipboard
+  feedback; proposal IDs now use a CSS-independent test selector ([Issue #48]).
 - Minify application CSS, JavaScript and Thymeleaf HTML in packaged JARs before
   packaging, replacing the timestamp-skipping YUI step. Readable sources,
   pre-minified vendor assets and executable Thymeleaf template syntax are preserved

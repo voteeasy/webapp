@@ -4,7 +4,7 @@
       xmlns:th="https://www.thymeleaf.org">
 <body>
 <div sec:authorize="isAuthenticated()">
-    <div class="form-group col-md-8" th:fragment="showRoles">
+    <div class="mb-3 col-md-8" th:fragment="showRoles">
         <span th:text="#{footer.roles}"></span>
         <ul class="list-group" th:each="role : ${#authentication.getAuthorities()}"
             th:if="${role.authority == 'ROLE_USER' or role.authority == 'ROLE_ADMIN' or role.authority == 'ROLE_TENANT_ADMIN'}">

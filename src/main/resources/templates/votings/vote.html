@@ -11,7 +11,7 @@
 <div class="container">
     <h1 th:text="#{title.addVote}"></h1>
     <ul>
-        <li><a th:href="@{/}"><i class="fas fa-home ml-2"></i> <span th:text="#{menu.home}"></span></a></li>
+        <li><a th:href="@{/}"><i class="fas fa-home ms-2"></i> <span th:text="#{menu.home}"></span></a></li>
         <li><a th:replace="~{fragments/historyBack}"></a></li>
     </ul>
 
@@ -30,7 +30,7 @@
                                 <span
                                         class="text-danger" th:errors="*{selectedOptions}"
                                         th:if="${#fields.hasErrors('selectedOptions')}"></span>
-                            <div class="form-group col-md-8">
+                            <div class="mb-3 col-md-8">
                                 <label class="col-form-label" for="selectedOptions"
                                        th:text="#{headers.options}"></label>
                                 <ol style="list-style-type:none;">
@@ -51,11 +51,11 @@
                     <div class="col-md-10">
                         <div class="row">
                             <div class="col-md-6 pt-2">
-                                <input class="btn btn-primary ml-2" th:value="#{menu.doVote}" type="submit">
-                                <input class="btn btn-danger ml-2" th:value="#{menu.resetForm}" type="reset"/>
+                                <input class="btn btn-primary ms-2" th:value="#{menu.doVote}" type="submit">
+                                <input class="btn btn-danger ms-2" th:value="#{menu.resetForm}" type="reset"/>
                             </div>
 
-                            <div class="form-group col-md-8"></div>
+                            <div class="mb-3 col-md-8"></div>
                         </div>
                     </div>
                 </div>

@@ -20,10 +20,10 @@ body {
     margin-left: 0;
 }
 
-.navbar-dark .navbar-nav .nav-link.admin-menu-organisation {
+.navbar[data-bs-theme="dark"] .navbar-nav .nav-link.admin-menu-organisation {
     color: #ed9b57;
 }
 
-.navbar-dark .navbar-nav .nav-link.admin-menu-superadmin {
+.navbar[data-bs-theme="dark"] .navbar-nav .nav-link.admin-menu-superadmin {
     color: firebrick;
 }

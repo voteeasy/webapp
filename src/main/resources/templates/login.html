@@ -22,20 +22,20 @@
             <div class="alert alert-success" role="alert" th:if="${param.regsuccess}"
                  th:text="#{login.registration.success(${param.u}, ${param.t})}"></div>
 
-            <div class="form-group">
-                <label class="col-form-label sr-only" for="organisation" th:text="#{login.form.tenant}"></label>
+            <div class="mb-3">
+                <label class="col-form-label visually-hidden" for="organisation" th:text="#{login.form.tenant}"></label>
                 <input autocomplete="organisation" autofocus class="form-control" id="organisation" name="organisation"
                        required
                        th:placeholder="#{login.form.tenant.placeholder}" type="text" th:value="${param.tt}">
             </div>
-            <div class="form-group">
-                <label class="col-form-label sr-only" for="username" th:text="#{login.form.username}"></label>
+            <div class="mb-3">
+                <label class="col-form-label visually-hidden" for="username" th:text="#{login.form.username}"></label>
                 <input autocomplete="username" class="form-control" id="username" name="username" required
                        th:placeholder="#{login.form.username.placeholder}" th:value="${param.uu}"
                        type="text">
             </div>
-            <div class="form-group">
-                <label class="col-form-label sr-only" for="password" th:text="#{login.form.password}"></label>
+            <div class="mb-3">
+                <label class="col-form-label visually-hidden" for="password" th:text="#{login.form.password}"></label>
                 <div class="input-group">
                     <input autocapitalize="off" autocomplete="password" autocorrect="off" class="form-control"
                            id="password"
@@ -48,13 +48,13 @@
                     </button>
                 </div>
             </div>
-            <div class="form-group">
+            <div class="mb-3">
                 <input id="remember-me"
                        name="remember-me" type="checkbox"/>
                 <label class="col-form-label"
                        for="remember-me" th:text="#{login.form.rememberme}"></label>
             </div>
-            <button class="btn btn-lg btn-primary btn-block" id="login" th:text="#{login.button}"
+            <button class="btn btn-lg btn-primary w-100" id="login" th:text="#{login.button}"
                     type="submit"></button>
             <p class="mt-5 mb-3 text-muted">&copy; 2020-<span
                     th:text="${#dates.format(#execInfo.now.time, 'yyyy')}"></span> <span th:text="#{title.main}"></span>

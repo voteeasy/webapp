@@ -3,39 +3,39 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       xmlns:th="https://www.thymeleaf.org">
 <body>
-<nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark" th:fragment="nav">
+<nav class="navbar navbar-expand-md fixed-top bg-dark" data-bs-theme="dark" th:fragment="nav">
     <div class="container-fluid">
         <!--/* span class="navbar-brand mb-0 h1" th:text="#{title.main}"></span */-->
         <button aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"
                 class="navbar-toggler"
-                data-target="#navbarCollapse" data-toggle="collapse" type="button">
+                data-bs-target="#navbarCollapse" data-bs-toggle="collapse" type="button">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarCollapse">
             <a class="navbar-brand" target="_blank" th:href="#{footer.homepage}">
                 <img alt="VoteEasy logo" loading="lazy" th:src="@{/img/logo.png}">
             </a>
-            <ul class="navbar-nav mr-auto">
+            <ul class="navbar-nav me-auto">
                 <li class="nav-item"
                     th:classappend="${(servletPath == '/' || servletPath == '') ? 'active' : ''}">
-                    <a aria-current="page" class="nav-link" th:href="@{/}"><i class="fas fa-home ml-2"></i> <span
+                    <a aria-current="page" class="nav-link" th:href="@{/}"><i class="fas fa-home ms-2"></i> <span
                             th:text="#{menu.home}"></span></a>
                 </li>
                 <li class="nav-item"
                     th:classappend="${servletPath.contains('/gatherings/') || servletPath.contains('/votings/') || servletPath.contains('/results/') ? 'active' : ''}">
                     <a
-                            class="nav-link" th:href="@{/gatherings/}"><i class="fas fa-swimmer ml-2"></i> <span
+                            class="nav-link" th:href="@{/gatherings/}"><i class="fas fa-swimmer ms-2"></i> <span
                             th:text="#{menu.gatherings}"></span></a>
                 </li>
                 <li class="nav-item" th:classappend="${servletPath.contains('/votes/') ? 'active' : ''}">
                     <a
-                            class="nav-link" th:href="@{/votes/}"><i class="fas fa-envelope ml-2"></i> <span
+                            class="nav-link" th:href="@{/votes/}"><i class="fas fa-envelope ms-2"></i> <span
                             th:text="#{menu.votes}"></span></a>
                 </li>
 
                 <li class="nav-item dropdown" sec:authorize="isAuthenticated()"
                     th:classappend="${servletPath.contains('/participation/') || servletPath.contains('/settings/') || servletPath.contains('/tsettings/')? 'active' : ''}">
-                    <a aria-expanded="false" class="nav-link dropdown-toggle" data-toggle="dropdown" href="#"
+                    <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#"
                        id="navbarDropdown"
                        role="button"><i class="fas fa-users-cog" aria-hidden="true"></i>
                         <span th:text="#{menu.settings}"></span>
@@ -91,7 +91,7 @@
 
                 <li class="nav-item dropdown" id="adminmenu" sec:authorize="hasRole('ADMIN')"
                     th:classappend="${servletPath.contains('/admin/') ? 'active' : ''}">
-                    <a aria-expanded="false" class="nav-link dropdown-toggle" data-toggle="dropdown" href="#"
+                    <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#"
                        id="navbarDropdownAdmin"
                        th:classappend="${#authorization.expression('hasRole(''TENANT_ADMIN'')')} ? 'admin-menu-superadmin' : 'admin-menu-organisation'"
                        role="button">
@@ -138,7 +138,7 @@
             </ul>
 
             <div class="my-2 my-lg-0" sec:authorize="isAuthenticated()">
-                <ul class="navbar-nav mr-auto">
+                <ul class="navbar-nav me-auto">
                     <li class="nav-item" th:if="${participation}">
                         <a aria-disabled="true" class="nav-link disabled" href="#" tabindex="-1">
                             <i class="fas fa-handshake" style="color:darkgreen"></i> <span
@@ -146,13 +146,13 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <button class="btn btn-outline-info" data-placement="bottom" data-toggle="refresh-tooltip"
+                        <button class="btn btn-outline-info" data-bs-placement="bottom" data-bs-toggle="tooltip"
                                 onClick="window.location.reload();" th:title="#{tooltip.refresh}"><i
                                 class="fas fa-sync"></i></button>
                     </li>
                     <li class="nav-item">
                         <form action="#" class="nav-link" method="post" th:action="@{/logout}">
-                            <button class="btn btn-sm btn-info btn-block" id="logout" type="submit"><i
+                            <button class="btn btn-sm btn-info w-100" id="logout" type="submit"><i
                                     class="fas fa-sign-out-alt"></i> <span
                                     th:text="#{menu.logout}"></span></button>
                         </form>

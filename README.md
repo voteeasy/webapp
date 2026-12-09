@@ -36,10 +36,11 @@ minifier errors; minifier regression tests run before compression.
 
 ## Local UI assets
 
-Bootstrap 4.6.2 CSS and its JavaScript bundle, jQuery 3.7.1, Font Awesome,
+Bootstrap 5.3.9 CSS and its JavaScript bundle, jQuery 3.7.1, Font Awesome,
 flag-icons and Chart.js are included in the application. Pages do not load
 scripts, stylesheets, fonts or charts from CDNs. Bootstrap's bundle includes
-Popper and is loaded after jQuery. No npm install is needed to build the Webapp.
+Popper 2. Bootstrap interactions use its native APIs; jQuery remains for the
+existing form scripts. Maven installs minifier dependencies automatically.
 The two former Google Charts views use responsive local 2D pie charts; their
 data tables remain available. Release files and licences are documented in
 `src/main/resources/static/licenses/README.md` ([issue #48](https://github.com/voteeasy/webapp/issues/48)).

@@ -15,10 +15,10 @@
     <div th:replace="~{fragments/flashmessage :: flashmessage}"></div>
     <ul>
         <li sec:authorize="hasRole('TENANT_ADMIN')"><a th:href="@{/settings/tenant/add}"> <i
-                class="fas fa-user-plus ml-2"></i> <span
+                class="fas fa-user-plus ms-2"></i> <span
                 th:text="#{tenants.new}"></span></a></li>
         <li sec:authorize="hasRole('TENANT_ADMIN')"><a th:href="@{/tsettings/properties/keys}"> <i
-                class="fas fa-key ml-2"></i> <span
+                class="fas fa-key ms-2"></i> <span
                 th:text="#{menu.tenantadmin.keys}"></span></a></li>
         <li><a th:replace="~{fragments/historyBack}"></a></li>
         <li sec:authorize="hasRole('TENANT_ADMIN')"><a th:href="@{/settings/tenant/export}">
@@ -60,7 +60,7 @@
                               method="get"
                               th:action="@{/tsettings/properties/{tenantId}(tenantId=${tenant.id})}">
                             <button class="btn btn-outline-info">
-                                <i class="fas fa-list ml-2"></i>
+                                <i class="fas fa-list ms-2"></i>
                                 <span th:text="#{menu.tenantadmin.settings}"></span>
                             </button>
                         </form>
@@ -71,7 +71,7 @@
                               method="get"
                               th:action="@{/tsettings/properties/add/{tenantId}(tenantId=${tenant.id})}">
                             <button class="btn btn-outline-success">
-                                <i class="fas fa-user-plus ml-2"></i>
+                                <i class="fas fa-user-plus ms-2"></i>
                                 <span th:text="#{settings.new}"></span>
                             </button>
                         </form>
@@ -82,7 +82,7 @@
                               method="get"
                               th:action="@{/admin/cardinality/{tenantId}(tenantId=${tenant.id})}">
                             <button class="btn btn-outline-dark">
-                                <i class="fas fa-table ml-2"></i>
+                                <i class="fas fa-table ms-2"></i>
                                 <span th:text="#{menu.admin.cardinality}"></span>
                             </button>
                         </form>
@@ -93,7 +93,7 @@
                               method="post"
                               th:action="@{/settings/tenant/toggle/{tenantId}(tenantId=${tenant.id})}">
                             <button class="btn btn-outline-primary" data-cy="toggle">
-                                <i class="fas fa-toggle-on ml-2"></i>
+                                <i class="fas fa-toggle-on ms-2"></i>
                                 <span th:if="${tenant.enabled}"
                                       th:text="#{tenants.toggle.off}"></span>
                                 <span th:text="#{tenants.toggle.on}"
@@ -103,9 +103,9 @@
                     </div>
 
                     <div class="pt-1">
-                        <button class="btn btn-outline-danger" data-toggle="modal"
-                                th:data-target="'#staticBackdrop-'+${tenant.id}">
-                            <i class="fa fa-trash-alt ml-2"></i> <span th:text="#{tenants.delete}"></span>
+                        <button class="btn btn-outline-danger" data-bs-toggle="modal"
+                                th:data-bs-target="'#staticBackdrop-'+${tenant.id}">
+                            <i class="fa fa-trash-alt ms-2"></i> <span th:text="#{tenants.delete}"></span>
                         </button>
 
                         <form action="#" method="post"
@@ -114,21 +114,19 @@
                         </form>
 
                         <div aria-hidden="true" aria-labelledby="staticBackdropLabel" class="modal fade"
-                             data-backdrop="static"
-                             data-keyboard="false" tabindex="-1" th:id="'staticBackdrop-'+${tenant.id}">
+                             data-bs-backdrop="static"
+                             data-bs-keyboard="false" tabindex="-1" th:id="'staticBackdrop-'+${tenant.id}">
                             <div class="modal-dialog modal-dialog-centered">
                                 <div class="modal-content">
                                     <div class="modal-header">
                                         <h5 class="modal-title" id="staticBackdropLabel" th:text="#{modal.title}"></h5>
-                                        <button class="close" data-dismiss="modal" th:aria-label="#{modal.close}"
-                                                type="button">
-                                            <span aria-hidden="true">&times;</span>
-                                        </button>
+                                        <button class="btn-close" data-bs-dismiss="modal" th:aria-label="#{modal.close}"
+                                                type="button"></button>
                                     </div>
                                     <div class="modal-body" th:text="#{tenants.delete.modal(${tenant.name})}">
                                     </div>
                                     <div class="modal-footer">
-                                        <button class="btn btn-secondary" data-dismiss="modal"
+                                        <button class="btn btn-secondary" data-bs-dismiss="modal"
                                                 th:text="#{tenants.delete.modal.no}"
                                                 type="button"></button>
                                         <button class="btn btn-primary"

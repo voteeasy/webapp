@@ -27,7 +27,7 @@
                 <div class="card-body">
                     <div class="col-md-10">
                         <div class="row">
-                            <div class="form-group col-md-8">
+                            <div class="mb-3 col-md-8">
                                 <label class="col-form-label" for="itemofagenda"
                                        th:text="#{headers.itemofagenda}"></label>
                                 <input
@@ -41,7 +41,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="form-group col-md-8">
+                            <div class="mb-3 col-md-8">
                                 <label class="col-form-label" for="name" th:text="#{proposal.create.name}"></label>
                                 <input
                                         class="form-control" id="name" th:field="*{name}"
@@ -53,7 +53,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="form-group col-md-8">
+                            <div class="mb-3 col-md-8">
                                 <label class="col-form-label" for="isAnonymized"
                                        th:text="#{proposal.create.anonymized}"></label>
                                 <input class="form-control" id="isAnonymized" th:field="*{anonymized}"
@@ -61,7 +61,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="form-group col-md-8">
+                            <div class="mb-3 col-md-8">
                                 <label class="col-form-label" for="isAdminAllowedToVote"
                                        th:text="#{proposal.create.adminvote}"></label>
                                 <input class="form-control" id="isAdminAllowedToVote" th:field="*{adminAllowedToVote}"
@@ -80,13 +80,13 @@
                 <div class="card-body">
                     <div class="col-md-10">
                         <div class="row">
-                            <div class="form-group col-md-8">
+                            <div class="mb-3 col-md-8">
                                 <div class="alert alert-info" role="alert" th:text="#{proposal.create.sorting}"></div>
                             </div>
                         </div>
                         <!--/* manually add 10 option boxes */-->
                         <div class="row" th:each="number : ${#numbers.sequence( 0, 9, 1)}">
-                            <div class="form-group col-md-8">
+                            <div class="mb-3 col-md-8">
                                 <label class="col-form-label" th:for="${'options['+number+']'}"
                                        th:text="#{proposal.create.optionHeader}"></label>
                                 <input
@@ -105,10 +105,10 @@
 
                         <!--/* dynamic addition not working properly
                                             <div class="row">
-                                                <div id="addOptionWrapper" class="form-group col-md-8">
+                                                <div id="addOptionWrapper" class="mb-3 col-md-8">
                                                     <label for="options" class="col-form-label">Options</label>
                                                 </div>
-                                                <div class="form-group col-md-12">
+                                                <div class="mb-3 col-md-12">
                                                     <input id="addOptionButton" type="button" value="Weitere Option eintragen"
                                                            class="form-control col-md-4"/>
                                                 </div>
@@ -118,17 +118,17 @@
                                                     <input class="btn btn-danger" th:value="#{menu.resetForm}" type="reset"/>
                                                 </div>
 
-                                                <div class="form-group col-md-8"></div>
+                                                <div class="mb-3 col-md-8"></div>
                                             </div>
                                             */-->
                         <div class="row">
                             <div class="col-md-8 pt-1">
-                                <input class="btn btn-primary ml-2" th:value="#{proposal.create.save}"
+                                <input class="btn btn-primary ms-2" th:value="#{proposal.create.save}"
                                        type="submit">
-                                <input class="btn btn-danger ml-2" th:value="#{menu.resetForm}" type="reset"/>
+                                <input class="btn btn-danger ms-2" th:value="#{menu.resetForm}" type="reset"/>
                             </div>
 
-                            <div class="form-group col-md-8"></div>
+                            <div class="mb-3 col-md-8"></div>
                         </div>
                     </div>
                 </div>
