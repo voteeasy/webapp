@@ -32,4 +32,4 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./target/site
           publish_branch: gh-pages
-          commit_message: "#50: Update site due to: ${{ github.event.head_commit.message }}"
+          commit_message: "Issue #50: Update site due to: ${{ github.event.head_commit.message }}"
