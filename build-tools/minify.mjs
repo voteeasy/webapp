@@ -75,5 +75,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
         throw new Error('Supply source resources and Maven output directory as arguments or VOTEEASY_RESOURCE_SOURCE/VOTEEASY_RESOURCE_OUTPUT')
     }
     const result = await minifyResources(source, output)
-    console.log(`Minified ${result.files} resource files: ${result.before} -> ${result.after} bytes`)
+    const percentSaved = result.before ? Math.round((result.before - result.after) / result.before * 100) : 0
+    console.log(`Minified ${result.files} resource files: ${result.before} -> ${result.after} bytes (${percentSaved.toFixed(2)}% saved)`)
 }
