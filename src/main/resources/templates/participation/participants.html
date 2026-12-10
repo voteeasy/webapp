@@ -14,7 +14,7 @@
     <h1 th:text="#{title.participants}"></h1>
     <div th:replace="~{fragments/flashmessage :: flashmessage}"></div>
     <ul>
-        <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/gatherings/}"> <i class="fas fa-handshake ml-2"></i>
+        <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/gatherings/}"> <i class="fas fa-handshake ms-2"></i>
             <span
                     th:text="#{menu.gatherings}"></span></a></li>
         <li><a th:replace="~{fragments/historyBack}"></a></li>

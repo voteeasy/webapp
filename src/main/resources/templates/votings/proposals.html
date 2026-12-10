@@ -8,6 +8,7 @@
     <meta content="10" http-equiv="Refresh">
     <title th:text="#{title.proposal.overview}"></title>
     <link th:replace="~{fragments/headCss :: link}">
+    <link rel="stylesheet" media="print" th:href="@{/css/gatherings-print.css}">
 </head>
 <body>
 <nav th:replace="~{fragments/navbar :: nav}"></nav>
@@ -16,10 +17,10 @@
     <div th:replace="~{fragments/flashmessage :: flashmessage}"></div>
     <div th:insert="~{fragments/principal :: principal}"></div>
     <ul>
-        <li><a th:href="@{/}"><i class="fas fa-home ml-2"></i> <span th:text="#{menu.home}"></span></a></li>
+        <li><a th:href="@{/}"><i class="fas fa-home ms-2"></i> <span th:text="#{menu.home}"></span></a></li>
         <li th:if="${#authorization.expression('hasRole(''ROLE_ADMIN'')') && !proposals.isEmpty()}">
             <a th:href="@{/votings/proposals/add/{id}(id=${proposals.iterator().next().gathering.id})}">
-                <i class="fas fa-handshake ml-2"></i> <span th:text="#{menu.newVoteProposal}"></span></a>
+                <i class="fas fa-handshake ms-2"></i> <span th:text="#{menu.newVoteProposal}"></span></a>
         </li>
         <li><a th:replace="~{fragments/historyBack}"></a></li>
     </ul>
@@ -48,7 +49,7 @@
                 <td th:text="${proposal.itemOfAgenda + ': ' + proposal.name}"
                     th:unless="${#strings.isEmpty(proposal.itemOfAgenda)}"></td>
                 <td>
-                    <div class="sr-only" th:text="${proposal.id}"></div>
+                    <div class="visually-hidden" data-cy="proposal-id" th:text="${proposal.id}"></div>
                     <span th:if="${proposal.isAnonymized}"><i class="fas fa-lock fa-3x pt-2"></i></span>
                     <span th:unless="${proposal.isAnonymized}"><i class="fas fa-lock-open fa-3x pt-2"></i></span>
                     <span th:if="${proposal.isAdminAllowedToVote}">
@@ -62,7 +63,7 @@
                     <a class="btn btn-primary"
                        th:href="@{/votings/vote/{id}(id=${proposal.id})}"
                        th:if="${proposal.startedAt != null && proposal.stoppedAt == null && (proposal.isAdminAllowedToVote() && #authorization.expression('hasRole(''ROLE_ADMIN'')') || !#authorization.expression('hasRole(''ROLE_ADMIN'')'))}">
-                        <i class="fas fa-business-time ml-2"></i> <span th:text="#{menu.doVote}"></span></a>
+                        <i class="fas fa-business-time ms-2"></i> <span th:text="#{menu.doVote}"></span></a>
 
                     <span th:if="${(proposal.startedAt == null && proposal.stoppedAt != null) || (proposal.startedAt == null && proposal.stoppedAt == null)}"
                           th:text="#{voting.notStarted}"></span>
@@ -73,7 +74,7 @@
                     <div class="pt-1"
                          th:if="${#authorization.expression('hasRole(''ROLE_ADMIN'')') || (proposal.stoppedAt != null)}">
                         <a class="btn btn-info" th:href="@{/votes/proposal/{id}(id=${proposal.id})}">
-                            <i class="fas fa-list ml-2"></i> <span th:text="#{menu.showAllVotes}"></span></a>
+                            <i class="fas fa-list ms-2"></i> <span th:text="#{menu.showAllVotes}"></span></a>
                     </div>
                 </td>
                 <td>
@@ -95,13 +96,13 @@
                         <a class="btn btn-warning pt-2"
                            th:href="@{/votings/proposals/endVoting/{id}(id=${proposal.id})}"
                            th:if="${proposal.stoppedAt == null && proposal.startedAt != null}">
-                            <i class="fas fa-stop ml-2"></i> <span th:text="#{menu.endVoting}"></span></a>
+                            <i class="fas fa-stop ms-2"></i> <span th:text="#{menu.endVoting}"></span></a>
                     </div>
                     <div class="pt-2">
                         <form action="#" method="post"
                               th:action="@{/votings/proposals/delete/{id}(id=${proposal.id})}">
                             <button class="btn btn-danger" type="submit">
-                                <i class="fa fa-trash-alt ml-2"></i> <span
+                                <i class="fa fa-trash-alt ms-2"></i> <span
                                     th:text="#{menu.deleteProposal}"></span>
                             </button>
                         </form>

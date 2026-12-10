@@ -1,5 +1,6 @@
 # Maven build output (also in submodules)
 target/
+/build-tools/node_modules/
 
 # IDE metadata: IntelliJ IDEA, Eclipse, VS Code and NetBeans
 /.idea/*

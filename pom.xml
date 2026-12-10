@@ -341,6 +341,25 @@
   </profiles>
   <build>
     <defaultGoal>clean clover:instrument install</defaultGoal>
+    <resources>
+      <resource>
+        <directory>${project.build.directory}/minified-resources</directory>
+        <filtering>true</filtering>
+        <includes>
+          <include>**/application*.yml</include>
+          <include>**/application*.yaml</include>
+          <include>**/application*.properties</include>
+        </includes>
+      </resource>
+      <resource>
+        <directory>${project.build.directory}/minified-resources</directory>
+        <excludes>
+          <exclude>**/application*.yml</exclude>
+          <exclude>**/application*.yaml</exclude>
+          <exclude>**/application*.properties</exclude>
+        </excludes>
+      </resource>
+    </resources>
     <pluginManagement>
       <plugins>
         <plugin>
@@ -454,19 +473,59 @@
         <artifactId>clover-maven-plugin</artifactId>
       </plugin>
       <plugin>
-        <groupId>net.alchim31.maven</groupId>
-        <artifactId>yuicompressor-maven-plugin</artifactId>
-        <version>1.5.1</version>
+        <groupId>com.github.eirslett</groupId>
+        <artifactId>frontend-maven-plugin</artifactId>
+        <version>1.15.1</version>
+        <configuration>
+          <workingDirectory>build-tools</workingDirectory>
+          <installDirectory>${project.build.directory}/frontend</installDirectory>
+        </configuration>
         <executions>
           <execution>
+            <id>install-minifier-runtime</id>
+            <phase>generate-resources</phase>
             <goals>
-              <goal>compress</goal>
+              <goal>install-node-and-npm</goal>
             </goals>
+            <configuration>
+              <nodeVersion>v26.15.0</nodeVersion>
+            </configuration>
+          </execution>
+          <execution>
+            <id>install-minifiers</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>npm</goal>
+            </goals>
+            <configuration>
+              <arguments>ci --ignore-scripts --no-audit --no-fund</arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>test-minifiers</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>npm</goal>
+            </goals>
+            <configuration>
+              <arguments>test</arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>minify-packaged-resources</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>npm</goal>
+            </goals>
+            <configuration>
+              <arguments>run minify</arguments>
+              <environmentVariables>
+                <VOTEEASY_RESOURCE_SOURCE>${project.basedir}/src/main/resources</VOTEEASY_RESOURCE_SOURCE>
+                <VOTEEASY_RESOURCE_OUTPUT>${project.build.directory}/minified-resources</VOTEEASY_RESOURCE_OUTPUT>
+              </environmentVariables>
+            </configuration>
           </execution>
         </executions>
-        <configuration>
-          <nosuffix>true</nosuffix>
-        </configuration>
       </plugin>
       <plugin>
         <artifactId>maven-surefire-plugin</artifactId>

@@ -1,6 +1,63 @@
-/* Move down content because we have a fixed navbar that is 3.5rem tall */
-body {
-    padding-top: 4.5rem;
+.public-form-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    min-height: 100vh;
+    padding-block: 40px;
+}
+
+.public-form-content {
+    display: flow-root;
+    overflow-wrap: anywhere;
+}
+
+.selfservice-qr {
+    width: 12rem;
+    image-rendering: pixelated;
+}
+
+@media print {
+    .public-form-page {
+        display: block;
+        min-height: 0;
+        padding: 0;
+    }
+
+    .public-form-content {
+        width: 100%;
+    }
+
+    #show-creds-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4mm;
+        margin-inline: 0;
+        break-inside: avoid;
+    }
+
+    #show-creds-details > .col {
+        width: auto;
+        padding: 0;
+        margin-top: 0;
+        break-inside: avoid;
+    }
+
+    #show-creds-details .card {
+        break-inside: avoid;
+    }
+
+    #show-creds-details .card-body {
+        padding: 3mm;
+    }
+
+    .selfservice-qr {
+        width: 36mm;
+    }
+}
+
+.welcome-icon {
+    font-size: clamp(4rem, 10vw, 8rem);
+    line-height: 1;
 }
 
 /* Keep icon, label and Bootstrap's caret in separate, non-overlapping boxes. */
@@ -20,10 +77,15 @@ body {
     margin-left: 0;
 }
 
-.navbar-dark .navbar-nav .nav-link.admin-menu-organisation {
+.navbar .navbar-nav .nav-item.active > .nav-link {
+    color: var(--bs-navbar-active-color);
+    font-weight: 600;
+}
+
+.navbar[data-bs-theme="dark"] .navbar-nav .nav-link.admin-menu-organisation {
     color: #ed9b57;
 }
 
-.navbar-dark .navbar-nav .nav-link.admin-menu-superadmin {
+.navbar[data-bs-theme="dark"] .navbar-nav .nav-link.admin-menu-superadmin {
     color: firebrick;
 }

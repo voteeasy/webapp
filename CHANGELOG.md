@@ -33,6 +33,19 @@ Entries are written in British English.
 
 ### Changed
 
+- Migrated all templates to Bootstrap 5.3.9, served locally with Popper 2.
+  Updated form/spacing utilities, dark navigation, modal and alert controls, and
+  native tooltip APIs. Retained jQuery for existing application form scripts.
+  E2E tests cover menus, role colours, mobile navigation, dialogs and clipboard
+  feedback; proposal IDs now use a CSS-independent test selector ([Issue #48]).
+- Minify application CSS, JavaScript and Thymeleaf HTML in packaged JARs before
+  packaging, replacing the timestamp-skipping YUI step. Readable sources,
+  pre-minified vendor assets and executable Thymeleaf template syntax are preserved
+  ([Issue #48]).
+- Updated Bootstrap CSS and JavaScript to 4.6.2 and jQuery to 3.7.1, served locally
+  with Popper included in the Bootstrap bundle. Replaced remote Google Charts
+  with local Chart.js pie charts (2D), keeping the data tables unchanged. UI assets
+  no longer require external downloads ([Issue #48]).
 - Standardised Docker Compose and integration tests on PostgreSQL 19, using
   the versioned Docker data-directory layout and SCRAM authentication in Compose.
   Existing older clusters require migration or an explicit disposable-data
@@ -66,6 +79,32 @@ Entries are written in British English.
 
 ### Fixed
 
+- Restored the login stylesheet and centred the login and self-service forms
+  with vertical padding while retaining wide input fields. Enlarged the three
+  self-service selection icons and their click targets ([Issue #48]).
+- Added landscape print layouts for the meeting overview, meeting agenda,
+  proposal list, individual proposal results, participation history and
+  invitation list ([Issue #48]).
+- Show a distinct off-switch icon for disabled invitation tokens and
+  organisations, so the state is distinguishable by shape as well as colour
+  ([Issue #48]).
+- Displayed self-service credentials in responsive cards with larger QR codes.
+  Print styles place the cards side by side and keep the QR codes intact
+  ([Issue #48]).
+- Prevented the navigation bar from covering page headings when menu labels wrap
+  at intermediate screen widths. Restored the visual highlight for the active
+  navigation section and corrected the highlight for pages linked from the
+  administration menu ([Issue #48]).
+- Restored three separate grey sections on the welcome page and added spacing
+  between headings, icons and descriptions after the Bootstrap 5 migration
+  ([Issue #48]).
+- Restored the version information table without row dividers and renamed
+  its second column to ‘Value’ (‘Wert’ in German) ([Issue #48]).
+- Fixed the display of the anonymity and administrator voting checkboxes on the
+  new proposal form and verified that clicking their labels toggles them
+  ([Issue #48]).
+- Use Maven's actual resource output directory for minification, including
+  `target/clover/classes` in instrumented CI builds ([Issue #48]).
 - Display the actual build start time in the version information instead of
   Maven's fixed reproducible-build timestamp from 1980. Build and last-commit
   times are displayed as `yyyy-MM-dd HH:mm:ss (UTC)` ([Issue #46]).
@@ -152,4 +191,5 @@ Entries are written in British English.
 [Issue #44]: https://github.com/voteeasy/webapp/issues/44
 [Issue #46]: https://github.com/voteeasy/webapp/issues/46
 [Issue #47]: https://github.com/voteeasy/webapp/issues/47
+[Issue #48]: https://github.com/voteeasy/webapp/issues/48
 [E2E PR #5]: https://github.com/voteeasy/webapp-e2e-tests/pull/5
