@@ -5,8 +5,12 @@
 
 version: 2
 updates:
-  - package-ecosystem: "maven" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  - package-ecosystem: "maven" # keep main app up2date
+    directory: "/"
+    schedule:
+      interval: "daily"
+  - package-ecosystem: "npm"
+    directory: "/build-tools" # keep minifier stack up2date
     schedule:
       interval: "daily"
   - package-ecosystem: "github-actions"

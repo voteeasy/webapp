@@ -48,7 +48,7 @@
                           th:action="@{/settings/tenant/toggle/{tenantId}(tenantId=${tenant.id})}">
                         <button class="btn btn-outline-secondary border-0">
                             <i class="fas fa-toggle-on fa-3x text-success" th:if="${tenant.enabled}"></i>
-                            <i class="fas fa-toggle-on fa-3x text-danger" th:unless="${tenant.enabled}"></i>
+                            <i class="fas fa-toggle-off fa-3x text-danger" th:unless="${tenant.enabled}"></i>
                         </button>
                     </form>
                 </td>

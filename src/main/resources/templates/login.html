@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html th:lang="${#locale.language}" class="notranslate" translate="no" xmlns:th="https://www.thymeleaf.org">
-<head th:insert="~{fragments/headFavicon}">
+<head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
     <meta content="Loginpage to VoteEasy" name="description">
     <meta content="VoteEasy" name="author">
+    <th:block th:insert="~{fragments/headFavicon}"></th:block>
     <link th:href="@{/css/signin.css}" rel="stylesheet"/>
     <title th:text="#{title.login}"></title>
 </head>
-<body>
+<body class="public-form-page">
 <div class="container">
-    <div class="col-md-10">
+    <div class="public-form-content col-md-10 mx-auto">
         <form class="form-signin" method="post" th:action="@{/login}">
             <img alt="VoteEasy logo" loading="lazy" th:src="@{/img/logo2.png}">
             <div th:replace="~{fragments/flashmessage :: flashmessage}"></div>

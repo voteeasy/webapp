@@ -28,7 +28,7 @@
                     <div class="col-md-10">
                         <div class="row">
                             <div class="mb-3 col-md-8">
-                                <label class="col-form-label" for="itemofagenda"
+                                <label class="form-label fs-5 fw-semibold" for="itemofagenda"
                                        th:text="#{headers.itemofagenda}"></label>
                                 <input
                                         class="form-control" id="itemofagenda" th:field="*{itemOfAgenda}"
@@ -42,7 +42,8 @@
                         </div>
                         <div class="row">
                             <div class="mb-3 col-md-8">
-                                <label class="col-form-label" for="name" th:text="#{proposal.create.name}"></label>
+                                <label class="form-label fs-5 fw-semibold" for="name"
+                                       th:text="#{proposal.create.name}"></label>
                                 <input
                                         class="form-control" id="name" th:field="*{name}"
                                         th:placeholder="#{proposal.create.name}"
@@ -54,18 +55,22 @@
                         </div>
                         <div class="row">
                             <div class="mb-3 col-md-8">
-                                <label class="col-form-label" for="isAnonymized"
-                                       th:text="#{proposal.create.anonymized}"></label>
-                                <input class="form-control" id="isAnonymized" th:field="*{anonymized}"
-                                       type="checkbox"/>
+                                <div class="form-check">
+                                    <input class="form-check-input" id="isAnonymized" th:field="*{anonymized}"
+                                           type="checkbox"/>
+                                    <label class="form-check-label" for="isAnonymized"
+                                           th:text="#{proposal.create.anonymized}"></label>
+                                </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="mb-3 col-md-8">
-                                <label class="col-form-label" for="isAdminAllowedToVote"
-                                       th:text="#{proposal.create.adminvote}"></label>
-                                <input class="form-control" id="isAdminAllowedToVote" th:field="*{adminAllowedToVote}"
-                                       type="checkbox"/>
+                                <div class="form-check">
+                                    <input class="form-check-input" id="isAdminAllowedToVote" th:field="*{adminAllowedToVote}"
+                                           type="checkbox"/>
+                                    <label class="form-check-label" for="isAdminAllowedToVote"
+                                           th:text="#{proposal.create.adminvote}"></label>
+                                </div>
                             </div>
                         </div>
                     </div>

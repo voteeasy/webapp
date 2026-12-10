@@ -5,6 +5,7 @@
     <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
     <title th:text="#{menu.joinGathering}"></title>
     <link th:replace="~{fragments/headCss :: link}">
+    <link rel="stylesheet" media="print" th:href="@{/css/gatherings-print.css}">
 </head>
 <body>
 <nav th:replace="~{fragments/navbar :: nav}"></nav>
@@ -19,11 +20,12 @@
         </ul>
         <h3 th:text="#{gathering.participate.detail}"></h3>
         <div class="table-responsive-md">
-            <table class="table">
+            <table class="table gathering-agenda-table">
                 <thead>
                 <tr>
                     <th th:text="#{headers.commands}"></th>
-                    <th th:if="${gathering.get().getVoteProposals() !=null && !gathering.get().getVoteProposals().isEmpty()}"
+                    <th class="gathering-agenda-column"
+                        th:if="${gathering.get().getVoteProposals() !=null && !gathering.get().getVoteProposals().isEmpty()}"
                         th:text="#{headers.proposals}"></th>
                     <th th:text="#{headers.startedAt}"></th>
                     <th th:text="#{headers.startedBy}"></th>

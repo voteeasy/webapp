@@ -1,0 +1,44 @@
+@page {
+    size: A4 landscape;
+    margin: 12mm;
+}
+
+body > nav {
+    display: none;
+}
+
+body > .container {
+    width: 100%;
+    max-width: none;
+    padding-inline: 0;
+}
+
+.table-responsive-md {
+    overflow: visible;
+}
+
+.table {
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+}
+
+.table .btn {
+    padding: 0.15rem 0.3rem;
+    font-size: 0.85rem;
+}
+
+.table tr {
+    break-inside: avoid;
+}
+
+.gathering-agenda-table tbody tr {
+    break-inside: auto;
+}
+
+.gathering-agenda-table li {
+    break-inside: avoid;
+}
+
+.gathering-agenda-column {
+    width: 50%;
+}

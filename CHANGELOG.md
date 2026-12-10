@@ -79,6 +79,30 @@ Entries are written in British English.
 
 ### Fixed
 
+- Restored the login stylesheet and centred the login and self-service forms
+  with vertical padding while retaining wide input fields. Enlarged the three
+  self-service selection icons and their click targets ([Issue #48]).
+- Added landscape print layouts for the meeting overview, meeting agenda,
+  proposal list, individual proposal results, participation history and
+  invitation list ([Issue #48]).
+- Show a distinct off-switch icon for disabled invitation tokens and
+  organisations, so the state is distinguishable by shape as well as colour
+  ([Issue #48]).
+- Displayed self-service credentials in responsive cards with larger QR codes.
+  Print styles place the cards side by side and keep the QR codes intact
+  ([Issue #48]).
+- Prevented the navigation bar from covering page headings when menu labels wrap
+  at intermediate screen widths. Restored the visual highlight for the active
+  navigation section and corrected the highlight for pages linked from the
+  administration menu ([Issue #48]).
+- Restored three separate grey sections on the welcome page and added spacing
+  between headings, icons and descriptions after the Bootstrap 5 migration
+  ([Issue #48]).
+- Restored the version information table without row dividers and renamed
+  its second column to ‘Value’ (‘Wert’ in German) ([Issue #48]).
+- Fixed the display of the anonymity and administrator voting checkboxes on the
+  new proposal form and verified that clicking their labels toggles them
+  ([Issue #48]).
 - Use Maven's actual resource output directory for minification, including
   `target/clover/classes` in instrumented CI builds ([Issue #48]).
 - Display the actual build start time in the version information instead of

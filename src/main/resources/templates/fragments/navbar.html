@@ -3,7 +3,11 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       xmlns:th="https://www.thymeleaf.org">
 <body>
-<nav class="navbar navbar-expand-md fixed-top bg-dark" data-bs-theme="dark" th:fragment="nav">
+<nav class="navbar navbar-expand-md sticky-top bg-dark mb-3" data-bs-theme="dark" th:fragment="nav"
+     th:with="path=${servletPath + '/'},
+              adminSection=${path.startsWith('/admin/') || path.startsWith('/participation/members/')
+              || path.startsWith('/settings/invitation/') || path.startsWith('/settings/tenant/')
+              || path.startsWith('/tsettings/properties/')}">
     <div class="container-fluid">
         <!--/* span class="navbar-brand mb-0 h1" th:text="#{title.main}"></span */-->
         <button aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"
@@ -34,7 +38,7 @@
                 </li>
 
                 <li class="nav-item dropdown" sec:authorize="isAuthenticated()"
-                    th:classappend="${servletPath.contains('/participation/') || servletPath.contains('/settings/') || servletPath.contains('/tsettings/')? 'active' : ''}">
+                    th:classappend="${!adminSection && (path.startsWith('/participation/') || path.startsWith('/settings/')) ? 'active' : ''}">
                     <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#"
                        id="navbarDropdown"
                        role="button"><i class="fas fa-users-cog" aria-hidden="true"></i>
@@ -90,7 +94,7 @@
                 </li>
 
                 <li class="nav-item dropdown" id="adminmenu" sec:authorize="hasRole('ADMIN')"
-                    th:classappend="${servletPath.contains('/admin/') ? 'active' : ''}">
+                    th:classappend="${adminSection ? 'active' : ''}">
                     <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#"
                        id="navbarDropdownAdmin"
                        th:classappend="${#authorization.expression('hasRole(''TENANT_ADMIN'')')} ? 'admin-menu-superadmin' : 'admin-menu-organisation'"

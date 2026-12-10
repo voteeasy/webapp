@@ -6,6 +6,7 @@
     <meta content="width=device-width, initial-scale=1" name="viewport">
     <title th:text="#{title.main}"></title>
     <link th:replace="~{fragments/headCss :: link}">
+    <link rel="stylesheet" media="print" th:href="@{/css/gatherings-print.css}">
 </head>
 <body>
 <nav th:replace="~{fragments/navbar.html :: nav}"></nav>

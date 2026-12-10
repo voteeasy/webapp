@@ -9,9 +9,9 @@
     <title th:if="not ${param.regsuccess}" th:text="#{selfregister.title}"></title>
     <title th:if="${param.regsuccess}" th:text="#{selfregister.title.success(${param.inittenant})}"></title>
 </head>
-<body>
+<body class="public-form-page">
 <div class="container">
-    <div class="col-md-10">
+    <div class="public-form-content col-md-10 mx-auto">
         <img alt="VoteEasy logo" loading="lazy" th:src="@{/img/logo2.png}">
         <h2 th:if="not ${param.regsuccess}" class="form-signin-heading" th:text="#{selfregister.headline}"></h2>
         <h2 th:if="${param.regsuccess}" class="form-signin-heading"
@@ -38,52 +38,30 @@
         <div id="show-creds" class="alert alert-success" role="alert" th:if="${param.regsuccess}">
             <span th:text="#{selfregister.showcredsintro(${param.inittenant})}"></span>
         </div>
-        <div id="show-creds-details" class="alert alert-light" role="alert" th:if="${param.regsuccess}">
-            <table>
-                <tr>
-                    <th th:text="#{selfregister.table.label.desc}"></th>
-                    <th th:text="#{selfregister.table.label.tenant}"></th>
-                    <th th:text="#{selfregister.table.label.login}"></th>
-                    <th th:text="#{selfregister.table.label.password}"></th>
-                    <th>&nbsp;&nbsp;&nbsp;</th>
-                    <th th:text="#{selfregister.table.label.oneclick}"></th>
-                </tr>
-                <tr>
-                    <td th:text="#{selfregister.table.adminaccount}"></td>
-                    <td><span th:text="${param.inittenant}"></span></td>
-                    <td><span th:text="${param.inittenant}"></span>-admin</td>
-                    <td><span th:text="${param.initapw}"></span></td>
-                    <td></td>
-                    <td><a target="_blank"
-                           th:href="@{/login(tt=${param.inittenant}, uu=${param.inittenant}+'-admin', pp=${param.initapw})}">
-                        <img id="BARCODE-Admin" alt="BARCODE-Admin" loading="lazy"
-                             th:src="@{/qr(tenant=${param.inittenant},user=${param.inittenant}+'-admin',password=${param.initapw})}">
-                        <i class="fas fa-sign-in-alt"></i> <span
-                            th:text="#{menu.login}"></span>
-                    </a>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="5"><br/></td>
-                </tr>
-                <tr>
-                    <td th:text="#{selfregister.table.useraccount}"></td>
-                    <td><span th:text="${param.inittenant}"></span></td>
-                    <td><span th:text="${param.inittenant}"></span></td>
-                    <td><span th:text="${param.initpw}"></span></td>
-                    <td></td>
-                    <td><a target="_blank"
-                           th:href="@{/login(tt=${param.inittenant}, uu=${param.inittenant}, pp=${param.initpw})}">
-                        <img id="BARCODE" alt="BARCODE-Login" loading="lazy"
-                             th:src="@{/qr(tenant=${param.inittenant},user=${param.inittenant},password=${param.initpw})}">
-                        <i
-                                class="fas fa-sign-in-alt"></i> <span
-                            th:text="#{menu.login}"></span>
-
-                    </a>
-                    </td>
-                </tr>
-            </table>
+        <div id="show-creds-details" class="row row-cols-1 row-cols-lg-2 g-3 mb-3" th:if="${param.regsuccess}">
+            <div class="col" th:each="admin : ${ {true, false} }"
+                 th:with="tenant=${param.inittenant?.[0]}, username=${admin ? tenant + '-admin' : tenant},
+                          password=${admin ? param.initapw?.[0] : param.initpw?.[0]}">
+                <section class="card h-100" th:data-cy="${admin ? 'admin-credentials' : 'user-credentials'}">
+                    <div class="card-body">
+                        <h3 class="h5" th:text="${admin} ? #{selfregister.table.adminaccount} : #{selfregister.table.useraccount}"></h3>
+                        <a class="d-flex flex-column align-items-center gap-2 my-3 text-center" target="_blank" rel="noopener"
+                           th:href="@{/login(tt=${tenant},uu=${username},pp=${password})}">
+                            <img class="selfservice-qr img-fluid bg-white p-2" th:id="${admin ? 'BARCODE-Admin' : 'BARCODE'}"
+                                 alt="" th:src="@{/qr(tenant=${tenant},user=${username},password=${password})}">
+                            <span th:text="#{menu.login}"></span>
+                        </a>
+                        <dl class="mb-0 text-break">
+                            <dt th:text="#{selfregister.table.label.tenant}"></dt>
+                            <dd><span th:text="${tenant}"></span></dd>
+                            <dt th:text="#{selfregister.table.label.login}"></dt>
+                            <dd><span th:text="${username}"></span></dd>
+                            <dt th:text="#{selfregister.table.label.password}"></dt>
+                            <dd class="mb-0" data-cy="initial-password"><span th:text="${password}"></span></dd>
+                        </dl>
+                    </div>
+                </section>
+            </div>
         </div>
         <div id="change-pw-alert" class="alert alert-warning" role="alert" th:if="${param.regsuccess}"
              th:text="#{selfregister.accountinfo}"></div>
@@ -104,18 +82,18 @@
             <span
                     class="text-danger" th:errors="*{captcha}"
                     th:if="${#fields.hasErrors('captcha')}"></span>
-            <div>
-                <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="radio" name="captcha" id="inlineRadio1" value="car">
-                    <label class="form-check-label" for="inlineRadio1"><i class="fas fa-car"></i></label>
+            <div class="d-flex flex-wrap gap-3 mb-3">
+                <div class="form-check d-flex align-items-center gap-2 ps-0 mb-0">
+                    <input class="form-check-input m-0" type="radio" name="captcha" id="inlineRadio1" value="car">
+                    <label class="form-check-label p-2" for="inlineRadio1"><i class="fas fa-car fa-2x"></i></label>
                 </div>
-                <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="radio" name="captcha" id="inlineRadio2" value="star">
-                    <label class="form-check-label" for="inlineRadio2"><i class="fas fa-star"></i></label>
+                <div class="form-check d-flex align-items-center gap-2 ps-0 mb-0">
+                    <input class="form-check-input m-0" type="radio" name="captcha" id="inlineRadio2" value="star">
+                    <label class="form-check-label p-2" for="inlineRadio2"><i class="fas fa-star fa-2x"></i></label>
                 </div>
-                <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="radio" name="captcha" id="inlineRadio3" value="bicycle">
-                    <label class="form-check-label" for="inlineRadio3"><i class="fas fa-bicycle"></i></label>
+                <div class="form-check d-flex align-items-center gap-2 ps-0 mb-0">
+                    <input class="form-check-input m-0" type="radio" name="captcha" id="inlineRadio3" value="bicycle">
+                    <label class="form-check-label p-2" for="inlineRadio3"><i class="fas fa-bicycle fa-2x"></i></label>
                 </div>
             </div>
             <span
