@@ -484,25 +484,39 @@
           <execution>
             <id>install-minifier-runtime</id>
             <phase>generate-resources</phase>
-            <goals><goal>install-node-and-npm</goal></goals>
-            <configuration><nodeVersion>v22.23.5</nodeVersion></configuration>
+            <goals>
+              <goal>install-node-and-npm</goal>
+            </goals>
+            <configuration>
+              <nodeVersion>v26.15.0</nodeVersion>
+            </configuration>
           </execution>
           <execution>
             <id>install-minifiers</id>
             <phase>generate-resources</phase>
-            <goals><goal>npm</goal></goals>
-            <configuration><arguments>ci --ignore-scripts --no-audit --no-fund</arguments></configuration>
+            <goals>
+              <goal>npm</goal>
+            </goals>
+            <configuration>
+              <arguments>ci --ignore-scripts --no-audit --no-fund</arguments>
+            </configuration>
           </execution>
           <execution>
             <id>test-minifiers</id>
             <phase>generate-resources</phase>
-            <goals><goal>npm</goal></goals>
-            <configuration><arguments>test</arguments></configuration>
+            <goals>
+              <goal>npm</goal>
+            </goals>
+            <configuration>
+              <arguments>test</arguments>
+            </configuration>
           </execution>
           <execution>
             <id>minify-packaged-resources</id>
             <phase>generate-resources</phase>
-            <goals><goal>npm</goal></goals>
+            <goals>
+              <goal>npm</goal>
+            </goals>
             <configuration>
               <arguments>run minify</arguments>
               <environmentVariables>
