@@ -21,7 +21,7 @@ public class AdminController {
     private final VersionService versionService;
 
     @Autowired
-    public AdminController(AdminService adminService, VersionService versionService) {
+    public AdminController(final AdminService adminService, final VersionService versionService) {
         this.adminService = adminService;
         this.versionService = versionService;
     }
@@ -30,7 +30,7 @@ public class AdminController {
             "/cardinality",
             "/cardinality/{tenantId}"
     })
-    public ModelAndView showCardinality(@PathVariable Optional<UUID> tenantId) {
+    public ModelAndView showCardinality(@PathVariable final Optional<UUID> tenantId) {
         CardinalityResult result = tenantId.isEmpty() ? adminService.calculateCardinalities() : adminService.calculateCardinalities(tenantId.get());
 
         ModelAndView modelAndView = new ModelAndView("admin/cardinality");
@@ -49,5 +49,4 @@ public class AdminController {
         modelAndView.addObject("gitinformation", versionService.getGitProperties());
         return modelAndView;
     }
-
 }

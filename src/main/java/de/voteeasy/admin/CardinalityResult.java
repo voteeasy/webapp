@@ -17,7 +17,7 @@ import lombok.NoArgsConstructor;
 public class CardinalityResult {
     private final Map<String, Long> tableCardinalities = new TreeMap<>(Comparator.comparing(String::toString));
 
-    public void put(String tableName, Long cardinality) {
+    public void put(final String tableName, final Long cardinality) {
         tableCardinalities.put(tableName, cardinality);
     }
 
@@ -39,7 +39,5 @@ public class CardinalityResult {
         innerElements.sort(Comparator.comparing(Object::toString));
 
         return innerElements;
-
     }
-
 }

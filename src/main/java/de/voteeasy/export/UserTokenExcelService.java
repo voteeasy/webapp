@@ -35,7 +35,7 @@ import java.util.Set;
 @Validated
 public class UserTokenExcelService {
 
-    public ResponseEntity<InputStreamResource> export(@NotNull Set<UserToken> tokens) throws IOException {
+    public ResponseEntity<InputStreamResource> export(@NotNull final Set<UserToken> tokens) throws IOException {
         StopWatch sw = new StopWatch();
         sw.start();
 
@@ -48,14 +48,14 @@ public class UserTokenExcelService {
         return ResponseEntity.ok().headers(headers).body(new InputStreamResource(in));
     }
 
-    public ByteArrayInputStream downloadAsExcel(@NotNull Set<UserToken> tokens) throws IOException {
+    public ByteArrayInputStream downloadAsExcel(@NotNull final Set<UserToken> tokens) throws IOException {
         try (Workbook workbook = generateWorkbook(tokens); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             workbook.write(out);
             return new ByteArrayInputStream(out.toByteArray());
         }
     }
 
-    private Workbook generateWorkbook(Set<UserToken> tokens) {
+    private Workbook generateWorkbook(final Set<UserToken> tokens) {
         XSSFWorkbook workbook = new XSSFWorkbook();
         CreationHelper createHelper = workbook.getCreationHelper();
         Sheet sheet = workbook.createSheet("UserToken");

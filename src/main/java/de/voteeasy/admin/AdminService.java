@@ -33,7 +33,7 @@ public class AdminService {
     private final SettingRepository settingRepository;
 
     @Autowired
-    public AdminService(GatheringRepository gatheringRepository, UserRepository userRepository, RoleRepository roleRepository, VoteProposalRepository voteProposalRepository, VoteRepository voteRepository, TenantRepository tenantRepository, OptionRepository optionRepository, ParticipationRepository participationRepository, UserTokenRepository userTokenRepository, SettingRepository settingRepository) {
+    public AdminService(final GatheringRepository gatheringRepository, final UserRepository userRepository, final RoleRepository roleRepository, final VoteProposalRepository voteProposalRepository, final VoteRepository voteRepository, final TenantRepository tenantRepository, final OptionRepository optionRepository, final ParticipationRepository participationRepository, final UserTokenRepository userTokenRepository, final SettingRepository settingRepository) {
         this.gatheringRepository = gatheringRepository;
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
@@ -62,11 +62,11 @@ public class AdminService {
         return result;
     }
 
-    private Optional<Tenant> getTenantById(UUID tenantId) {
+    private Optional<Tenant> getTenantById(final UUID tenantId) {
         return tenantRepository.findById(tenantId);
     }
 
-    public CardinalityResult calculateCardinalities(UUID tenantId) {
+    public CardinalityResult calculateCardinalities(final UUID tenantId) {
         CardinalityResult result = new CardinalityResult();
 
         Optional<Tenant> tenant = getTenantById(tenantId);

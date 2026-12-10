@@ -56,7 +56,7 @@ public class AuthenticationConfiguration {
 
     @Bean
     @Order(1)
-    public SecurityFilterChain filterChain(HttpSecurity http, RememberMeServices rememberMeServices) throws Exception {
+    public SecurityFilterChain filterChain(final HttpSecurity http, final RememberMeServices rememberMeServices) throws Exception {
         http.addFilterBefore(loginTenantAuthenticationFilter(rememberMeServices), UsernamePasswordAuthenticationFilter.class);
         http.securityContext(
                 (securityContext) -> securityContext.securityContextRepository(securityContextRepository()));
@@ -114,7 +114,7 @@ public class AuthenticationConfiguration {
     }
 
     @Bean
-    public LoginTenantAuthenticationFilter loginTenantAuthenticationFilter(RememberMeServices rememberMeServices) throws Exception {
+    public LoginTenantAuthenticationFilter loginTenantAuthenticationFilter(final RememberMeServices rememberMeServices) {
         final LoginTenantAuthenticationFilter filter = new LoginTenantAuthenticationFilter();
         filter.setAuthenticationManager(authenticationManager(null));
         filter.setSecurityContextRepository(securityContextRepository());
@@ -138,5 +138,4 @@ public class AuthenticationConfiguration {
     public AuthenticationManager authenticationManager(final HttpSecurity http) {
         return http.getSharedObject(AuthenticationManagerBuilder.class).build();
     }
-
 }

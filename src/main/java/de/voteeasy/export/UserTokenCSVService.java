@@ -37,11 +37,11 @@ public class UserTokenCSVService {
     private final ApplicationUserService applicationUserService;
 
     @Autowired
-    public UserTokenCSVService(ApplicationUserService applicationUserService) {
+    public UserTokenCSVService(final ApplicationUserService applicationUserService) {
         this.applicationUserService = applicationUserService;
     }
 
-    public void export(HttpServletResponse response, @NotNull Set<UserToken> tokens) throws IOException {
+    public void export(final HttpServletResponse response, @NotNull final Set<UserToken> tokens) throws IOException {
         if (response != null) {
             StopWatch sw = new StopWatch();
             sw.start();

@@ -27,7 +27,7 @@ public class WebLanguageConfigurer implements WebMvcConfigurer {
     }
 
     @Override
-    public void addInterceptors(InterceptorRegistry registry) {
+    public void addInterceptors(final InterceptorRegistry registry) {
         registry.addInterceptor(localeChangeInterceptor());
     }
 
@@ -45,7 +45,7 @@ public class WebLanguageConfigurer implements WebMvcConfigurer {
         private final List<Locale> allowedLocales = List.of(Locale.GERMAN, Locale.GERMANY);
 
         @Override
-        public Locale resolveLocale(@NonNull HttpServletRequest request) {
+        public Locale resolveLocale(@NonNull final HttpServletRequest request) {
             Locale locale = super.resolveLocale(request);
             log.debug("Language seen: {}", locale);
             if (!allowedLocales.contains(locale)) {

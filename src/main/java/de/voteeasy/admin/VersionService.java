@@ -21,8 +21,8 @@ public class VersionService {
     private final BuildProperties buildProperties;
     private final GitProperties gitProperties;
 
-    // TODO #26: why is bean buildProperties not properly wired in?
-    public VersionService(@Autowired(required = false) BuildProperties buildProperties, @Autowired(required = false) GitProperties gitProperties) {
+    // TODO why is bean buildProperties not properly wired in?
+    public VersionService(@Autowired(required = false) final BuildProperties buildProperties, @Autowired(required = false) final GitProperties gitProperties) {
         this.buildProperties = buildProperties;
         this.gitProperties = gitProperties;
     }
