@@ -28,12 +28,12 @@ public class LoginController {
     private final ApplicationUserService applicationUserService;
 
     @Autowired
-    public LoginController(ApplicationUserService applicationUserService) {
+    public LoginController(final ApplicationUserService applicationUserService) {
         this.applicationUserService = applicationUserService;
     }
 
     @GetMapping("/flashmessage")
-    public ModelAndView testFlashMessageTemplate(Model model, RedirectAttributes redirectAttributes) {
+    public ModelAndView testFlashMessageTemplate(final Model model, final RedirectAttributes redirectAttributes) {
         model.addAttribute("flashmessage", "headers.commands");
         redirectAttributes.addFlashAttribute("flashmessage", "headers.commands");
 
@@ -42,7 +42,7 @@ public class LoginController {
 
     @RequestMapping("/username")
     public @ResponseBody
-    String getUserName(@AuthenticationPrincipal String userName, Principal p) {
+    String getUserName(@AuthenticationPrincipal final String userName, final Principal p) {
         log.info("Just for debugging purposes: User {}", userName);
         log.info("Just for debugging purposes: Principal {}", p);
 
@@ -52,7 +52,7 @@ public class LoginController {
     }
 
     @GetMapping("/errormessage/{status}")
-    public ResponseEntity<Object> handleCall(@PathVariable("status") int status) {
+    public ResponseEntity<Object> handleCall(@PathVariable("status") final int status) {
         return switch (status) {
             case 500 -> ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
             case 404 -> ResponseEntity.status(HttpStatus.NOT_FOUND).build();

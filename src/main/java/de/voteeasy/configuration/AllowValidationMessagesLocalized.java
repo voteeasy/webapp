@@ -19,7 +19,7 @@ public class AllowValidationMessagesLocalized {
 
     // inject our own message source into the validation factory of Hibernate
     @Bean
-    public LocalValidatorFactoryBean validator(MessageSource messageSource) {
+    public LocalValidatorFactoryBean validator(final MessageSource messageSource) {
         LocalValidatorFactoryBean bean = new LocalValidatorFactoryBean();
         bean.setValidationMessageSource(messageSource);
         return bean;

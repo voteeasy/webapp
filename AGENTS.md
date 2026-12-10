@@ -112,6 +112,7 @@ number is known, using the existing reference-link style (for example
 
 ## Code conventions
 
+- Remove unused imports in Java source files.
 - Do not use star imports in application code or tests, including static imports.
 - Write test assertions with AssertJ. Use `assertThatThrownBy()` for expected
   exceptions and `assertThatCode().doesNotThrowAnyException()` for calls that

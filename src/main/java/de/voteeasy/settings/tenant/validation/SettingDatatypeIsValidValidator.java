@@ -64,7 +64,7 @@ class ValueTypeParser {
         try {
             value = UUID.fromString(form.getValue());
         } catch (IllegalArgumentException | NullPointerException e) {
-            // value remains null
+            return false;
         }
         return SettingType.UUID.equals(SettingType.parseWithDefault(form.getType())) && !StringUtils.containsWhitespace(key) && value != null && StringUtils.isNotEmpty(key);
     }
