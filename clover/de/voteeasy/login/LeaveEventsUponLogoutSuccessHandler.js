@@ -1,0 +1,10 @@
+var clover = new Object();
+
+// JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
+clover.pageData = {"classes":[{"el":52,"id":607,"methods":[{"el":50,"sc":5,"sl":31}],"name":"LeaveEventsUponLogoutSuccessHandler","sl":22}]}
+
+// JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
+clover.testTargets = {"test_149":{"methods":[{"sl":31}],"name":"logoutRouteIsUnprotectedAndRedirectsToLogin","pass":true,"statements":[{"sl":36},{"sl":41},{"sl":45},{"sl":46},{"sl":47},{"sl":49}]},"test_25":{"methods":[{"sl":31}],"name":"threePartLoginPersistsAcrossRequestsAndLogoutInvalidatesTheSession","pass":true,"statements":[{"sl":36},{"sl":38},{"sl":39},{"sl":45},{"sl":46},{"sl":47},{"sl":49}]},"test_330":{"methods":[{"sl":31}],"name":"threePartLoginPersistsAcrossRequestsAndLogoutInvalidatesTheSession","pass":true,"statements":[{"sl":36},{"sl":38},{"sl":39},{"sl":45},{"sl":46},{"sl":47},{"sl":49}]},"test_65":{"methods":[{"sl":31}],"name":"rememberMeRestoresTheCorrectOrganisationAndLogoutClearsTheCookie","pass":true,"statements":[{"sl":36},{"sl":38},{"sl":39},{"sl":45},{"sl":46},{"sl":47},{"sl":49}]},"test_662":{"methods":[{"sl":31}],"name":"rememberMeRestoresTheCorrectOrganisationAndLogoutClearsTheCookie","pass":true,"statements":[{"sl":36},{"sl":38},{"sl":39},{"sl":45},{"sl":46},{"sl":47},{"sl":49}]},"test_688":{"methods":[{"sl":31}],"name":"onLogoutSuccessPerformsLogoutAndEndsAllParticipations","pass":true,"statements":[{"sl":36},{"sl":38},{"sl":39},{"sl":45},{"sl":46},{"sl":47},{"sl":49}]}}
+
+// JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [65, 662, 688, 25, 330, 149], [], [], [], [], [65, 662, 688, 25, 330, 149], [], [65, 662, 688, 25, 330], [65, 662, 688, 25, 330], [], [149], [], [], [], [65, 662, 688, 25, 330, 149], [65, 662, 688, 25, 330, 149], [65, 662, 688, 25, 330, 149], [], [65, 662, 688, 25, 330, 149], [], [], []]

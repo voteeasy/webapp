@@ -1,0 +1,10 @@
+var clover = new Object();
+
+// JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
+clover.pageData = {"classes":[{"el":53,"id":980,"methods":[{"el":28,"sc":5,"sl":25},{"el":39,"sc":5,"sl":31},{"el":51,"sc":5,"sl":42}],"name":"QrCodeController","sl":21}]}
+
+// JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
+clover.testTargets = {"test_109":{"methods":[{"sl":31},{"sl":42}],"name":"queryParametersRenderImagesWithReservedCharacters","pass":true,"statements":[{"sl":38},{"sl":48}]},"test_174":{"methods":[{"sl":31},{"sl":42}],"name":"queryParametersSupportCustomColours","pass":true,"statements":[{"sl":38},{"sl":48}]},"test_214":{"methods":[{"sl":42}],"name":"generateQrCodeWithExternalParametersAndDefaultColors","pass":true,"statements":[{"sl":48}]},"test_279":{"methods":[{"sl":31},{"sl":42}],"name":"queryParametersRenderImagesWithReservedCharacters","pass":true,"statements":[{"sl":38},{"sl":48}]},"test_324":{"methods":[{"sl":31},{"sl":42}],"name":"queryParametersRenderImagesWithReservedCharacters","pass":true,"statements":[{"sl":38},{"sl":48}]},"test_358":{"methods":[{"sl":31},{"sl":42}],"name":"queryParametersRenderImagesWithReservedCharacters","pass":true,"statements":[{"sl":38},{"sl":48}]},"test_381":{"methods":[{"sl":31},{"sl":42}],"name":"queryParametersRenderImagesWithReservedCharacters","pass":true,"statements":[{"sl":38},{"sl":48}]},"test_6":{"methods":[{"sl":31},{"sl":42}],"name":"queryParametersRenderImagesWithReservedCharacters","pass":true,"statements":[{"sl":38},{"sl":48}]},"test_8":{"methods":[{"sl":42}],"name":"generateQrCodeWithExternalParametersIncludingColors","pass":true,"statements":[{"sl":48}]}}
+
+// JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [279, 174, 358, 381, 6, 324, 109], [], [], [], [], [], [], [279, 174, 358, 381, 6, 324, 109], [], [], [], [279, 174, 358, 381, 6, 324, 8, 109, 214], [], [], [], [], [], [279, 174, 358, 381, 6, 324, 8, 109, 214], [], [], [], [], []]

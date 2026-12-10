@@ -1,0 +1,10 @@
+var clover = new Object();
+
+// JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
+clover.pageData = {"classes":[{"el":73,"id":4353,"methods":[{"el":23,"sc":5,"sl":19},{"el":28,"sc":5,"sl":25},{"el":33,"sc":5,"sl":30},{"el":38,"sc":5,"sl":35},{"el":43,"sc":5,"sl":40},{"el":48,"sc":5,"sl":45},{"el":53,"sc":5,"sl":50},{"el":62,"sc":5,"sl":55},{"el":67,"sc":5,"sl":64},{"el":72,"sc":5,"sl":69}],"name":"SettingDatatypeIsValidValidatorTest","sl":15}]}
+
+// JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
+clover.testTargets = {"test_129":{"methods":[{"sl":30}],"name":"isValidWithFormWithoutValueAndKey","pass":true,"statements":[{"sl":32}]},"test_170":{"methods":[{"sl":25}],"name":"isValidWithNullForm","pass":true,"statements":[{"sl":27}]},"test_463":{"methods":[{"sl":35}],"name":"isValidWithFormWithoutKeyButValue","pass":true,"statements":[{"sl":37}]},"test_530":{"methods":[{"sl":19}],"name":"initialize","pass":true,"statements":[{"sl":21}]},"test_56":{"methods":[{"sl":45}],"name":"isValidUuidForm","pass":true,"statements":[{"sl":47}]},"test_564":{"methods":[{"sl":40}],"name":"isValidWithFormWithoutValueButKey","pass":true,"statements":[{"sl":42}]},"test_580":{"methods":[{"sl":64}],"name":"isValidAlphanumericFormWithDigits","pass":true,"statements":[{"sl":66}]},"test_668":{"methods":[{"sl":55}],"name":"isInvalidNumberForm","pass":true,"statements":[{"sl":57},{"sl":58},{"sl":59}]},"test_679":{"methods":[{"sl":50}],"name":"isValidNumberForm","pass":true,"statements":[{"sl":52}]},"test_692":{"methods":[{"sl":69}],"name":"isValidAlphanumericForm","pass":true,"statements":[{"sl":71}]}}
+
+// JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [530], [], [530], [], [], [], [170], [], [170], [], [], [129], [], [129], [], [], [463], [], [463], [], [], [564], [], [564], [], [], [56], [], [56], [], [], [679], [], [679], [], [], [668], [], [668], [668], [668], [], [], [], [], [580], [], [580], [], [], [692], [], [692], [], []]

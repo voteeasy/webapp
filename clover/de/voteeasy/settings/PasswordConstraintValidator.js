@@ -1,0 +1,10 @@
+var clover = new Object();
+
+// JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
+clover.pageData = {"classes":[{"el":23,"id":1133,"methods":[{"el":17,"sc":5,"sl":14},{"el":22,"sc":5,"sl":19}],"name":"PasswordConstraintValidator","sl":12}]}
+
+// JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
+clover.testTargets = {"test_168":{"methods":[{"sl":14},{"sl":19}],"name":"processRegisterFormWithErrorInUnderlyingServices","pass":true,"statements":[{"sl":16},{"sl":21}]},"test_34":{"methods":[{"sl":19}],"name":"postChangePasswordWithNotMatchingPasswordsYieldsGlobalFormError","pass":true,"statements":[{"sl":21}]},"test_462":{"methods":[{"sl":14},{"sl":19}],"name":"reactivationAllowsExactlyOneSuccessfulRedemption","pass":true,"statements":[{"sl":16},{"sl":21}]},"test_521":{"methods":[{"sl":14},{"sl":19}],"name":"postChangePasswordWithNoPasswordsAtAllYieldsFormError","pass":true,"statements":[{"sl":16},{"sl":21}]},"test_569":{"methods":[{"sl":19}],"name":"processRegisterFormWithFormErrors","pass":true,"statements":[{"sl":21}]},"test_59":{"methods":[{"sl":19}],"name":"postChangePasswordWorksIfPasswordsAreEquals","pass":true,"statements":[{"sl":21}]},"test_615":{"methods":[{"sl":19}],"name":"tokenInDisabledOrganisationCannotCreateAnAccount","pass":true,"statements":[{"sl":21}]},"test_616":{"methods":[{"sl":19}],"name":"redeemedTokenCannotBeReusedEvenWithoutAnExistingAccount","pass":true,"statements":[{"sl":21}]},"test_655":{"methods":[{"sl":19}],"name":"processRegisterForm","pass":true,"statements":[{"sl":21}]},"test_685":{"methods":[{"sl":19}],"name":"disabledTokenCannotCreateAnAccountOrBeMarkedRedeemed","pass":true,"statements":[{"sl":21}]},"test_96":{"methods":[{"sl":19}],"name":"directUserCreationCannotBypassTokenDeactivation","pass":true,"statements":[{"sl":21}]}}
+
+// JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [462, 521, 168], [], [462, 521, 168], [], [], [685, 655, 615, 59, 462, 521, 34, 569, 616, 96, 168], [], [685, 655, 615, 59, 462, 521, 34, 569, 616, 96, 168], [], []]

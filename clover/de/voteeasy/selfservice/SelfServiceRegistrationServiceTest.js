@@ -1,0 +1,10 @@
+var clover = new Object();
+
+// JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
+clover.pageData = {"classes":[{"el":99,"id":3929,"methods":[{"el":43,"sc":5,"sl":40},{"el":48,"sc":5,"sl":45},{"el":55,"sc":5,"sl":50},{"el":60,"sc":5,"sl":57},{"el":67,"sc":5,"sl":62},{"el":83,"sc":5,"sl":69},{"el":97,"sc":5,"sl":85}],"name":"SelfServiceRegistrationServiceTest","sl":28}]}
+
+// JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
+clover.testTargets = {"test_133":{"methods":[{"sl":57}],"name":"isSomeoneLoggedIn","pass":true,"statements":[{"sl":59}]},"test_298":{"methods":[{"sl":50}],"name":"isCaptchaWrong","pass":true,"statements":[{"sl":52},{"sl":53},{"sl":54}]},"test_338":{"methods":[{"sl":62}],"name":"createOrganisationThatAlreadyExists","pass":true,"statements":[{"sl":64},{"sl":65},{"sl":66}]},"test_371":{"methods":[{"sl":85}],"name":"createOrganisationWithErrorDuringTenantCreation","pass":true,"statements":[{"sl":87},{"sl":89},{"sl":90},{"sl":91},{"sl":93},{"sl":94},{"sl":95},{"sl":96}]},"test_428":{"methods":[{"sl":69}],"name":"createOrganisationWithHtmlFiltering","pass":true,"statements":[{"sl":71},{"sl":73},{"sl":74},{"sl":75},{"sl":76},{"sl":78},{"sl":79},{"sl":80},{"sl":81},{"sl":82}]},"test_594":{"methods":[{"sl":45}],"name":"formatTimestampIsFixedAndWithCorrectTimezone","pass":true,"statements":[{"sl":47}]},"test_604":{"methods":[{"sl":40}],"name":"wiringWorks","pass":true,"statements":[{"sl":42}]}}
+
+// JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [604], [], [604], [], [], [594], [], [594], [], [], [298], [], [298], [298], [298], [], [], [133], [], [133], [], [], [338], [], [338], [338], [338], [], [], [428], [], [428], [], [428], [428], [428], [428], [], [428], [428], [428], [428], [428], [], [], [371], [], [371], [], [371], [371], [371], [], [371], [371], [371], [371], [], [], []]

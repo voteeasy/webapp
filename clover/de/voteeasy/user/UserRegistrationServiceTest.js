@@ -1,0 +1,10 @@
+var clover = new Object();
+
+// JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
+clover.pageData = {"classes":[{"el":113,"id":4750,"methods":[{"el":47,"sc":5,"sl":44},{"el":52,"sc":5,"sl":49},{"el":62,"sc":5,"sl":54},{"el":69,"sc":5,"sl":64},{"el":75,"sc":5,"sl":71},{"el":82,"sc":5,"sl":77},{"el":111,"sc":5,"sl":84}],"name":"UserRegistrationServiceTest","sl":31}]}
+
+// JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
+clover.testTargets = {"test_101":{"methods":[{"sl":84}],"name":"createUserFromToken","pass":true,"statements":[{"sl":86},{"sl":88},{"sl":89},{"sl":90},{"sl":91},{"sl":93},{"sl":94},{"sl":95},{"sl":96},{"sl":97},{"sl":99},{"sl":101},{"sl":103},{"sl":104},{"sl":105},{"sl":107},{"sl":108},{"sl":109},{"sl":110}]},"test_155":{"methods":[{"sl":54}],"name":"redeemWithoutTokenInDatabase","pass":true,"statements":[{"sl":56},{"sl":58},{"sl":59},{"sl":60},{"sl":61}]},"test_217":{"methods":[{"sl":71}],"name":"createUserFromTokenWithoutTenantGiven","pass":true,"statements":[{"sl":73},{"sl":74}]},"test_452":{"methods":[{"sl":64}],"name":"createUserFromTokenEmptyUserName","pass":true,"statements":[{"sl":66},{"sl":67},{"sl":68}]},"test_628":{"methods":[{"sl":49}],"name":"wiringWorksProperly","pass":true,"statements":[{"sl":51}]},"test_671":{"methods":[{"sl":77}],"name":"createUserFromTokenUserNameAlreadyUsed","pass":true,"statements":[{"sl":79},{"sl":80},{"sl":81}]}}
+
+// JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [628], [], [628], [], [], [155], [], [155], [], [155], [155], [155], [155], [], [], [452], [], [452], [452], [452], [], [], [217], [], [217], [217], [], [], [671], [], [671], [671], [671], [], [], [101], [], [101], [], [101], [101], [101], [101], [], [101], [101], [101], [101], [101], [], [101], [], [101], [], [101], [101], [101], [], [101], [101], [101], [101], [], [], []]

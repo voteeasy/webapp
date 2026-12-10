@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+
+    
+    
+    <link rel="SHORTCUT ICON" href="../../../img/clover.ico" />
+
+    <link rel="stylesheet" href="../../../aui/css/aui.min.css" media="all"/>
+    <link rel="stylesheet" href="../../../aui/css/aui-experimental.min.css" media="all"/>
+    <!--[if IE 9]><link rel="stylesheet" href="../../../aui/css/aui-ie9.min.css" media="all"/><![endif]-->
+
+    <style type="text/css" media="all">
+        @import url('../../../style.css');
+        @import url('../../../tree.css');
+        
+    </style>
+
+    <script src="../../../jquery-1.8.3.min.js" type="text/javascript"></script>
+    <script src="../../../aui/js/aui.min.js" type="text/javascript"></script>
+    <script src="../../../aui/js/aui-experimental.min.js" type="text/javascript"></script>
+    <script src="../../../aui/js/aui-soy.min.js" type="text/javascript"></script>
+
+    <script src="../../../package-nodes-tree.js" type="text/javascript"></script>
+    <script src="../../../clover-tree.js" type="text/javascript"></script>
+    <script src="../../../clover.js" type="text/javascript"></script>
+    <script src="../../../clover-descriptions.js" type="text/javascript"></script>
+    <script src="../../../cloud.js" type="text/javascript"></script>
+
+            <title>voteeasy-webapp 1.0.0-SNAPSHOT</title>
+    </head>
+
+<body  onload="onLoad('voteeasy-webapp 1.0.0-SNAPSHOT: de.voteeasy.user.ApplicationUserService.java')">
+    <div id="page">
+        
+        
+
+
+<header id="header" role="banner">
+    <nav class="aui-header aui-dropdown2-trigger-group" role="navigation">
+        <div class="aui-header-inner">
+            <div class="aui-header-primary">
+                <h1 id="logo" class="aui-header-logo aui-header-logo-clover">
+                    <a href="https://openclover.org" title="Visit OpenClover home page"><img src="../../../img/openclover_logo_white_40pt_alpha_with_icon.png" alt="OpenClover"/></a>
+                </h1>
+                            </div>
+            <div class="aui-header-secondary">
+                <ul class="aui-nav">
+                    <li id="system-help-menu">
+                        <a class="aui-nav-link" title="Open online documentation" target="_blank"
+                           href="https://openclover.org/documentation">
+                            <span class="aui-icon aui-icon-small aui-iconfont-help">&#160;Help</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+        
+        <div class="aui-page-panel">
+            <div class="aui-page-panel-inner">
+                <div class="aui-page-panel-nav aui-page-panel-nav-clover">
+                    
+
+<div class="aui-page-header-inner" style="margin-bottom: 20px;">
+    <div class="aui-page-header-main" >
+        <h1>
+                            <a href="https://github.com/voteeasy/webapp" target="_top">
+                                        voteeasy-webapp 1.0.0-SNAPSHOT
+                                        </a>
+                    </h1>
+    </div>
+</div>
+
+<nav class="aui-navgroup aui-navgroup-vertical">
+    <div class="aui-navgroup-inner">
+                                            <ul class="aui-nav">
+                <li class="">
+                    <a href="../../../dashboard.html">Project overview</a>
+                </li>
+            </ul>
+        
+                <div class="aui-nav-heading packages-nav-heading">
+            <strong>Packages</strong>
+        </div>
+        <div class="aui-nav project-packages">
+            <form method="get" action="#" class="aui package-filter-container">
+                <input type="text" autocomplete="off" class="package-filter text"
+                       placeholder="Type to filter packages..." name="package-filter" id="package-filter"
+                       title="Start typing package name (or part of the name) to search through the tree. Use arrow keys and the Enter key to navigate."/>
+            </form>
+            <p class="package-filter-no-results-message hidden">
+                <small>No results found.</small>
+            </p>
+                                                <div class="packages-tree-wrapper" data-root-relative="../../../" data-package-name="de.voteeasy.user">
+                <div class="packages-tree-container"></div>
+                <div class="clover-packages-lozenges"></div>
+            </div>
+        </div>
+        
+            </div>
+</nav>                </div>
+                <section class="aui-page-panel-content">
+                    <div class="aui-page-panel-content-clover">
+
+                    
+                    <ol class="aui-nav aui-nav-breadcrumbs">
+            
+        <li><a href="../../../dashboard.html">Project OpenClover database Thu Dec 10 2026 19:38:40 UTC</a></li> 
+        <li><a href="pkg-summary.html">        Package de.voteeasy.user</a></li> 
+    </ol>
+    
+<h1 class="aui-h2-clover">
+            File ApplicationUserService.java
+    </h1>
+
+
+
+
+
+
+
+
+    
+<div class="aui-tabs horizontal-tabs" id="tabs-file">
+            <div class="tabs-pane aui-tabs-pane-100-pcnt active-pane" id="tabs-file-source">
+        <div>&#160;</div>
+
+        
+                <div style="display: table; width: 100%">
+                            <div class="clover-histogram-table-cell">
+                                <div class="dashboard-widget">
+            <header class="dashboard-widget-header">
+                <h3>Coverage histogram</h3>
+            </header>
+            <div class="dashboard-widget-content">
+                <div class="aui-item clover-aui-item-histogram">
+                    <img src="../../../img/srcFileCovDistChart10.png" alt="../../../img/srcFileCovDistChart10.png"
+                         usemap="#srcFileCovDistChart10.png" class="clover-histogram-img"/>
+                    <map id="srcFileCovDistChart10.png" name="srcFileCovDistChart10.png">
+<area shape="rect" coords="100,8,107,65" title="65 files have 91-100% coverage" alt="" nohref="nohref"/>
+<area shape="rect" coords="91,58,98,66" title="9 files have 81-90% coverage" alt="" nohref="nohref"/>
+<area shape="rect" coords="82,64,89,66" title="3 files have 71-80% coverage" alt="" nohref="nohref"/>
+<area shape="rect" coords="73,65,80,66" title="2 files have 61-70% coverage" alt="" nohref="nohref"/>
+<area shape="rect" coords="64,66,71,67" title="0 files have 51-60% coverage" alt="" nohref="nohref"/>
+<area shape="rect" coords="56,66,63,67" title="0 files have 41-50% coverage" alt="" nohref="nohref"/>
+<area shape="rect" coords="47,66,54,67" title="0 files have 31-40% coverage" alt="" nohref="nohref"/>
+<area shape="rect" coords="38,66,45,67" title="0 files have 21-30% coverage" alt="" nohref="nohref"/>
+<area shape="rect" coords="29,66,36,67" title="0 files have 11-20% coverage" alt="" nohref="nohref"/>
+<area shape="rect" coords="20,66,27,67" title="0 files have 1-10% coverage" alt="" nohref="nohref"/>
+<area shape="rect" coords="11,63,18,66" title="4 files have 0% coverage" alt="" nohref="nohref"/>
+</map><br />
+                    <span class="subtle"><strong>0% </strong>of files have more coverage</span>
+                </div>
+            </div>
+        </div>
+                    </div>
+                        <div style="display: table-cell; width: 67%;">
+                    <div class="dashboard-widget">
+        <header class="dashboard-widget-header">
+            <h3>Code metrics</h3>
+        </header>
+        <div class="dashboard-widget-content">
+                        
+
+<div id="td-header-stats" class="aui-item" style="display: ">
+<div style="display: table">
+    <div class="stats-box">
+        <div class="stats-box-label"><label title="Total number of branches in this file">Branches:</label></div>
+        <div class="stats-box-value">12</div>
+    </div>
+    <div class="stats-box">
+        <div class="stats-box-label"><label title="Total number of statements in this file">Statements:</label></div>
+        <div class="stats-box-value">20</div>
+    </div>
+    <div class="stats-box">
+        <div class="stats-box-label"><label title="Total number of methods in this file">Methods:</label></div>
+        <div class="stats-box-value">3</div>
+    </div>
+    <div class="stats-box">
+        <div class="stats-box-label"><label title="Total number of classes in this file">Classes:</label></div>
+        <div class="stats-box-value">1</div>
+    </div>
+            <div class="stats-box">
+        <div class="stats-box-label"><label title="Total number of lines of code in this file">LOC:</label></div>
+        <div class="stats-box-value">58</div>
+    </div>
+    <div class="stats-box">
+        <div class="stats-box-label"><label title="Total number of non-comment lines of code in this file">NCLOC:</label></div>
+        <div class="stats-box-value">49</div>
+    </div>
+    <div class="stats-box">
+        <div class="stats-box-label"><label title="Cyclomatic complexity is the number of paths in this file">Total complexity:</label></div>
+        <div class="stats-box-value">11</div>
+    </div>
+    <div class="stats-box">
+        <div class="stats-box-label">
+            <label title="Complexity density is the complexity divided by the number of statements in this file">Complexity density:</label>
+        </div>
+        <div class="stats-box-value">0.55</div>
+    </div>
+    <div class="stats-box">
+        <div class="stats-box-label"><label title="Number of statements per method.">Statements/Method:</label></div>
+        <div class="stats-box-value">6.67</div>
+    </div>
+    <div class="stats-box">
+        <div class="stats-box-label"><label title="Number of methods per class.">Methods/Class:</label></div>
+        <div class="stats-box-value">3</div>
+    </div>
+        <div class="stats-box">
+        <div class="stats-box-label"><label title="Complexity divided by the number of methods in this file">Average method complexity:</label></div>
+        <div class="stats-box-value">3.67</div>
+    </div>
+</div>
+
+</div>
+                        
+
+<div id="td-filtered-header-stats" class="aui-item" style="display: none">
+<div style="display: table">
+    <div class="stats-box">
+        <div class="stats-box-label"><label title="Total number of branches in this file">Branches:</label></div>
+        <div class="stats-box-value">12</div>
+    </div>
+    <div class="stats-box">
+        <div class="stats-box-label"><label title="Total number of statements in this file">Statements:</label></div>
+        <div class="stats-box-value">20</div>
+    </div>
+    <div class="stats-box">
+        <div class="stats-box-label"><label title="Total number of methods in this file">Methods:</label></div>
+        <div class="stats-box-value">3</div>
+    </div>
+    <div class="stats-box">
+        <div class="stats-box-label"><label title="Total number of classes in this file">Classes:</label></div>
+        <div class="stats-box-value">1</div>
+    </div>
+            <div class="stats-box">
+        <div class="stats-box-label"><label title="Total number of lines of code in this file">LOC:</label></div>
+        <div class="stats-box-value">58</div>
+    </div>
+    <div class="stats-box">
+        <div class="stats-box-label"><label title="Total number of non-comment lines of code in this file">NCLOC:</label></div>
+        <div class="stats-box-value">49</div>
+    </div>
+    <div class="stats-box">
+        <div class="stats-box-label"><label title="Cyclomatic complexity is the number of paths in this file">Total complexity:</label></div>
+        <div class="stats-box-value">11</div>
+    </div>
+    <div class="stats-box">
+        <div class="stats-box-label">
+            <label title="Complexity density is the complexity divided by the number of statements in this file">Complexity density:</label>
+        </div>
+        <div class="stats-box-value">0.55</div>
+    </div>
+    <div class="stats-box">
+        <div class="stats-box-label"><label title="Number of statements per method.">Statements/Method:</label></div>
+        <div class="stats-box-value">6.67</div>
+    </div>
+    <div class="stats-box">
+        <div class="stats-box-label"><label title="Number of methods per class.">Methods/Class:</label></div>
+        <div class="stats-box-value">3</div>
+    </div>
+        <div class="stats-box">
+        <div class="stats-box-label"><label title="Complexity divided by the number of methods in this file">Average method complexity:</label></div>
+        <div class="stats-box-value">3.67</div>
+    </div>
+</div>
+
+</div>        </div>
+    </div>
+            </div>
+        </div>
+
+        
+        
+
+
+    <h2>Classes</h2>
+
+        <table class="aui aui-table-sortable">
+        <thead>
+                        <tr>     <th>Class</th>
+    <th>Line #</th>
+
+            
+        <th class="">
+            <label  title="The total number of statements.">Total Statements</label>
+        </th>
+        
+            
+        <th class="">
+            <label  title="The percentage of elements that have been filtered from this report.">% Filtered</label>
+        </th>
+        
+            
+        <th class="">
+            <label  title="Cyclomatic complexity is a measure of the number of paths in your code.">Complexity</label>
+        </th>
+        
+            
+        <th class="">
+            <label  title="The number of statements and branches that were not covered during testing.">Uncovered Elements</label>
+        </th>
+        
+            
+        <th class="">
+            <label  title="The amount of code that was hit at least once during testing.">TOTAL Coverage</label>
+        </th>
+        
+    
+            <th>Actions</th>
+    </tr>         </thead>
+        <tbody>
+                              <tr> <td id="ApplicationUserService">
+        <span><a href="#14" title="ApplicationUserService" onclick="closeDialogAndScrollTo('dialog-ApplicationUserService', '14');">ApplicationUserService</a></span>
+</td>
+<td>14<a name="sl-14"></a></td>
+    <td class="">20</td>
+    <td class="">0%</td>
+    <td class="">11</td>
+    <td class="">2</td>
+    <td class=""><div style="display: table; width: 100%">
+<div class="barGraphValue"><span class="sortValue">0.94285715</span>94.3%</div><div style="display: table-cell">
+ <div title="94.3% Covered"  style="min-width:200px;" class="barNegative contribBarNegative "><div class="barPositive contribBarPositive " style="width:94.3%"></div></div></div></div></td>
+    <td><button data-dialog-id="dialog-ApplicationUserService" class="aui-button aui-button-link dialog-show-button">Show methods</button></td>
+</tr>                      </tbody>
+    </table>
+
+    
+     
+        <section role="dialog" id="dialog-ApplicationUserService" class="aui-layer aui-dialog2 aui-dialog2-xlarge" aria-hidden="true">
+            
+            <header class="aui-dialog2-header">
+                <h1 class="aui-dialog2-header-main">Class ApplicationUserService</h1>
+                <div class="aui-dialog2-header-secondary">
+                    <input id="dialog-ApplicationUserService-method-filter" class="test-filter text" type="text" name="method-filter"
+                           placeholder="Type to filter methods..." autocomplete="off"
+                           onkeyup="filterMethods('dialog-ApplicationUserService-methods-body', 'dialog-ApplicationUserService-method-filter');"/>
+                </div>
+            </header>
+
+            
+            <div class="aui-dialog2-content">
+
+                
+
+                <table class="aui aui-table-sortable">
+                                                                                                                                                                                                                                                    
+                    <thead>
+                                                 <tr> <th id="ApplicationUserService">
+    Class<br/>    <span><a href="#14" title="ApplicationUserService" onclick="closeDialogAndScrollTo('dialog-ApplicationUserService', '14');">ApplicationUserService</a></span>
+</th>
+<th>Line #<br/>14<a name="sl-14"></a></th>
+    <th class=""><label  title="The total number of statements.">Total Statements</label><br/>20</th>
+    <th class=""><label  title="The percentage of elements that have been filtered from this report.">% Filtered</label><br/>0%</th>
+    <th class=""><label  title="Cyclomatic complexity is a measure of the number of paths in your code.">Complexity</label><br/>11</th>
+    <th class=""><label  title="The number of statements and branches that were not covered during testing.">Uncovered Elements</label><br/>2</th>
+    <th class=""><label  title="The amount of code that was hit at least once during testing.">TOTAL Coverage</label><br/><div style="display: table; width: 100%">
+<div class="barGraphValue"><span class="sortValue">0.94285715</span>94.3%</div><div style="display: table-cell">
+ <div title="94.3% Covered"  style="min-width:200px;" class="barNegative contribBarNegative "><div class="barPositive contribBarPositive " style="width:94.3%"></div></div></div></div></th>
+</tr>                     </thead>
+                    <tbody id="dialog-ApplicationUserService-methods-body">
+                                                                                                            <tr id="ApplicationUserService-1">
+<td id="summary-17-5">
+ <span class="sortValue">ApplicationUserService(UserRepository)</span>
+&#160;&#160;<a href="?line=29#17" title="ApplicationUserService(UserRepository)" name="sl-17" onclick="closeDialogAndScrollTo('dialog-ApplicationUserService', '17');">ApplicationUserService(UserRepository)</a>
+</td>
+<td align="right"><span class="sortValue">17</span>17</td>
+<td class="" align="right"><span class="sortValue">1.0</span>1</td>
+<td class="" align="right"><span class="sortValue">0.0</span>0%</td>
+<td class="" align="right"><span class="sortValue">1.0</span>1</td>
+<td class="" align="right"><span class="sortValue">0.0</span>0</td>
+<td class="" align="right"><span class="sortValue">1.0</span><div style="display: table; width: 100%">
+<div class="barGraphValue"><span class="sortValue">1.0</span>100%</div><div style="display: table-cell">
+ <div title="100% Covered"  style="min-width:200px;" class="barNegative contribBarNegative "><div class="barPositive contribBarPositive " style="width:100%"></div></div></div></div></td>
+ </tr>                                                                                                                <tr id="ApplicationUserService-2">
+<td id="summary-22-5">
+ <span class="sortValue">currentlyLoggedInUserHasAtLeastOneOfRoles(String)&#160;:&#160;Optional&lt;User&gt;</span>
+&#160;&#160;<a href="?line=29#22" title="currentlyLoggedInUserHasAtLeastOneOfRoles(String)&#160;:&#160;Optional&lt;User&gt;" name="sl-22" onclick="closeDialogAndScrollTo('dialog-ApplicationUserService', '22');">currentlyLoggedInUserHasAtLeastOneOfRoles(String)&#160;:&#160;Optional&lt;User&gt;</a>
+</td>
+<td align="right"><span class="sortValue">22</span>22</td>
+<td class="" align="right"><span class="sortValue">9.0</span>9</td>
+<td class="" align="right"><span class="sortValue">0.0</span>0%</td>
+<td class="" align="right"><span class="sortValue">6.0</span>6</td>
+<td class="" align="right"><span class="sortValue">0.0</span>0</td>
+<td class="" align="right"><span class="sortValue">1.0</span><div style="display: table; width: 100%">
+<div class="barGraphValue"><span class="sortValue">1.0</span>100%</div><div style="display: table-cell">
+ <div title="100% Covered"  style="min-width:200px;" class="barNegative contribBarNegative "><div class="barPositive contribBarPositive " style="width:100%"></div></div></div></div></td>
+ </tr>                                                                                                                <tr id="ApplicationUserService-3">
+<td id="summary-40-5">
+ <span class="sortValue">currentlyLoggedInUser()&#160;:&#160;Optional&lt;User&gt;</span>
+&#160;&#160;<a href="?line=29#40" title="currentlyLoggedInUser()&#160;:&#160;Optional&lt;User&gt;" name="sl-40" onclick="closeDialogAndScrollTo('dialog-ApplicationUserService', '40');">currentlyLoggedInUser()&#160;:&#160;Optional&lt;User&gt;</a>
+</td>
+<td align="right"><span class="sortValue">40</span>40</td>
+<td class="" align="right"><span class="sortValue">10.0</span>10</td>
+<td class="" align="right"><span class="sortValue">0.0</span>0%</td>
+<td class="" align="right"><span class="sortValue">4.0</span>4</td>
+<td class="" align="right"><span class="sortValue">2.0</span>2</td>
+<td class="" align="right"><span class="sortValue">0.875</span><div style="display: table; width: 100%">
+<div class="barGraphValue"><span class="sortValue">0.875</span>87.5%</div><div style="display: table-cell">
+ <div title="87.5% Covered"  style="min-width:200px;" class="barNegative contribBarNegative "><div class="barPositive contribBarPositive " style="width:87.5%"></div></div></div></div></td>
+ </tr>                                                                         </tbody>
+                </table>
+
+                <div>&#160;</div>
+                
+
+            </div>
+
+            
+            <footer class="aui-dialog2-footer">
+                <div class="aui-dialog2-footer-actions">
+                    <button class="aui-button aui-button-primary dialog-close-button"
+                            data-dialog-id="dialog-ApplicationUserService">Close</button>
+                </div>
+                <div class="aui-dialog2-footer-hint">Click on a class or a method name to jump to source.</div>
+            </footer>
+        </section>
+
+     
+ 
+        
+        <div>&#160;</div>
+
+<h2>Contributing tests</h2>
+
+    <div>
+                This file is covered by 109 tests.
+        <button data-dialog-id="contr-tests-dialog" class="aui-button aui-button-link dialog-show-button">
+            Select tests to highlight the test coverage
+        </button>.
+    </div>
+
+<section role="dialog" id="contr-tests-dialog" class="aui-layer aui-dialog2 aui-dialog2-xlarge" aria-hidden="true">
+    
+    <header class="aui-dialog2-header">
+        <h1 class="aui-dialog2-header-main">Contributing tests</h1>
+        <div class="aui-dialog2-header-secondary">
+            <input id="test-filter" class="test-filter text" type="text" name="test-filter"
+                   placeholder="Type to filter tests..." autocomplete="off"
+                   onkeyup="filterTests('tests-body', 'test-filter', 3);"/>
+        </div>
+    </header>
+
+    
+    <div class="aui-dialog2-content">
+    
+
+        <p class="aui-buttons">
+            <button title="Selects all tests for this file, highlighting their coverage."
+                    class="aui-button" id="selectalltests">Select all</button>
+        </p>
+
+        <table class="aui aui-table-sortable">
+            <thead id="tests-head">
+            <tr id="testHeaderRow">
+                <th class="aui-table-column-unsortable"></th>
+                <th>
+                    <label title="The percentage of coverage contributed by each single test.">Test contribution</label>
+                </th>
+                <th>
+                    <label title="The test (or test iteration) which was executed.">Test</label>
+                </th>
+                <th>
+                    <label>Result</label>
+                </th>
+                <th class="aui-table-column-unsortable">
+                    <label>Actions</label>
+                </th>
+            </tr>
+            </thead>
+            <tbody id="tests-body">
+
+<tr id="test-208">
+<td><a name="testA-208"></a><input type="checkbox" id="cb-208" value="208" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.62857145</span>
+<div>
+<div title="62.9% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:62.9%"></div></div></div></td>
+<td id="tc-208">  <span class="sortValue">de.voteeasy.user.ApplicationUserServiceTest.currentlyLoggedInUserHasAtLeastOneOfRolesWithMoreRolesAndImplicitPrefixSet</span><a href="../../../" title="View Test Summary Page">de.voteeasy.user.ApplicationUserServiceTest.currentlyLoggedInUserHasAtLeastOneOfRolesWithMoreRolesAndImplicitPrefixSet</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-525">
+<td><a name="testA-525"></a><input type="checkbox" id="cb-525" value="525" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.6</span>
+<div>
+<div title="60% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:60%"></div></div></div></td>
+<td id="tc-525">  <span class="sortValue">de.voteeasy.user.ApplicationUserServiceTest.currentlyLoggedInUserHasAtLeastOneOfRolesWithoutRoleHit</span><a href="../../../" title="View Test Summary Page">de.voteeasy.user.ApplicationUserServiceTest.currentlyLoggedInUserHasAtLeastOneOfRolesWithoutRoleHit</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-151">
+<td><a name="testA-151"></a><input type="checkbox" id="cb-151" value="151" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.6</span>
+<div>
+<div title="60% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:60%"></div></div></div></td>
+<td id="tc-151">  <span class="sortValue">de.voteeasy.user.ApplicationUserServiceTest.currentlyLoggedInUserHasAtLeastOneOfRolesWithOneRoleAndImplicitPrefixSet</span><a href="../../../" title="View Test Summary Page">de.voteeasy.user.ApplicationUserServiceTest.currentlyLoggedInUserHasAtLeastOneOfRolesWithOneRoleAndImplicitPrefixSet</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-531">
+<td><a name="testA-531"></a><input type="checkbox" id="cb-531" value="531" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.51428574</span>
+<div>
+<div title="51.4% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:51.4%"></div></div></div></td>
+<td id="tc-531">  <span class="sortValue">de.voteeasy.user.ApplicationUserServiceTest.currentlyLoggedInUserHasAtLeastOneOfRolesNoRolesGiven</span><a href="../../../" title="View Test Summary Page">de.voteeasy.user.ApplicationUserServiceTest.currentlyLoggedInUserHasAtLeastOneOfRolesNoRolesGiven</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-76">
+<td><a name="testA-76"></a><input type="checkbox" id="cb-76" value="76" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.31428573</span>
+<div>
+<div title="31.4% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:31.4%"></div></div></div></td>
+<td id="tc-76">  <span class="sortValue">de.voteeasy.user.ApplicationUserServiceTest.currentlyLoggedInUserHasAtLeastOneOfRolesNoUserPresent</span><a href="../../../" title="View Test Summary Page">de.voteeasy.user.ApplicationUserServiceTest.currentlyLoggedInUserHasAtLeastOneOfRolesNoUserPresent</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-52">
+<td><a name="testA-52"></a><input type="checkbox" id="cb-52" value="52" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.2857143</span>
+<div>
+<div title="28.6% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:28.6%"></div></div></div></td>
+<td id="tc-52">  <span class="sortValue">de.voteeasy.user.ApplicationUserServiceTest.extractUserWorksIfUserNotFoundInDatabaseButLoggedIn</span><a href="../../../" title="View Test Summary Page">de.voteeasy.user.ApplicationUserServiceTest.extractUserWorksIfUserNotFoundInDatabaseButLoggedIn</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-4">
+<td><a name="testA-4"></a><input type="checkbox" id="cb-4" value="4" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.2857143</span>
+<div>
+<div title="28.6% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:28.6%"></div></div></div></td>
+<td id="tc-4">  <span class="sortValue">de.voteeasy.settings.UserSettingsControllerTest.showProperties_notWorkingInTestAsWeCannotMockOurOwnUserObjects</span><a href="../../../" title="View Test Summary Page">de.voteeasy.settings.UserSettingsControllerTest.showProperties_notWorkingInTestAsWeCannotMockOurOwnUserObjects</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-65">
+<td><a name="testA-65"></a><input type="checkbox" id="cb-65" value="65" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-65">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.rememberMeRestoresTheCorrectOrganisationAndLogoutClearsTheCookie</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.rememberMeRestoresTheCorrectOrganisationAndLogoutClearsTheCookie</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-662">
+<td><a name="testA-662"></a><input type="checkbox" id="cb-662" value="662" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-662">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.rememberMeRestoresTheCorrectOrganisationAndLogoutClearsTheCookie</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.rememberMeRestoresTheCorrectOrganisationAndLogoutClearsTheCookie</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-596">
+<td><a name="testA-596"></a><input type="checkbox" id="cb-596" value="596" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-596">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.resultOverviewExplainsWhyCastVotesAreHiddenUntilClosing</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.resultOverviewExplainsWhyCastVotesAreHiddenUntilClosing</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-379">
+<td><a name="testA-379"></a><input type="checkbox" id="cb-379" value="379" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-379">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.aForeignAdministratorMustNotSeeProposalOrVoterDetails</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.aForeignAdministratorMustNotSeeProposalOrVoterDetails</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-25">
+<td><a name="testA-25"></a><input type="checkbox" id="cb-25" value="25" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-25">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.threePartLoginPersistsAcrossRequestsAndLogoutInvalidatesTheSession</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.threePartLoginPersistsAcrossRequestsAndLogoutInvalidatesTheSession</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-494">
+<td><a name="testA-494"></a><input type="checkbox" id="cb-494" value="494" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-494">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.authorisedDeletionCommitsWithMultipleVotes</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.authorisedDeletionCommitsWithMultipleVotes</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-234">
+<td><a name="testA-234"></a><input type="checkbox" id="cb-234" value="234" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-234">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.aForeignAdministratorMustNotChangeVotingState</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.aForeignAdministratorMustNotChangeVotingState</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-366">
+<td><a name="testA-366"></a><input type="checkbox" id="cb-366" value="366" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-366">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.unavailableVotingFormsAreNotServedEvenToAnExistingSession</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.unavailableVotingFormsAreNotServedEvenToAnExistingSession</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-145">
+<td><a name="testA-145"></a><input type="checkbox" id="cb-145" value="145" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-145">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.unavailableVotingFormsAreNotServedEvenToAnExistingSession</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.unavailableVotingFormsAreNotServedEvenToAnExistingSession</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-303">
+<td><a name="testA-303"></a><input type="checkbox" id="cb-303" value="303" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-303">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.unavailableVotingFormsAreNotServedEvenToAnExistingSession</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.unavailableVotingFormsAreNotServedEvenToAnExistingSession</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-17">
+<td><a name="testA-17"></a><input type="checkbox" id="cb-17" value="17" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-17">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.aForeignAdministratorMustNotDeleteAProposalOrItsVotes</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.aForeignAdministratorMustNotDeleteAProposalOrItsVotes</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-437">
+<td><a name="testA-437"></a><input type="checkbox" id="cb-437" value="437" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-437">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.authorisedDeletionCommitsWithMultipleVotes</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.authorisedDeletionCommitsWithMultipleVotes</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-636">
+<td><a name="testA-636"></a><input type="checkbox" id="cb-636" value="636" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-636">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.anAuthenticatedParticipantCanVoteAfterStarting</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.anAuthenticatedParticipantCanVoteAfterStarting</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-406">
+<td><a name="testA-406"></a><input type="checkbox" id="cb-406" value="406" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-406">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.authorisedDeletionCommitsWithMultipleVotes</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.authorisedDeletionCommitsWithMultipleVotes</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-227">
+<td><a name="testA-227"></a><input type="checkbox" id="cb-227" value="227" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-227">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.deactivationMustPreventAnAlreadyAuthenticatedParticipantFromVoting</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.deactivationMustPreventAnAlreadyAuthenticatedParticipantFromVoting</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-590">
+<td><a name="testA-590"></a><input type="checkbox" id="cb-590" value="590" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-590">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.resultOverviewExplainsWhyCastVotesAreHiddenUntilClosing</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.resultOverviewExplainsWhyCastVotesAreHiddenUntilClosing</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-396">
+<td><a name="testA-396"></a><input type="checkbox" id="cb-396" value="396" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-396">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.theOwningAdministratorCanReadAndDeleteTheProposalAndItsVotes</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.theOwningAdministratorCanReadAndDeleteTheProposalAndItsVotes</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-369">
+<td><a name="testA-369"></a><input type="checkbox" id="cb-369" value="369" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-369">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.votingLinkIsVisibleOnlyWhileVotingIsOpen</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.votingLinkIsVisibleOnlyWhileVotingIsOpen</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-417">
+<td><a name="testA-417"></a><input type="checkbox" id="cb-417" value="417" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-417">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.authorisedDeletionCommitsWithMultipleVotes</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.authorisedDeletionCommitsWithMultipleVotes</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-680">
+<td><a name="testA-680"></a><input type="checkbox" id="cb-680" value="680" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-680">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.aForeignAdministratorMustNotChangeVotingState</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.aForeignAdministratorMustNotChangeVotingState</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-401">
+<td><a name="testA-401"></a><input type="checkbox" id="cb-401" value="401" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-401">  <span class="sortValue">de.voteeasy.user.ApplicationUserServiceTest.extractUserWorksIfConfiguredInSpringAndInApplicationDatabase</span><a href="../../../" title="View Test Summary Page">de.voteeasy.user.ApplicationUserServiceTest.extractUserWorksIfConfiguredInSpringAndInApplicationDatabase</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-403">
+<td><a name="testA-403"></a><input type="checkbox" id="cb-403" value="403" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-403">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.directSubmissionBeforeStartingMustNotPersistAVoteEvenThoughTheUiHidesTheLink</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.directSubmissionBeforeStartingMustNotPersistAVoteEvenThoughTheUiHidesTheLink</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-182">
+<td><a name="testA-182"></a><input type="checkbox" id="cb-182" value="182" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-182">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.authorisedDeletionCommitsWithMultipleVotes</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.authorisedDeletionCommitsWithMultipleVotes</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-63">
+<td><a name="testA-63"></a><input type="checkbox" id="cb-63" value="63" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-63">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.authorisedDeletionCommitsWithMultipleVotes</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.authorisedDeletionCommitsWithMultipleVotes</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-330">
+<td><a name="testA-330"></a><input type="checkbox" id="cb-330" value="330" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-330">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.threePartLoginPersistsAcrossRequestsAndLogoutInvalidatesTheSession</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.threePartLoginPersistsAcrossRequestsAndLogoutInvalidatesTheSession</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-309">
+<td><a name="testA-309"></a><input type="checkbox" id="cb-309" value="309" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.25714287</span>
+<div>
+<div title="25.7% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:25.7%"></div></div></div></td>
+<td id="tc-309">  <span class="sortValue">de.voteeasy.votes.VotingSecurityRegressionITests.authorisedDeletionCommitsWithMultipleVotes</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingSecurityRegressionITests.authorisedDeletionCommitsWithMultipleVotes</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-508">
+<td><a name="testA-508"></a><input type="checkbox" id="cb-508" value="508" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-508">  <span class="sortValue">de.voteeasy.votes.VotingControllerTest.userCanNotRequestCreateVoteProposalForm</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingControllerTest.userCanNotRequestCreateVoteProposalForm</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-655">
+<td><a name="testA-655"></a><input type="checkbox" id="cb-655" value="655" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-655">  <span class="sortValue">de.voteeasy.invitation.UserTokenRegistrationControllerTest.processRegisterForm</span><a href="../../../" title="View Test Summary Page">de.voteeasy.invitation.UserTokenRegistrationControllerTest.processRegisterForm</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-116">
+<td><a name="testA-116"></a><input type="checkbox" id="cb-116" value="116" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-116">  <span class="sortValue">de.voteeasy.admin.AdminControllerITests.showVersionInformationDeliversTwoParts</span><a href="../../../" title="View Test Summary Page">de.voteeasy.admin.AdminControllerITests.showVersionInformationDeliversTwoParts</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-638">
+<td><a name="testA-638"></a><input type="checkbox" id="cb-638" value="638" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-638">  <span class="sortValue">de.voteeasy.votes.VotingControllerTest.adminCanStopVotingAndWillGetFlashMessagesAndRedirectToVotingProposalsList</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingControllerTest.adminCanStopVotingAndWillGetFlashMessagesAndRedirectToVotingProposalsList</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-384">
+<td><a name="testA-384"></a><input type="checkbox" id="cb-384" value="384" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-384">  <span class="sortValue">de.voteeasy.votes.result.VoteResultControllerTest.showResultsForGathering</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.result.VoteResultControllerTest.showResultsForGathering</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-532">
+<td><a name="testA-532"></a><input type="checkbox" id="cb-532" value="532" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-532">  <span class="sortValue">de.voteeasy.selfservice.SelfServiceRegistrationControllerTest.showSelfRegisterForm</span><a href="../../../" title="View Test Summary Page">de.voteeasy.selfservice.SelfServiceRegistrationControllerTest.showSelfRegisterForm</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-376">
+<td><a name="testA-376"></a><input type="checkbox" id="cb-376" value="376" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-376">  <span class="sortValue">de.voteeasy.gathering.GatheringServiceTests.deleteWithUnknownIdDoesNotThrowException</span><a href="../../../" title="View Test Summary Page">de.voteeasy.gathering.GatheringServiceTests.deleteWithUnknownIdDoesNotThrowException</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-360">
+<td><a name="testA-360"></a><input type="checkbox" id="cb-360" value="360" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-360">  <span class="sortValue">de.voteeasy.votes.VotingControllerTest.voteChecksIfParticipationExistsAndShowsFlashMessageIfMissing</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingControllerTest.voteChecksIfParticipationExistsAndShowsFlashMessageIfMissing</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-168">
+<td><a name="testA-168"></a><input type="checkbox" id="cb-168" value="168" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-168">  <span class="sortValue">de.voteeasy.invitation.UserTokenRegistrationControllerTest.processRegisterFormWithErrorInUnderlyingServices</span><a href="../../../" title="View Test Summary Page">de.voteeasy.invitation.UserTokenRegistrationControllerTest.processRegisterFormWithErrorInUnderlyingServices</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-103">
+<td><a name="testA-103"></a><input type="checkbox" id="cb-103" value="103" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-103">  <span class="sortValue">de.voteeasy.participation.ParticipationControllerTest.showAllForUser</span><a href="../../../" title="View Test Summary Page">de.voteeasy.participation.ParticipationControllerTest.showAllForUser</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-542">
+<td><a name="testA-542"></a><input type="checkbox" id="cb-542" value="542" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-542">  <span class="sortValue">de.voteeasy.votes.VotingControllerTest.votingProposalCannotBeCreatedWithUnknownGatheringIdGiven</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingControllerTest.votingProposalCannotBeCreatedWithUnknownGatheringIdGiven</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-55">
+<td><a name="testA-55"></a><input type="checkbox" id="cb-55" value="55" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-55">  <span class="sortValue">de.voteeasy.gathering.GatheringControllerTests.whenGatheringIsAddedTenantAndUserArePersistedAsWell</span><a href="../../../" title="View Test Summary Page">de.voteeasy.gathering.GatheringControllerTests.whenGatheringIsAddedTenantAndUserArePersistedAsWell</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-325">
+<td><a name="testA-325"></a><input type="checkbox" id="cb-325" value="325" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-325">  <span class="sortValue">de.voteeasy.admin.AdminControllerITests.showCardinality</span><a href="../../../" title="View Test Summary Page">de.voteeasy.admin.AdminControllerITests.showCardinality</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-59">
+<td><a name="testA-59"></a><input type="checkbox" id="cb-59" value="59" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-59">  <span class="sortValue">de.voteeasy.settings.UserSettingsControllerTest.postChangePasswordWorksIfPasswordsAreEquals</span><a href="../../../" title="View Test Summary Page">de.voteeasy.settings.UserSettingsControllerTest.postChangePasswordWorksIfPasswordsAreEquals</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-130">
+<td><a name="testA-130"></a><input type="checkbox" id="cb-130" value="130" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-130">  <span class="sortValue">de.voteeasy.participation.ParticipationControllerTest.takePartSuccess</span><a href="../../../" title="View Test Summary Page">de.voteeasy.participation.ParticipationControllerTest.takePartSuccess</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-279">
+<td><a name="testA-279"></a><input type="checkbox" id="cb-279" value="279" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-279">  <span class="sortValue">de.voteeasy.selfservice.QrCodeControllerTest.queryParametersRenderImagesWithReservedCharacters</span><a href="../../../" title="View Test Summary Page">de.voteeasy.selfservice.QrCodeControllerTest.queryParametersRenderImagesWithReservedCharacters</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-538">
+<td><a name="testA-538"></a><input type="checkbox" id="cb-538" value="538" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-538">  <span class="sortValue">de.voteeasy.user.ApplicationUserServiceTest.extractUserIsEmptyWithoutPreconditions</span><a href="../../../" title="View Test Summary Page">de.voteeasy.user.ApplicationUserServiceTest.extractUserIsEmptyWithoutPreconditions</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-209">
+<td><a name="testA-209"></a><input type="checkbox" id="cb-209" value="209" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-209">  <span class="sortValue">de.voteeasy.admin.LoginControllerITests.retrieveUsernameViaRepositoryWithoutMocks</span><a href="../../../" title="View Test Summary Page">de.voteeasy.admin.LoginControllerITests.retrieveUsernameViaRepositoryWithoutMocks</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-295">
+<td><a name="testA-295"></a><input type="checkbox" id="cb-295" value="295" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-295">  <span class="sortValue">de.voteeasy.votes.VotingControllerTest.regularUserCannotDeleteProposals</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingControllerTest.regularUserCannotDeleteProposals</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-324">
+<td><a name="testA-324"></a><input type="checkbox" id="cb-324" value="324" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-324">  <span class="sortValue">de.voteeasy.selfservice.QrCodeControllerTest.queryParametersRenderImagesWithReservedCharacters</span><a href="../../../" title="View Test Summary Page">de.voteeasy.selfservice.QrCodeControllerTest.queryParametersRenderImagesWithReservedCharacters</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-142">
+<td><a name="testA-142"></a><input type="checkbox" id="cb-142" value="142" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-142">  <span class="sortValue">de.voteeasy.selfservice.QrCodeControllerTest.queryParametersRequirePassword</span><a href="../../../" title="View Test Summary Page">de.voteeasy.selfservice.QrCodeControllerTest.queryParametersRequirePassword</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-521">
+<td><a name="testA-521"></a><input type="checkbox" id="cb-521" value="521" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-521">  <span class="sortValue">de.voteeasy.settings.UserSettingsControllerTest.postChangePasswordWithNoPasswordsAtAllYieldsFormError</span><a href="../../../" title="View Test Summary Page">de.voteeasy.settings.UserSettingsControllerTest.postChangePasswordWithNoPasswordsAtAllYieldsFormError</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-582">
+<td><a name="testA-582"></a><input type="checkbox" id="cb-582" value="582" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-582">  <span class="sortValue">de.voteeasy.participation.ParticipationControllerTest.getParticipantsAsAdminWithData</span><a href="../../../" title="View Test Summary Page">de.voteeasy.participation.ParticipationControllerTest.getParticipantsAsAdminWithData</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-489">
+<td><a name="testA-489"></a><input type="checkbox" id="cb-489" value="489" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-489">  <span class="sortValue">de.voteeasy.gathering.GatheringControllerTests.addGatheringWorksForAdminsOnly</span><a href="../../../" title="View Test Summary Page">de.voteeasy.gathering.GatheringControllerTests.addGatheringWorksForAdminsOnly</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-109">
+<td><a name="testA-109"></a><input type="checkbox" id="cb-109" value="109" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-109">  <span class="sortValue">de.voteeasy.selfservice.QrCodeControllerTest.queryParametersRenderImagesWithReservedCharacters</span><a href="../../../" title="View Test Summary Page">de.voteeasy.selfservice.QrCodeControllerTest.queryParametersRenderImagesWithReservedCharacters</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-664">
+<td><a name="testA-664"></a><input type="checkbox" id="cb-664" value="664" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-664">  <span class="sortValue">de.voteeasy.SecurityITests.probesAreAnonymousAndExposeOnlyTheStatus</span><a href="../../../" title="View Test Summary Page">de.voteeasy.SecurityITests.probesAreAnonymousAndExposeOnlyTheStatus</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-113">
+<td><a name="testA-113"></a><input type="checkbox" id="cb-113" value="113" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-113">  <span class="sortValue">de.voteeasy.gathering.GatheringControllerTests.joinGatheringWorksWithUnknownIdPassedIn</span><a href="../../../" title="View Test Summary Page">de.voteeasy.gathering.GatheringControllerTests.joinGatheringWorksWithUnknownIdPassedIn</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-385">
+<td><a name="testA-385"></a><input type="checkbox" id="cb-385" value="385" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-385">  <span class="sortValue">de.voteeasy.votes.VotingControllerTest.makeSureUnknownIdDoesNotThrowExceptionWhenRetrievingVoteProposals</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingControllerTest.makeSureUnknownIdDoesNotThrowExceptionWhenRetrievingVoteProposals</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-31">
+<td><a name="testA-31"></a><input type="checkbox" id="cb-31" value="31" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-31">  <span class="sortValue">de.voteeasy.votes.VotingControllerTest.performVoteWithParticipation</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingControllerTest.performVoteWithParticipation</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-284">
+<td><a name="testA-284"></a><input type="checkbox" id="cb-284" value="284" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-284">  <span class="sortValue">de.voteeasy.votes.VotingControllerTest.selectedOptionsWithCommasAreNotSplitDuringFormBinding</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingControllerTest.selectedOptionsWithCommasAreNotSplitDuringFormBinding</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-665">
+<td><a name="testA-665"></a><input type="checkbox" id="cb-665" value="665" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-665">  <span class="sortValue">de.voteeasy.SecurityITests.probesAreAnonymousAndExposeOnlyTheStatus</span><a href="../../../" title="View Test Summary Page">de.voteeasy.SecurityITests.probesAreAnonymousAndExposeOnlyTheStatus</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-2">
+<td><a name="testA-2"></a><input type="checkbox" id="cb-2" value="2" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-2">  <span class="sortValue">de.voteeasy.votes.VotingControllerTest.adminCanRetrieveVotingProposalForm</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingControllerTest.adminCanRetrieveVotingProposalForm</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-478">
+<td><a name="testA-478"></a><input type="checkbox" id="cb-478" value="478" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-478">  <span class="sortValue">de.voteeasy.login.LoginLogoutControllerTest.loginMessagesWithoutLanguageParameterDefaultToGerman</span><a href="../../../" title="View Test Summary Page">de.voteeasy.login.LoginLogoutControllerTest.loginMessagesWithoutLanguageParameterDefaultToGerman</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-544">
+<td><a name="testA-544"></a><input type="checkbox" id="cb-544" value="544" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-544">  <span class="sortValue">de.voteeasy.participation.ParticipationControllerTest.getParticipantsAsNonAdmin</span><a href="../../../" title="View Test Summary Page">de.voteeasy.participation.ParticipationControllerTest.getParticipantsAsNonAdmin</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-8">
+<td><a name="testA-8"></a><input type="checkbox" id="cb-8" value="8" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-8">  <span class="sortValue">de.voteeasy.selfservice.QrCodeControllerTest.generateQrCodeWithExternalParametersIncludingColors</span><a href="../../../" title="View Test Summary Page">de.voteeasy.selfservice.QrCodeControllerTest.generateQrCodeWithExternalParametersIncludingColors</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-214">
+<td><a name="testA-214"></a><input type="checkbox" id="cb-214" value="214" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-214">  <span class="sortValue">de.voteeasy.selfservice.QrCodeControllerTest.generateQrCodeWithExternalParametersAndDefaultColors</span><a href="../../../" title="View Test Summary Page">de.voteeasy.selfservice.QrCodeControllerTest.generateQrCodeWithExternalParametersAndDefaultColors</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-466">
+<td><a name="testA-466"></a><input type="checkbox" id="cb-466" value="466" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-466">  <span class="sortValue">de.voteeasy.votes.VoteScenarioJpaTest.removeCascadinglyRemoves</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VoteScenarioJpaTest.removeCascadinglyRemoves</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-652">
+<td><a name="testA-652"></a><input type="checkbox" id="cb-652" value="652" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-652">  <span class="sortValue">de.voteeasy.votes.VotingControllerTest.adminCanSaveVoteProposalAndWillGetErrorResultsShownInForm</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingControllerTest.adminCanSaveVoteProposalAndWillGetErrorResultsShownInForm</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-83">
+<td><a name="testA-83"></a><input type="checkbox" id="cb-83" value="83" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-83">  <span class="sortValue">de.voteeasy.gathering.GatheringControllerTests.joinGatheringWorksWithCorrectGatheringIdPassedIn</span><a href="../../../" title="View Test Summary Page">de.voteeasy.gathering.GatheringControllerTests.joinGatheringWorksWithCorrectGatheringIdPassedIn</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-73">
+<td><a name="testA-73"></a><input type="checkbox" id="cb-73" value="73" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-73">  <span class="sortValue">de.voteeasy.votes.VotingControllerTest.selectedOptionsWithCommasAreNotSplitDuringFormBinding</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingControllerTest.selectedOptionsWithCommasAreNotSplitDuringFormBinding</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-429">
+<td><a name="testA-429"></a><input type="checkbox" id="cb-429" value="429" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-429">  <span class="sortValue">de.voteeasy.participation.ParticipationControllerTest.getParticipantsAsAdmin</span><a href="../../../" title="View Test Summary Page">de.voteeasy.participation.ParticipationControllerTest.getParticipantsAsAdmin</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-292">
+<td><a name="testA-292"></a><input type="checkbox" id="cb-292" value="292" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-292">  <span class="sortValue">de.voteeasy.votes.VoteScenarioJpaTest.unknownUserWithoutTenantDoesNotSeeOtherTenantsGathering</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VoteScenarioJpaTest.unknownUserWithoutTenantDoesNotSeeOtherTenantsGathering</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-548">
+<td><a name="testA-548"></a><input type="checkbox" id="cb-548" value="548" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-548">  <span class="sortValue">de.voteeasy.login.LoginLogoutControllerTest.welcomePage</span><a href="../../../" title="View Test Summary Page">de.voteeasy.login.LoginLogoutControllerTest.welcomePage</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-436">
+<td><a name="testA-436"></a><input type="checkbox" id="cb-436" value="436" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-436">  <span class="sortValue">de.voteeasy.votes.VotingControllerTest.adminCanStartVotingAndWillGetFlashMessagesAndRedirectToGatheringOverview</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingControllerTest.adminCanStartVotingAndWillGetFlashMessagesAndRedirectToGatheringOverview</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-328">
+<td><a name="testA-328"></a><input type="checkbox" id="cb-328" value="328" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-328">  <span class="sortValue">de.voteeasy.participation.ParticipationControllerTest.leaveSuccessfully</span><a href="../../../" title="View Test Summary Page">de.voteeasy.participation.ParticipationControllerTest.leaveSuccessfully</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-300">
+<td><a name="testA-300"></a><input type="checkbox" id="cb-300" value="300" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-300">  <span class="sortValue">de.voteeasy.settings.UserSettingsControllerTest.postChangeNameValidatesGivenInput</span><a href="../../../" title="View Test Summary Page">de.voteeasy.settings.UserSettingsControllerTest.postChangeNameValidatesGivenInput</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-117">
+<td><a name="testA-117"></a><input type="checkbox" id="cb-117" value="117" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-117">  <span class="sortValue">de.voteeasy.participation.ParticipationControllerTest.takePartNotOk</span><a href="../../../" title="View Test Summary Page">de.voteeasy.participation.ParticipationControllerTest.takePartNotOk</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-69">
+<td><a name="testA-69"></a><input type="checkbox" id="cb-69" value="69" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-69">  <span class="sortValue">de.voteeasy.user.ApplicationUserServiceTest.extractUserWorksIfAuthenticationDoesNotReturnPrincipal</span><a href="../../../" title="View Test Summary Page">de.voteeasy.user.ApplicationUserServiceTest.extractUserWorksIfAuthenticationDoesNotReturnPrincipal</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-316">
+<td><a name="testA-316"></a><input type="checkbox" id="cb-316" value="316" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-316">  <span class="sortValue">de.voteeasy.selfservice.SelfServiceRegistrationControllerTest.postEmptySelfRegisterFormYieldsError</span><a href="../../../" title="View Test Summary Page">de.voteeasy.selfservice.SelfServiceRegistrationControllerTest.postEmptySelfRegisterFormYieldsError</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-81">
+<td><a name="testA-81"></a><input type="checkbox" id="cb-81" value="81" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-81">  <span class="sortValue">de.voteeasy.ReadinessFailureITests.databaseFailureStopsReadinessWithoutLeakingDetailsOrFailingLiveness</span><a href="../../../" title="View Test Summary Page">de.voteeasy.ReadinessFailureITests.databaseFailureStopsReadinessWithoutLeakingDetailsOrFailingLiveness</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-106">
+<td><a name="testA-106"></a><input type="checkbox" id="cb-106" value="106" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-106">  <span class="sortValue">de.voteeasy.votes.VotingControllerTest.userCanNotPersistNewVoteProposalForm</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingControllerTest.userCanNotPersistNewVoteProposalForm</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-358">
+<td><a name="testA-358"></a><input type="checkbox" id="cb-358" value="358" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-358">  <span class="sortValue">de.voteeasy.selfservice.QrCodeControllerTest.queryParametersRenderImagesWithReservedCharacters</span><a href="../../../" title="View Test Summary Page">de.voteeasy.selfservice.QrCodeControllerTest.queryParametersRenderImagesWithReservedCharacters</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-545">
+<td><a name="testA-545"></a><input type="checkbox" id="cb-545" value="545" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-545">  <span class="sortValue">de.voteeasy.gathering.GatheringServiceTests.getWithUnknownIdDoesNotThrowException</span><a href="../../../" title="View Test Summary Page">de.voteeasy.gathering.GatheringServiceTests.getWithUnknownIdDoesNotThrowException</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-695">
+<td><a name="testA-695"></a><input type="checkbox" id="cb-695" value="695" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-695">  <span class="sortValue">de.voteeasy.votes.VotingControllerTest.adminCanDeleteVoteProposal</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingControllerTest.adminCanDeleteVoteProposal</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-381">
+<td><a name="testA-381"></a><input type="checkbox" id="cb-381" value="381" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-381">  <span class="sortValue">de.voteeasy.selfservice.QrCodeControllerTest.queryParametersRenderImagesWithReservedCharacters</span><a href="../../../" title="View Test Summary Page">de.voteeasy.selfservice.QrCodeControllerTest.queryParametersRenderImagesWithReservedCharacters</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-6">
+<td><a name="testA-6"></a><input type="checkbox" id="cb-6" value="6" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-6">  <span class="sortValue">de.voteeasy.selfservice.QrCodeControllerTest.queryParametersRenderImagesWithReservedCharacters</span><a href="../../../" title="View Test Summary Page">de.voteeasy.selfservice.QrCodeControllerTest.queryParametersRenderImagesWithReservedCharacters</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-91">
+<td><a name="testA-91"></a><input type="checkbox" id="cb-91" value="91" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-91">  <span class="sortValue">de.voteeasy.invitation.UserTokenRegistrationControllerTest.showRegisterForm</span><a href="../../../" title="View Test Summary Page">de.voteeasy.invitation.UserTokenRegistrationControllerTest.showRegisterForm</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-34">
+<td><a name="testA-34"></a><input type="checkbox" id="cb-34" value="34" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-34">  <span class="sortValue">de.voteeasy.settings.UserSettingsControllerTest.postChangePasswordWithNotMatchingPasswordsYieldsGlobalFormError</span><a href="../../../" title="View Test Summary Page">de.voteeasy.settings.UserSettingsControllerTest.postChangePasswordWithNotMatchingPasswordsYieldsGlobalFormError</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-569">
+<td><a name="testA-569"></a><input type="checkbox" id="cb-569" value="569" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-569">  <span class="sortValue">de.voteeasy.invitation.UserTokenRegistrationControllerTest.processRegisterFormWithFormErrors</span><a href="../../../" title="View Test Summary Page">de.voteeasy.invitation.UserTokenRegistrationControllerTest.processRegisterFormWithFormErrors</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-414">
+<td><a name="testA-414"></a><input type="checkbox" id="cb-414" value="414" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-414">  <span class="sortValue">de.voteeasy.gathering.GatheringControllerTests.addGathering</span><a href="../../../" title="View Test Summary Page">de.voteeasy.gathering.GatheringControllerTests.addGathering</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-215">
+<td><a name="testA-215"></a><input type="checkbox" id="cb-215" value="215" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-215">  <span class="sortValue">de.voteeasy.participation.ParticipationControllerTest.leaveWithoutAnythingToLeave</span><a href="../../../" title="View Test Summary Page">de.voteeasy.participation.ParticipationControllerTest.leaveWithoutAnythingToLeave</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-586">
+<td><a name="testA-586"></a><input type="checkbox" id="cb-586" value="586" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-586">  <span class="sortValue">de.voteeasy.selfservice.SelfServiceRegistrationControllerTest.successfulRegistrationUsesEncodedQueryParametersForQrImages</span><a href="../../../" title="View Test Summary Page">de.voteeasy.selfservice.SelfServiceRegistrationControllerTest.successfulRegistrationUsesEncodedQueryParametersForQrImages</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-181">
+<td><a name="testA-181"></a><input type="checkbox" id="cb-181" value="181" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-181">  <span class="sortValue">de.voteeasy.admin.AdminControllerITests.nonAdminAuthenticatedUserGives403AsWell</span><a href="../../../" title="View Test Summary Page">de.voteeasy.admin.AdminControllerITests.nonAdminAuthenticatedUserGives403AsWell</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-647">
+<td><a name="testA-647"></a><input type="checkbox" id="cb-647" value="647" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-647">  <span class="sortValue">de.voteeasy.admin.LoginControllerITests.flashmessageIsTransmittedAndSetInTheModel</span><a href="../../../" title="View Test Summary Page">de.voteeasy.admin.LoginControllerITests.flashmessageIsTransmittedAndSetInTheModel</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-465">
+<td><a name="testA-465"></a><input type="checkbox" id="cb-465" value="465" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-465">  <span class="sortValue">de.voteeasy.gathering.GatheringServiceTests.ensureGatheringTableIsEmptyAfterBootup</span><a href="../../../" title="View Test Summary Page">de.voteeasy.gathering.GatheringServiceTests.ensureGatheringTableIsEmptyAfterBootup</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-232">
+<td><a name="testA-232"></a><input type="checkbox" id="cb-232" value="232" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-232">  <span class="sortValue">de.voteeasy.votes.VotingControllerTest.performVoteWithoutParticipation</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingControllerTest.performVoteWithoutParticipation</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-471">
+<td><a name="testA-471"></a><input type="checkbox" id="cb-471" value="471" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-471">  <span class="sortValue">de.voteeasy.votes.VotingControllerTest.startAndEndVotingForAdminsOnly</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingControllerTest.startAndEndVotingForAdminsOnly</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-174">
+<td><a name="testA-174"></a><input type="checkbox" id="cb-174" value="174" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-174">  <span class="sortValue">de.voteeasy.selfservice.QrCodeControllerTest.queryParametersSupportCustomColours</span><a href="../../../" title="View Test Summary Page">de.voteeasy.selfservice.QrCodeControllerTest.queryParametersSupportCustomColours</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-340">
+<td><a name="testA-340"></a><input type="checkbox" id="cb-340" value="340" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-340">  <span class="sortValue">de.voteeasy.gathering.GatheringControllerTests.whenAddGatheringWithMissingRequiredField_addFormWithErrorMessagesIsRendered</span><a href="../../../" title="View Test Summary Page">de.voteeasy.gathering.GatheringControllerTests.whenAddGatheringWithMissingRequiredField_addFormWithErrorMessagesIsRendered</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-88">
+<td><a name="testA-88"></a><input type="checkbox" id="cb-88" value="88" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-88">  <span class="sortValue">de.voteeasy.login.LoginLogoutControllerTest.loginWorksWithoutAuthentication</span><a href="../../../" title="View Test Summary Page">de.voteeasy.login.LoginLogoutControllerTest.loginWorksWithoutAuthentication</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-229">
+<td><a name="testA-229"></a><input type="checkbox" id="cb-229" value="229" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-229">  <span class="sortValue">de.voteeasy.login.LoginLogoutControllerTest.loginCanStillBeSelectedInEnglish</span><a href="../../../" title="View Test Summary Page">de.voteeasy.login.LoginLogoutControllerTest.loginCanStillBeSelectedInEnglish</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-558">
+<td><a name="testA-558"></a><input type="checkbox" id="cb-558" value="558" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-558">  <span class="sortValue">de.voteeasy.settings.UserSettingsControllerTest.postChangeNameWorks</span><a href="../../../" title="View Test Summary Page">de.voteeasy.settings.UserSettingsControllerTest.postChangeNameWorks</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-7">
+<td><a name="testA-7"></a><input type="checkbox" id="cb-7" value="7" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-7">  <span class="sortValue">de.voteeasy.gathering.GatheringControllerTests.showBasePageWithInjectedUsername</span><a href="../../../" title="View Test Summary Page">de.voteeasy.gathering.GatheringControllerTests.showBasePageWithInjectedUsername</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-502">
+<td><a name="testA-502"></a><input type="checkbox" id="cb-502" value="502" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-502">  <span class="sortValue">de.voteeasy.login.LoginLogoutControllerTest.loginAfterSecurityRedirectDefaultsToGerman</span><a href="../../../" title="View Test Summary Page">de.voteeasy.login.LoginLogoutControllerTest.loginAfterSecurityRedirectDefaultsToGerman</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-448">
+<td><a name="testA-448"></a><input type="checkbox" id="cb-448" value="448" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-448">  <span class="sortValue">de.voteeasy.votes.VotingControllerTest.adminCanSaveVoteProposal</span><a href="../../../" title="View Test Summary Page">de.voteeasy.votes.VotingControllerTest.adminCanSaveVoteProposal</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+<tr id="test-220">
+<td><a name="testA-220"></a><input type="checkbox" id="cb-220" value="220" name="testMethod" autocomplete="off" title="Check to highlight coverage of this test in the source code"/></td>
+<td style="vertical-align: middle" >
+<span class="sortValue">0.17142858</span>
+<div>
+<div title="17.1% Covered" style="min-width:40px;" class="barNegative contribBarNegative contribBarNegative"><div class="barPositive contribBarPositive contribBarPositive" style="width:17.1%"></div></div></div></td>
+<td id="tc-220">  <span class="sortValue">de.voteeasy.gathering.GatheringControllerTests.postNewGatheringIsForAdminsOnly</span><a href="../../../" title="View Test Summary Page">de.voteeasy.gathering.GatheringControllerTests.postNewGatheringIsForAdminsOnly</a>
+</td>
+<td>      <span class="sortValue">1</span><span class="aui-lozenge aui-lozenge-success">PASS</span>
+  </td>
+<td> </td>
+</tr>
+
+            </tbody>
+        </table>
+
+        
+        <div>&#160;</div>
+
+    
+    </div>
+
+    
+    <footer class="aui-dialog2-footer">
+        <div class="aui-dialog2-footer-actions">
+            <button data-dialog-id="contr-tests-dialog" class="aui-button aui-button-primary dialog-close-button">Apply</button>
+        </div>
+        <div class="aui-dialog2-footer-hint">Select tests to highlight code covered by them in the source view.</div>
+    </footer>
+</section>
+
+ 
+        
+        
+
+
+
+
+
+<h2>Source view</h2>
+
+
+<div style="display: table; width: 100%;">
+    <div style="display: table-cell">
+        <button class="aui-button aui-button-link"
+                title="Toggles all methods in the source to be either expanded or collapsed."
+                onclick="toggleAllInlineMethods(this); return false;" id="method-expander">
+            Collapse all methods
+        </button>
+    </div>
+    <div style="display: table-cell">
+        <div style="text-align: right; margin-bottom: 10px">
+            <button class="aui-button aui-button-subtle" id="popupHelp">
+    <span class="aui-icon aui-icon-small aui-iconfont-help"></span>&#160;Show legend
+</button>
+<script>
+    AJS.InlineDialog(AJS.$("#popupHelp"), "helpDialog",
+            function(content, trigger, showPopup) {
+                content.css({"padding":"20px"}).html(SRC_FILE_LEGEND_TEXT);
+                showPopup();
+                return false;
+            },
+            {
+                width: 700, hideDelay: 60000
+            }
+    );
+</script>        </div>
+    </div>
+</div>
+
+<table cellspacing="0" cellpadding="0" class="srcView" width="100%">
+
+    
+<tbody> <tr id="l1">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=1#src-1">1</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-1" class="srcLine"><span class="keyword">package</span> de.<a href="../../voteeasy/pkg-summary.html">voteeasy</a>.<a href="../user/pkg-summary.html">user</a>;</span></td>
+</tr>
+ <tr id="l2">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=2#src-2">2</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-2" class="srcLine"></span></td>
+</tr>
+ <tr id="l3">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=3#src-3">3</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-3" class="srcLine"><span class="keyword">import</span> lombok.extern.slf4j.Slf4j;</span></td>
+</tr>
+ <tr id="l4">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=4#src-4">4</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-4" class="srcLine"><span class="keyword">import</span> org.springframework.beans.factory.annotation.Autowired;</span></td>
+</tr>
+ <tr id="l5">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=5#src-5">5</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-5" class="srcLine"><span class="keyword">import</span> org.springframework.security.core.Authentication;</span></td>
+</tr>
+ <tr id="l6">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=6#src-6">6</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-6" class="srcLine"><span class="keyword">import</span> org.springframework.security.core.context.SecurityContextHolder;</span></td>
+</tr>
+ <tr id="l7">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=7#src-7">7</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-7" class="srcLine"><span class="keyword">import</span> org.springframework.stereotype.Service;</span></td>
+</tr>
+ <tr id="l8">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=8#src-8">8</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-8" class="srcLine"></span></td>
+</tr>
+ <tr id="l9">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=9#src-9">9</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-9" class="srcLine"><span class="keyword">import</span> java.util.Collection;</span></td>
+</tr>
+ <tr id="l10">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=10#src-10">10</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-10" class="srcLine"><span class="keyword">import</span> java.util.Optional;</span></td>
+</tr>
+ <tr id="l11">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=11#src-11">11</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-11" class="srcLine"></span></td>
+</tr>
+ <tr id="l12">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=12#src-12">12</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-12" class="srcLine">@Service</span></td>
+</tr>
+ <tr id="l13">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=13#src-13">13</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-13" class="srcLine">@Slf4j</span></td>
+</tr>
+<tr class="inlineStatsRow" align="right" valign="middle">
+<td class="coverageCount"><a name="14" class="nolink">&#160;</a></td>
+    <td class="coverageCount aui-icon aui-icon-small aui-iconfont-arrows-right" id='inlineStatsToggle-14' onclick="toggleInlineStats(this, 'inlinestats-14');"/>
+    <td align="center" valign="middle">
+        <table id="inlinestats-14" style="display:none;" class="inlineStats" width="100%" cellspacing="1px" cellpadding="1px">
+            <tr onclick="toggleInlineStats(document.getElementById('inlineStatsToggle-14'), 'inlinestats-14');return true;">
+                <td><div>
+<div title="94.3% Covered" style="min-width:40px;" class="barNegative contribBarNegative barNegative"><div class="barPositive contribBarPositive barPositive" style="width:94.3%"></div></div></div></td><td>94.3%</td>
+                <td class="inlineStat">Uncovered Elements: 2 (35)</td>
+                <td class="inlineStat">Complexity: 11</td>
+                <td class="inlineStat">Complexity Density: 0.55</td>
+                            </tr>
+        </table>
+    </td>
+</tr>
+<tr id="l14">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=14#src-14">14</a></td>
+<td align="right" class="coverageCount NoHilight "   onclick="return showTestsForLine(this, 14, 'Tests that hit ApplicationUserService');" >&#160;&#160;</td>
+<td class=" srcCell" id="id-14"><span class="spacer"></span><span id="src-14" class="srcLine"><span class="keyword">public</span> <span class="keyword">class</span> <a href="../../../de/voteeasy/user/ApplicationUserService.html#ApplicationUserService">ApplicationUserService</a> {</span></td>
+</tr>
+ <tr id="l15">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=15#src-15">15</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-15" class="srcLine">    <span class="keyword">private</span> <span class="keyword">final</span> <a href="../../../de/voteeasy/user/UserRepository.html#UserRepository">UserRepository</a> userRepository;</span></td>
+</tr>
+ <tr id="l16">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=16#src-16">16</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-16" class="srcLine"></span></td>
+</tr>
+<tr class="inlineStatsRow" align="right" valign="middle">
+<td class="coverageCount"><a name="17" class="nolink">&#160;</a></td>
+    <td class="coverageCount aui-icon aui-icon-small aui-iconfont-arrows-right" id='inlineStatsToggle-17' onclick="toggleInlineStats(this, 'inlinestats-17');"/>
+    <td align="center" valign="middle">
+        <table id="inlinestats-17" style="display:none;" class="inlineStats" width="100%" cellspacing="1px" cellpadding="1px">
+            <tr onclick="toggleInlineStats(document.getElementById('inlineStatsToggle-17'), 'inlinestats-17');return true;">
+                <td><div>
+<div title="100% Covered" style="min-width:40px;" class="barNegative contribBarNegative barNegative"><div class="barPositive contribBarPositive barPositive" style="width:100%"></div></div></div></td><td>100%</td>
+                <td class="inlineStat">Uncovered Elements: 0 (1)</td>
+                <td class="inlineStat">Complexity: 1</td>
+                <td class="inlineStat">Complexity Density: 1</td>
+                            </tr>
+        </table>
+    </td>
+</tr>
+<tr id="l17">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=17#src-17">17</a></td>
+<td align="right" class="coverageCount Good missedByTest"   ><span title="Line 17, Col 5: method entered 18 times." class="nolink">&#160;18</span></td>
+<td class=" methodStart  srcCell" id="id-17"><img title="Method Statistics" onclick="toggleSrcRowVis(this, 17,20);" id="img-17" src="../../../img/collapse.gif"  alt="toggle" class="icon"/><span id="src-17" class="srcLine"><span class="nolink" title="Line 17, Col 5: method entered 18 times.">    @Autowired</span><span class="foldControl" onclick="toggleSrcRowVis(document.getElementById('img-17'), 17,20);" id="e17" style="display:none;border:none;">...</span></span></td>
+</tr>
+ <tr id="l18">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=18#src-18">18</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-18" class="srcLine">    <span class="keyword">public</span> <a href="../../../de/voteeasy/user/ApplicationUserService.html#ApplicationUserService">ApplicationUserService</a>(<a href="../../../de/voteeasy/user/UserRepository.html#UserRepository">UserRepository</a> userRepository) {</span></td>
+</tr>
+ <tr id="l19">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=19#src-19">19</a></td>
+<td align="right" class="coverageCount Good missedByTest"   ><span title="Line 19, Col 9: statement executed 18 times." class="nolink">&#160;18</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-19" class="srcLine"><span class="nolink" title="Line 19, Col 9: statement executed 18 times.">        <span class="keyword">this</span>.userRepository = userRepository;</span></span></td>
+</tr>
+ <tr id="l20">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=20#src-20">20</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-20" class="srcLine">    }</span></td>
+</tr>
+ <tr id="l21">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=21#src-21">21</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-21" class="srcLine"></span></td>
+</tr>
+<tr class="inlineStatsRow" align="right" valign="middle">
+<td class="coverageCount"><a name="22" class="nolink">&#160;</a></td>
+    <td class="coverageCount aui-icon aui-icon-small aui-iconfont-arrows-right" id='inlineStatsToggle-22' onclick="toggleInlineStats(this, 'inlinestats-22');"/>
+    <td align="center" valign="middle">
+        <table id="inlinestats-22" style="display:none;" class="inlineStats" width="100%" cellspacing="1px" cellpadding="1px">
+            <tr onclick="toggleInlineStats(document.getElementById('inlineStatsToggle-22'), 'inlinestats-22');return true;">
+                <td><div>
+<div title="100% Covered" style="min-width:40px;" class="barNegative contribBarNegative barNegative"><div class="barPositive contribBarPositive barPositive" style="width:100%"></div></div></div></td><td>100%</td>
+                <td class="inlineStat">Uncovered Elements: 0 (15)</td>
+                <td class="inlineStat">Complexity: 6</td>
+                <td class="inlineStat">Complexity Density: 0.67</td>
+                            </tr>
+        </table>
+    </td>
+</tr>
+<tr id="l22">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=22#src-22">22</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 22, 'Tests that hit currentlyLoggedInUserHasAtLeastOneOfRoles(String)&#160;:&#160;Optional&lt;User&gt;');" ><span title="Line 22, Col 5: method entered 6 times." class="nolink">&#160;6</span></td>
+<td class=" methodStart  srcCell" id="id-22"><img title="Method Statistics" onclick="toggleSrcRowVis(this, 22,38);" id="img-22" src="../../../img/collapse.gif"  alt="toggle" class="icon"/><span id="src-22" class="srcLine"><span class="nolink" title="Line 22, Col 5: method entered 6 times.">    <span class="keyword">public</span> Optional&lt;<a href="../../../de/voteeasy/user/User.html#User">User</a>&gt; currentlyLoggedInUserHasAtLeastOneOfRoles(String... roles) {</span><span class="foldControl" onclick="toggleSrcRowVis(document.getElementById('img-22'), 22,38);" id="e22" style="display:none;border:none;">...</span></span></td>
+</tr>
+ <tr id="l23">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=23#src-23">23</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 23, 'Tests that hit line # 23');" ><span title="Line 23, Col 9: statement executed 6 times." class="nolink">&#160;6</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-23" class="srcLine"><span class="nolink" title="Line 23, Col 9: statement executed 6 times.">        Optional&lt;<a href="../../../de/voteeasy/user/User.html#User">User</a>&gt; user = currentlyLoggedInUser();</span></span></td>
+</tr>
+ <tr id="l24">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=24#src-24">24</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 24, 'Tests that hit line # 24');" ><span title="Line 24, Col 12: true branch executed 4 times, false branch executed 2 times." class="nolink">&#160;6</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-24" class="srcLine"><span class="nolink" title="Line 24, Col 12: true branch executed 4 times, false branch executed 2 times.">        <span class="keyword">if</span> (user.isPresent() &amp;&amp; roles != <span class="keyword">null</span>) {</span></span></td>
+</tr>
+ <tr id="l25">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=25#src-25">25</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 25, 'Tests that hit line # 25');" ><span title="Line 25, Col 13: statement executed 4 times." class="nolink">&#160;4</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-25" class="srcLine"><span class="nolink" title="Line 25, Col 13: statement executed 4 times.">            Collection&lt;<a href="../../../de/voteeasy/user/Role.html#Role">Role</a>&gt; userRoles = user.get().getRoles();</span></span></td>
+</tr>
+ <tr id="l26">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=26#src-26">26</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 26, 'Tests that hit line # 26');" ><span title="Line 26, Col 16: true branch executed 3 times, false branch executed 1 time." class="nolink">&#160;4</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-26" class="srcLine"><span class="nolink" title="Line 26, Col 16: true branch executed 3 times, false branch executed 1 time.">            <span class="keyword">if</span> (userRoles != <span class="keyword">null</span> &amp;&amp; !userRoles.isEmpty()) {</span></span></td>
+</tr>
+ <tr id="l27">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=27#src-27">27</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 27, 'Tests that hit line # 27');" ><span title="Line 27, Col 17: statement executed 3 times." class="nolink">&#160;3</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-27" class="srcLine"><span class="nolink" title="Line 27, Col 17: statement executed 3 times.">                <span class="keyword">for</span> (<a href="../../../de/voteeasy/user/Role.html#Role">Role</a> r : userRoles) {</span></span></td>
+</tr>
+ <tr id="l28">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=28#src-28">28</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 28, 'Tests that hit line # 28');" ><span title="Line 28, Col 21: statement executed 7 times." class="nolink">&#160;7</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-28" class="srcLine"><span class="nolink" title="Line 28, Col 21: statement executed 7 times.">                    <span class="keyword">for</span> (String aRole : roles) {</span></span></td>
+</tr>
+ <tr id="l29">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=29#src-29">29</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 29, 'Tests that hit line # 29');" ><span title="Line 29, Col 28: true branch executed 2 times, false branch executed 5 times." class="nolink">&#160;7</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-29" class="srcLine"><span class="nolink" title="Line 29, Col 28: true branch executed 2 times, false branch executed 5 times.">                        <span class="keyword">if</span> (r.getName().equalsIgnoreCase(<a href="../../../de/voteeasy/user/RoleService.html#RoleService">RoleService</a>.ROLE_PREFIX + aRole)) {</span></span></td>
+</tr>
+ <tr id="l30">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=30#src-30">30</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 30, 'Tests that hit line # 30');" ><span title="Line 30, Col 29: statement executed 2 times." class="nolink">&#160;2</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-30" class="srcLine"><span class="nolink" title="Line 30, Col 29: statement executed 2 times.">                            <span class="keyword">return</span> user;</span></span></td>
+</tr>
+ <tr id="l31">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=31#src-31">31</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-31" class="srcLine">                        }</span></td>
+</tr>
+ <tr id="l32">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=32#src-32">32</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-32" class="srcLine">                    }</span></td>
+</tr>
+ <tr id="l33">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=33#src-33">33</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-33" class="srcLine">                }</span></td>
+</tr>
+ <tr id="l34">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=34#src-34">34</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-34" class="srcLine">            }</span></td>
+</tr>
+ <tr id="l35">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=35#src-35">35</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-35" class="srcLine">        }</span></td>
+</tr>
+ <tr id="l36">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=36#src-36">36</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-36" class="srcLine"></span></td>
+</tr>
+ <tr id="l37">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=37#src-37">37</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 37, 'Tests that hit line # 37');" ><span title="Line 37, Col 9: statement executed 4 times." class="nolink">&#160;4</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-37" class="srcLine"><span class="nolink" title="Line 37, Col 9: statement executed 4 times.">        <span class="keyword">return</span> Optional.empty();</span></span></td>
+</tr>
+ <tr id="l38">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=38#src-38">38</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-38" class="srcLine">    }</span></td>
+</tr>
+ <tr id="l39">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=39#src-39">39</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-39" class="srcLine"></span></td>
+</tr>
+<tr class="inlineStatsRow" align="right" valign="middle">
+<td class="coverageCount"><a name="40" class="nolink">&#160;</a></td>
+    <td class="coverageCount aui-icon aui-icon-small aui-iconfont-arrows-right" id='inlineStatsToggle-40' onclick="toggleInlineStats(this, 'inlinestats-40');"/>
+    <td align="center" valign="middle">
+        <table id="inlinestats-40" style="display:none;" class="inlineStats" width="100%" cellspacing="1px" cellpadding="1px">
+            <tr onclick="toggleInlineStats(document.getElementById('inlineStatsToggle-40'), 'inlinestats-40');return true;">
+                <td><div>
+<div title="87.5% Covered" style="min-width:40px;" class="barNegative contribBarNegative barNegative"><div class="barPositive contribBarPositive barPositive" style="width:87.5%"></div></div></div></td><td>87.5%</td>
+                <td class="inlineStat">Uncovered Elements: 2 (16)</td>
+                <td class="inlineStat">Complexity: 4</td>
+                <td class="inlineStat">Complexity Density: 0.4</td>
+                            </tr>
+        </table>
+    </td>
+</tr>
+<tr id="l40">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=40#src-40">40</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 40, 'Tests that hit currentlyLoggedInUser()&#160;:&#160;Optional&lt;User&gt;');" ><span title="Line 40, Col 5: method entered 280 times." class="nolink">&#160;280</span></td>
+<td class=" methodStart  srcCell" id="id-40"><img title="Method Statistics" onclick="toggleSrcRowVis(this, 40,57);" id="img-40" src="../../../img/collapse.gif"  alt="toggle" class="icon"/><span id="src-40" class="srcLine"><span class="nolink" title="Line 40, Col 5: method entered 280 times.">    <span class="keyword">public</span> Optional&lt;<a href="../../../de/voteeasy/user/User.html#User">User</a>&gt; currentlyLoggedInUser() {</span><span class="foldControl" onclick="toggleSrcRowVis(document.getElementById('img-40'), 40,57);" id="e40" style="display:none;border:none;">...</span></span></td>
+</tr>
+ <tr id="l41">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=41#src-41">41</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 41, 'Tests that hit line # 41');" ><span title="Line 41, Col 9: statement executed 280 times." class="nolink">&#160;280</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-41" class="srcLine"><span class="nolink" title="Line 41, Col 9: statement executed 280 times.">        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();</span></span></td>
+</tr>
+ <tr id="l42">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=42#src-42">42</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 42, 'Tests that hit line # 42');" ><span title="Line 42, Col 12: true branch executed 10 times, false branch executed 270 times." class="nolink">&#160;280</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-42" class="srcLine"><span class="nolink" title="Line 42, Col 12: true branch executed 10 times, false branch executed 270 times.">        <span class="keyword">if</span> (authentication == <span class="keyword">null</span>) {</span></span></td>
+</tr>
+ <tr id="l43">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=43#src-43">43</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 43, 'Tests that hit line # 43');" ><span title="Line 43, Col 13: statement executed 10 times." class="nolink">&#160;10</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-43" class="srcLine"><span class="nolink" title="Line 43, Col 13: statement executed 10 times.">            log.warn(<span class="string">&quot;No user is currently logged in - expected to happen during application startup, but must not happen if application is up'n'running.&quot;</span>);</span></span></td>
+</tr>
+ <tr id="l44">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=44#src-44">44</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 44, 'Tests that hit line # 44');" ><span title="Line 44, Col 13: statement executed 10 times." class="nolink">&#160;10</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-44" class="srcLine"><span class="nolink" title="Line 44, Col 13: statement executed 10 times.">            <span class="keyword">return</span> Optional.empty();</span></span></td>
+</tr>
+ <tr id="l45">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=45#src-45">45</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-45" class="srcLine">        }</span></td>
+</tr>
+ <tr id="l46">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=46#src-46">46</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-46" class="srcLine"></span></td>
+</tr>
+ <tr id="l47">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=47#src-47">47</a></td>
+<td align="right" class="coverageCount Bad hitByTest"   onclick="return showTestsForLine(this, 47, 'Tests that hit line # 47');" ><span title="Line 47, Col 12: coverage not measured due to assignment in expression." class="nolink">&#160;?</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-47" class="srcLineHilight"><span class="nolink" title="Line 47, Col 12: coverage not measured due to assignment in expression.">        <span class="keyword">if</span> (authentication.getPrincipal() <span class="keyword">instanceof</span> <a href="../../../de/voteeasy/user/ApplicationUser.html#ApplicationUser">ApplicationUser</a> u) {</span></span></td>
+</tr>
+ <tr id="l48">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=48#src-48">48</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 48, 'Tests that hit line # 48');" ><span title="Line 48, Col 13: statement executed 147 times." class="nolink">&#160;147</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-48" class="srcLine"><span class="nolink" title="Line 48, Col 13: statement executed 147 times.">            Optional&lt;<a href="../../../de/voteeasy/user/User.html#User">User</a>&gt; userFromDatabase = userRepository.getForLogin(u.getUsername(), u.getTenant().getTenantName());</span></span></td>
+</tr>
+ <tr id="l49">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=49#src-49">49</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 49, 'Tests that hit line # 49');" ><span title="Line 49, Col 16: true branch executed 4 times, false branch executed 143 times." class="nolink">&#160;147</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-49" class="srcLine"><span class="nolink" title="Line 49, Col 16: true branch executed 4 times, false branch executed 143 times.">            <span class="keyword">if</span> (userFromDatabase.isEmpty()) {</span></span></td>
+</tr>
+ <tr id="l50">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=50#src-50">50</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 50, 'Tests that hit line # 50');" ><span title="Line 50, Col 17: statement executed 4 times." class="nolink">&#160;4</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-50" class="srcLine"><span class="nolink" title="Line 50, Col 17: statement executed 4 times.">                log.error(<span class="string">&quot;Serious problem, currently logged in user could not be retrieved from database. You have been hacked by {}!&quot;</span>, u);</span></span></td>
+</tr>
+ <tr id="l51">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=51#src-51">51</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-51" class="srcLine">            } <span class="keyword">else</span> {</span></td>
+</tr>
+ <tr id="l52">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=52#src-52">52</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 52, 'Tests that hit line # 52');" ><span title="Line 52, Col 17: statement executed 143 times." class="nolink">&#160;143</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-52" class="srcLine"><span class="nolink" title="Line 52, Col 17: statement executed 143 times.">                <span class="keyword">return</span> userFromDatabase;</span></span></td>
+</tr>
+ <tr id="l53">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=53#src-53">53</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-53" class="srcLine">            }</span></td>
+</tr>
+ <tr id="l54">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=54#src-54">54</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-54" class="srcLine">        }</span></td>
+</tr>
+ <tr id="l55">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=55#src-55">55</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-55" class="srcLine"></span></td>
+</tr>
+ <tr id="l56">
+<td align="right" class="lineCount Good"><a class="lineNumHref" href="?line=56#src-56">56</a></td>
+<td align="right" class="coverageCount Good hitByTest"   onclick="return showTestsForLine(this, 56, 'Tests that hit line # 56');" ><span title="Line 56, Col 9: statement executed 127 times." class="nolink">&#160;127</span></td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-56" class="srcLine"><span class="nolink" title="Line 56, Col 9: statement executed 127 times.">        <span class="keyword">return</span> Optional.empty();</span></span></td>
+</tr>
+ <tr id="l57">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=57#src-57">57</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-57" class="srcLine">    }</span></td>
+</tr>
+ <tr id="l58">
+<td align="right" class="lineCount NoHilight"><a class="lineNumHref" href="?line=58#src-58">58</a></td>
+<td align="right" class="coverageCount NoHilight "   >&#160;&#160;</td>
+<td class=" srcCell" ><span class="spacer"></span><span id="src-58" class="srcLine">}</span></td>
+</tr>
+ 
+    </tbody></table>    </div>
+</div><!-- .aui-tabs -->
+
+<script type="text/javascript"> 
+    var ol_bgclass = "overBG";
+    var ol_fgclass = "overFG";
+    var ol_cgclass = "overCaption";
+    var ol_captionfontclass= "overCaption";
+    var ol_closefontclass = "closeFont";
+    var ol_closeclick = 1;
+    var ol_close = 'X';
+    var ol_wrap = 1;
+    var rootRelPath = '../../../';
+    var testsPerFile = -1;
+</script>
+<script src="ApplicationUserService.js" type="text/javascript"></script>
+
+                        </div> <!-- class="aui-page-panel-content-clover" -->
+                    <footer id="footer" role="contentinfo">
+    <section class="footer-body">
+        <ul>
+            <li>Report generated by <a target="_new" href="https://openclover.org">OpenClover</a> v 5.1.1
+                on Thu Dec 10 2026 19:42:05 UTC using coverage data from Thu Dec 10 2026 19:40:16 UTC.</li>
+            <li>Behind every line of code is someone who is wondering if there's room for a third coffee. <a href="https://openclover.org/donate">☕openclover.org/donate</a></li>
+        </ul>
+    </section>
+</footer>                </section> <!-- class="aui-page-panel-content" -->
+            </div> <!-- class="aui-page-panel-inner" -->
+        </div> <!-- class="aui-page-panel" -->
+    </div> <!-- id="page" -->
+</body>
+</html>

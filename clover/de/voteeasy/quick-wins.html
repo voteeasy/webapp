@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+
+    
+    
+    <link rel="SHORTCUT ICON" href="../../img/clover.ico" />
+
+    <link rel="stylesheet" href="../../aui/css/aui.min.css" media="all"/>
+    <link rel="stylesheet" href="../../aui/css/aui-experimental.min.css" media="all"/>
+    <!--[if IE 9]><link rel="stylesheet" href="../../aui/css/aui-ie9.min.css" media="all"/><![endif]-->
+
+    <style type="text/css" media="all">
+        @import url('../../style.css');
+        @import url('../../tree.css');
+        
+    </style>
+
+    <script src="../../jquery-1.8.3.min.js" type="text/javascript"></script>
+    <script src="../../aui/js/aui.min.js" type="text/javascript"></script>
+    <script src="../../aui/js/aui-experimental.min.js" type="text/javascript"></script>
+    <script src="../../aui/js/aui-soy.min.js" type="text/javascript"></script>
+
+    <script src="../../package-nodes-tree.js" type="text/javascript"></script>
+    <script src="../../clover-tree.js" type="text/javascript"></script>
+    <script src="../../clover.js" type="text/javascript"></script>
+    <script src="../../clover-descriptions.js" type="text/javascript"></script>
+    <script src="../../cloud.js" type="text/javascript"></script>
+
+            <title>voteeasy-webapp 1.0.0-SNAPSHOT</title>
+    </head>
+
+<body  >
+    <div id="page">
+        
+        
+
+
+<header id="header" role="banner">
+    <nav class="aui-header aui-dropdown2-trigger-group" role="navigation">
+        <div class="aui-header-inner">
+            <div class="aui-header-primary">
+                <h1 id="logo" class="aui-header-logo aui-header-logo-clover">
+                    <a href="https://openclover.org" title="Visit OpenClover home page"><img src="../../img/openclover_logo_white_40pt_alpha_with_icon.png" alt="OpenClover"/></a>
+                </h1>
+                            </div>
+            <div class="aui-header-secondary">
+                <ul class="aui-nav">
+                    <li id="system-help-menu">
+                        <a class="aui-nav-link" title="Open online documentation" target="_blank"
+                           href="https://openclover.org/documentation">
+                            <span class="aui-icon aui-icon-small aui-iconfont-help">&#160;Help</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+        
+        <div class="aui-page-panel">
+            <div class="aui-page-panel-inner">
+                <div class="aui-page-panel-nav aui-page-panel-nav-clover">
+                    
+
+<div class="aui-page-header-inner" style="margin-bottom: 20px;">
+    <div class="aui-page-header-main" >
+        <h1>
+                            <a href="https://github.com/voteeasy/webapp" target="_top">
+                                        voteeasy-webapp 1.0.0-SNAPSHOT
+                                        </a>
+                    </h1>
+    </div>
+</div>
+
+<nav class="aui-navgroup aui-navgroup-vertical">
+    <div class="aui-navgroup-inner">
+                                            <ul class="aui-nav">
+                <li class="">
+                    <a href="../../dashboard.html">Project overview</a>
+                </li>
+            </ul>
+        
+                <div class="aui-nav-heading packages-nav-heading">
+            <strong>Packages</strong>
+        </div>
+        <div class="aui-nav project-packages">
+            <form method="get" action="#" class="aui package-filter-container">
+                <input type="text" autocomplete="off" class="package-filter text"
+                       placeholder="Type to filter packages..." name="package-filter" id="package-filter"
+                       title="Start typing package name (or part of the name) to search through the tree. Use arrow keys and the Enter key to navigate."/>
+            </form>
+            <p class="package-filter-no-results-message hidden">
+                <small>No results found.</small>
+            </p>
+                                                <div class="packages-tree-wrapper" data-root-relative="../../" data-package-name="de.voteeasy">
+                <div class="packages-tree-container"></div>
+                <div class="clover-packages-lozenges"></div>
+            </div>
+        </div>
+        
+            </div>
+</nav>                </div>
+                <section class="aui-page-panel-content">
+                    <div class="aui-page-panel-content-clover">
+
+                    
+                    <ol class="aui-nav aui-nav-breadcrumbs">
+            
+        <li><a href="../../dashboard.html">Project OpenClover database Thu Dec 10 2026 19:38:40 UTC</a></li> 
+    </ol>
+    
+<h1 class="aui-h2-clover">
+            Package de.voteeasy
+    </h1>
+<div class="aui-tabs horizontal-tabs">
+            <ul class="tabs-menu">
+                <li class="menu-item ">
+            <a href="pkg-summary.html"><strong>Application code</strong></a>
+        </li>
+                <li class="menu-item ">
+            <a href="testsrc-pkg-summary.html"><strong>Test code</strong></a>
+        </li>
+        <li class="menu-item ">
+            <a href="test-pkg-summary.html"><strong>Test results</strong></a>
+        </li>
+                <li class="menu-item ">
+            <a href="top-risks.html"><strong>Top risks</strong></a>
+        </li>
+        <li class="menu-item active-tab">
+            <a href="quick-wins.html"><strong>Quick wins</strong></a>
+        </li>
+                            </ul>
+    <div class="tabs-pane active-pane" id="tabs-first">
+
+        <div>&#160;</div>
+
+        
+
+
+                        <div style="text-align: right; margin-bottom: 10px">
+            
+                            <button id="cloudDepthCheckbox" class="aui-button active"
+                        onclick="showDeepPackageCloud(this)">Include classes from sub-packages</button>
+            
+                                    <button class="aui-button aui-button-subtle" id="popupHelp">
+    <span class="aui-icon aui-icon-small aui-iconfont-help"></span>&#160;How to read this chart
+</button>
+<script>
+    AJS.InlineDialog(AJS.$("#popupHelp"), "helpDialog",
+            function (content, trigger, showPopup) {
+                var description = quickWinsDescription();
+                var title = 'Quick Wins';
+                content.css({"padding": "20px"}).html(
+                        '<h2>' + title + '</h2>' + description);
+                showPopup();
+                return false;
+            },
+            {
+                width: 600
+            }
+    );
+</script>
+        </div>
+
+        
+
+<div style="padding: 20px; border: 1px solid #cccccc; background-color: #f5f5f5; border-radius: 3px">
+          <div id="deepPackageCloud"  >
+                          
+    
+        
+    
+            <a href="../voteeasy/admin/AdminController.html" class="tag"
+            style="font-size: 15px;color:#d5584c"
+            title="# Elements - 17 , # Elements Covered - 16 ">AdminController</a>
+            
+    
+            <a href="../voteeasy/admin/AdminService.html" class="tag"
+            style="font-size: 21px;color:#d9695f"
+            title="# Elements - 44 , # Elements Covered - 44 ">AdminService</a>
+            
+    
+            <a href="../voteeasy/configuration/AllowValidationMessagesLocalized.html" class="tag"
+            style="font-size: 13px;color:#d5584c"
+            title="# Elements - 9 , # Elements Covered - 9 ">AllowValidationMessagesLocalized</a>
+            
+    
+            <a href="../voteeasy/user/ApplicationUser.html" class="tag"
+            style="font-size: 13px;color:#d04437"
+            title="# Elements - 5 , # Elements Covered - 5 ">ApplicationUser</a>
+            
+    
+            <a href="../voteeasy/user/ApplicationUserService.html" class="tag"
+            style="font-size: 19px;color:#d9695f"
+            title="# Elements - 35 , # Elements Covered - 33 ">ApplicationUserService</a>
+            
+    
+            <a href="../voteeasy/configuration/AuthenticationConfiguration.html" class="tag"
+            style="font-size: 19px;color:#d9695f"
+            title="# Elements - 33 , # Elements Covered - 33 ">AuthenticationConfiguration</a>
+            
+    
+            <a href="../voteeasy/admin/CardinalityResult.html" class="tag"
+            style="font-size: 15px;color:#d5584c"
+            title="# Elements - 14 , # Elements Covered - 14 ">CardinalityResult</a>
+            
+    
+            <a href="../voteeasy/selfservice/CredentialsGenerator.html" class="tag"
+            style="font-size: 15px;color:#d5584c"
+            title="# Elements - 16 , # Elements Covered - 14 ">CredentialsGenerator</a>
+            
+    
+            <a href="../voteeasy/seeding/CredentialsPrinter.html" class="tag"
+            style="font-size: 13px;color:#d04437"
+            title="# Elements - 7 , # Elements Covered - 7 ">CredentialsPrinter</a>
+            
+    
+            <a href="../voteeasy/user/CustomUserDetailsServiceConfig.html" class="tag"
+            style="font-size: 18px;color:#d9695f"
+            title="# Elements - 32 , # Elements Covered - 32 ">CustomUserDetailsServiceConfig</a>
+            
+    
+            <a href="../voteeasy/gathering/Gathering.html" class="tag"
+            style="font-size: 18px;color:#d9695f"
+            title="# Elements - 31 , # Elements Covered - 29 ">Gathering</a>
+            
+    
+            <a href="../voteeasy/gathering/GatheringController.html" class="tag"
+            style="font-size: 17px;color:#d5584c"
+            title="# Elements - 24 , # Elements Covered - 24 ">GatheringController</a>
+            
+    
+            <a href="../voteeasy/seeding/GatheringSeedDataCreator.html" class="tag"
+            style="font-size: 25px;color:#de7b72"
+            title="# Elements - 65 , # Elements Covered - 59 ">GatheringSeedDataCreator</a>
+            
+    
+            <a href="../voteeasy/gathering/GatheringService.html" class="tag"
+            style="font-size: 23px;color:#de7b72"
+            title="# Elements - 55 , # Elements Covered - 55 ">GatheringService</a>
+            
+    
+            <a href="../voteeasy/login/LeaveEventsUponLogoutSuccessHandler.html" class="tag"
+            style="font-size: 14px;color:#d5584c"
+            title="# Elements - 11 , # Elements Covered - 9 ">LeaveEventsUponLogoutSuccessHandler</a>
+            
+    
+            <a href="../voteeasy/configuration/LoadGitCommitIdInformation.html" class="tag"
+            style="font-size: 13px;color:#d04437"
+            title="# Elements - 6 , # Elements Covered - 6 ">LoadGitCommitIdInformation</a>
+            
+    
+            <a href="../voteeasy/admin/LoginController.html" class="tag"
+            style="font-size: 15px;color:#d5584c"
+            title="# Elements - 17 , # Elements Covered - 17 ">LoginController</a>
+            
+    
+            <a href="../voteeasy/login/LoginLogoutController.html" class="tag"
+            style="font-size: 12px;color:#d04437"
+            title="# Elements - 4 , # Elements Covered - 4 ">LoginLogoutController</a>
+            
+    
+            <a href="../voteeasy/login/LoginTenantAuthenticationFilter.html" class="tag"
+            style="font-size: 18px;color:#d9695f"
+            title="# Elements - 32 , # Elements Covered - 32 ">LoginTenantAuthenticationFilter</a>
+            
+    
+            <a href="../voteeasy/votes/Option.html" class="tag"
+            style="font-size: 16px;color:#d5584c"
+            title="# Elements - 23 , # Elements Covered - 17 ">Option</a>
+            
+    
+            <a href="../voteeasy/participation/Participation.html" class="tag"
+            style="font-size: 18px;color:#d5584c"
+            title="# Elements - 28 , # Elements Covered - 24 ">Participation</a>
+            
+    
+            <a href="../voteeasy/participation/ParticipationController.html" class="tag"
+            style="font-size: 17px;color:#d9695f"
+            title="# Elements - 27 , # Elements Covered - 27 ">ParticipationController</a>
+            
+    
+            <a href="../voteeasy/participation/ParticipationService.html" class="tag"
+            style="font-size: 26px;color:#e28e87"
+            title="# Elements - 67 , # Elements Covered - 67 ">ParticipationService</a>
+            
+    
+            <a href="../voteeasy/settings/PasswordConstraintValidator.html" class="tag"
+            style="font-size: 12px;color:#d04437"
+            title="# Elements - 4 , # Elements Covered - 4 ">PasswordConstraintValidator</a>
+            
+    
+            <a href="../voteeasy/seeding/ProfileSeedDataCreator.html" class="tag"
+            style="font-size: 15px;color:#d5584c"
+            title="# Elements - 15 , # Elements Covered - 15 ">ProfileSeedDataCreator</a>
+            
+    
+            <a href="../voteeasy/selfservice/QrCodeController.html" class="tag"
+            style="font-size: 13px;color:#d04437"
+            title="# Elements - 6 , # Elements Covered - 6 ">QrCodeController</a>
+            
+    
+            <a href="../voteeasy/selfservice/QrCodeService.html" class="tag"
+            style="font-size: 19px;color:#d9695f"
+            title="# Elements - 34 , # Elements Covered - 32 ">QrCodeService</a>
+            
+    
+            <a href="../voteeasy/selfservice/QrCodeService.html" class="tag"
+            style="font-size: 16px;color:#d5584c"
+            title="# Elements - 20 , # Elements Covered - 20 ">QrCodeService.ColorMapper</a>
+            
+    
+            <a href="../voteeasy/selfservice/QrCodeService.html" class="tag"
+            style="font-size: 12px;color:#d04437"
+            title="# Elements - 4 , # Elements Covered - 4 ">QrCodeService.QrCodeParameter</a>
+            
+    
+            <a href="../voteeasy/settings/tenant/ReadSettingService.html" class="tag"
+            style="font-size: 18px;color:#d9695f"
+            title="# Elements - 31 , # Elements Covered - 31 ">ReadSettingService</a>
+            
+    
+            <a href="../voteeasy/invitation/RegisterByUserTokenService.html" class="tag"
+            style="font-size: 17px;color:#d5584c"
+            title="# Elements - 26 , # Elements Covered - 26 ">RegisterByUserTokenService</a>
+            
+    
+            <a href="../voteeasy/user/Role.html" class="tag"
+            style="font-size: 17px;color:#d5584c"
+            title="# Elements - 25 , # Elements Covered - 17 ">Role</a>
+            
+    
+            <a href="../voteeasy/user/RoleService.html" class="tag"
+            style="font-size: 13px;color:#d04437"
+            title="# Elements - 8 , # Elements Covered - 8 ">RoleService</a>
+            
+    
+            <a href="../voteeasy/seeding/SeedRole.html" class="tag"
+            style="font-size: 12px;color:#d04437"
+            title="# Elements - 2 , # Elements Covered - 2 ">SeedRole</a>
+            
+    
+            <a href="../voteeasy/seeding/SeedTenant.html" class="tag"
+            style="font-size: 12px;color:#d04437"
+            title="# Elements - 4 , # Elements Covered - 4 ">SeedTenant</a>
+            
+    
+            <a href="../voteeasy/seeding/SeedUser.html" class="tag"
+            style="font-size: 14px;color:#d5584c"
+            title="# Elements - 13 , # Elements Covered - 13 ">SeedUser</a>
+            
+    
+            <a href="../voteeasy/selfservice/SelfServiceRegistrationController.html" class="tag"
+            style="font-size: 18px;color:#d9695f"
+            title="# Elements - 30 , # Elements Covered - 30 ">SelfServiceRegistrationController</a>
+            
+    
+            <a href="../voteeasy/selfservice/SelfServiceRegistrationService.html" class="tag"
+            style="font-size: 23px;color:#de7b72"
+            title="# Elements - 55 , # Elements Covered - 53 ">SelfServiceRegistrationService</a>
+            
+    
+            <a href="../voteeasy/serviceresult/ServiceResult.html" class="tag"
+            style="font-size: 12px;color:#d04437"
+            title="# Elements - 4 , # Elements Covered - 4 ">ServiceResult</a>
+            
+    
+            <a href="../voteeasy/settings/tenant/Setting.html" class="tag"
+            style="font-size: 18px;color:#d5584c"
+            title="# Elements - 28 , # Elements Covered - 21 ">Setting</a>
+            
+    
+            <a href="../voteeasy/settings/tenant/SettingController.html" class="tag"
+            style="font-size: 20px;color:#d9695f"
+            title="# Elements - 38 , # Elements Covered - 38 ">SettingController</a>
+            
+    
+            <a href="../voteeasy/settings/tenant/validation/SettingDatatypeIsValidValidator.html" class="tag"
+            style="font-size: 13px;color:#d04437"
+            title="# Elements - 8 , # Elements Covered - 8 ">SettingDatatypeIsValidValidator</a>
+            
+    
+            <a href="../voteeasy/settings/tenant/SettingPropertyFormMapper.html" class="tag"
+            style="font-size: 14px;color:#d5584c"
+            title="# Elements - 13 , # Elements Covered - 13 ">SettingPropertyFormMapper</a>
+            
+    
+            <a href="../voteeasy/settings/tenant/SettingService.html" class="tag"
+            style="font-size: 26px;color:#e28e87"
+            title="# Elements - 68 , # Elements Covered - 68 ">SettingService</a>
+            
+    
+            <a href="../voteeasy/settings/tenant/SettingType.html" class="tag"
+            style="font-size: 12px;color:#d04437"
+            title="# Elements - 4 , # Elements Covered - 4 ">SettingType</a>
+            
+    
+            <a href="../voteeasy/tenant/Tenant.html" class="tag"
+            style="font-size: 17px;color:#d5584c"
+            title="# Elements - 26 , # Elements Covered - 24 ">Tenant</a>
+            
+    
+            <a href="../voteeasy/tenant/TenantController.html" class="tag"
+            style="font-size: 23px;color:#de7b72"
+            title="# Elements - 55 , # Elements Covered - 46 ">TenantController</a>
+            
+    
+            <a href="../voteeasy/tenant/TenantExportService.html" class="tag"
+            style="font-size: 16px;color:#d5584c"
+            title="# Elements - 20 , # Elements Covered - 20 ">TenantExportService</a>
+            
+    
+            <a href="../voteeasy/login/TenantRememberMeServices.html" class="tag"
+            style="font-size: 15px;color:#d5584c"
+            title="# Elements - 15 , # Elements Covered - 14 ">TenantRememberMeServices</a>
+            
+    
+            <a href="../voteeasy/login/TenantRememberMeServices.html" class="tag"
+            style="font-size: 12px;color:#d04437"
+            title="# Elements - 3 , # Elements Covered - 3 ">TenantRememberMeServices.RememberedUser</a>
+            
+    
+            <a href="../voteeasy/tenant/TenantService.html" class="tag"
+            style="font-size: 30px;color:#e7a19b"
+            title="# Elements - 87 , # Elements Covered - 85 ">TenantService</a>
+            
+    
+            <a href="../voteeasy/tenant/TenantStatisticsService.html" class="tag"
+            style="font-size: 14px;color:#d5584c"
+            title="# Elements - 13 , # Elements Covered - 13 ">TenantStatisticsService</a>
+            
+    
+            <a href="../voteeasy/user/User.html" class="tag"
+            style="font-size: 20px;color:#d9695f"
+            title="# Elements - 41 , # Elements Covered - 28 ">User</a>
+            
+    
+            <a href="../voteeasy/UserAndParticipationControllerAdvice.html" class="tag"
+            style="font-size: 14px;color:#d5584c"
+            title="# Elements - 11 , # Elements Covered - 10 ">UserAndParticipationControllerAdvice</a>
+            
+    
+            <a href="../voteeasy/user/UserRegistrationService.html" class="tag"
+            style="font-size: 23px;color:#de7b72"
+            title="# Elements - 55 , # Elements Covered - 55 ">UserRegistrationService</a>
+            
+    
+            <a href="../voteeasy/seeding/UserSeedDataCreator.html" class="tag"
+            style="font-size: 22px;color:#d9695f"
+            title="# Elements - 50 , # Elements Covered - 43 ">UserSeedDataCreator</a>
+            
+    
+            <a href="../voteeasy/user/UserService.html" class="tag"
+            style="font-size: 16px;color:#d5584c"
+            title="# Elements - 23 , # Elements Covered - 23 ">UserService</a>
+            
+    
+            <a href="../voteeasy/settings/UserSettingsController.html" class="tag"
+            style="font-size: 21px;color:#d9695f"
+            title="# Elements - 43 , # Elements Covered - 43 ">UserSettingsController</a>
+            
+    
+            <a href="../voteeasy/invitation/UserToken.html" class="tag"
+            style="font-size: 17px;color:#d5584c"
+            title="# Elements - 26 , # Elements Covered - 22 ">UserToken</a>
+            
+    
+            <a href="../voteeasy/export/UserTokenCSVService.html" class="tag"
+            style="font-size: 16px;color:#d5584c"
+            title="# Elements - 22 , # Elements Covered - 22 ">UserTokenCSVService</a>
+            
+    
+            <a href="../voteeasy/invitation/UserTokenController.html" class="tag"
+            style="font-size: 21px;color:#d9695f"
+            title="# Elements - 44 , # Elements Covered - 44 ">UserTokenController</a>
+            
+    
+            <a href="../voteeasy/export/UserTokenExcelService.html" class="tag"
+            style="font-size: 21px;color:#d9695f"
+            title="# Elements - 43 , # Elements Covered - 43 ">UserTokenExcelService</a>
+            
+    
+            <a href="../voteeasy/invitation/UserTokenRegistrationController.html" class="tag"
+            style="font-size: 16px;color:#d5584c"
+            title="# Elements - 20 , # Elements Covered - 20 ">UserTokenRegistrationController</a>
+            
+    
+            <a href="../voteeasy/invitation/UserTokenService.html" class="tag"
+            style="font-size: 34px;color:#f6c342"
+            title="# Elements - 107 , # Elements Covered - 106 ">UserTokenService</a>
+            
+    
+            <a href="../voteeasy/votes/validation/ValidVoteProposalOptionsValidator.html" class="tag"
+            style="font-size: 16px;color:#d5584c"
+            title="# Elements - 21 , # Elements Covered - 21 ">ValidVoteProposalOptionsValidator</a>
+            
+    
+            <a href="../voteeasy/settings/tenant/validation/SettingDatatypeIsValidValidator.html" class="tag"
+            style="font-size: 16px;color:#d5584c"
+            title="# Elements - 23 , # Elements Covered - 23 ">ValueTypeParser</a>
+            
+    
+            <a href="../voteeasy/admin/VersionService.html" class="tag"
+            style="font-size: 18px;color:#d9695f"
+            title="# Elements - 28 , # Elements Covered - 27 ">VersionService</a>
+            
+    
+            <a href="../voteeasy/votes/Vote.html" class="tag"
+            style="font-size: 16px;color:#d5584c"
+            title="# Elements - 22 , # Elements Covered - 18 ">Vote</a>
+            
+    
+            <a href="../voteeasy/votes/VoteAggregatorService.html" class="tag"
+            style="font-size: 16px;color:#d5584c"
+            title="# Elements - 19 , # Elements Covered - 19 ">VoteAggregatorService</a>
+            
+    
+            <a href="../voteeasy/votes/VoteController.html" class="tag"
+            style="font-size: 20px;color:#d9695f"
+            title="# Elements - 39 , # Elements Covered - 39 ">VoteController</a>
+            
+    
+            <a href="../voteeasy/votes/VoteFormMapper.html" class="tag"
+            style="font-size: 13px;color:#d04437"
+            title="# Elements - 8 , # Elements Covered - 8 ">VoteFormMapper</a>
+            
+    
+            <a href="../voteeasy/votes/VoteProposal.html" class="tag"
+            style="font-size: 21px;color:#d9695f"
+            title="# Elements - 43 , # Elements Covered - 34 ">VoteProposal</a>
+            
+    
+            <a href="../voteeasy/votes/VoteProposalFormMapper.html" class="tag"
+            style="font-size: 18px;color:#d9695f"
+            title="# Elements - 29 , # Elements Covered - 28 ">VoteProposalFormMapper</a>
+            
+    
+            <a href="../voteeasy/votes/result/VoteProposalResult.html" class="tag"
+            style="font-size: 14px;color:#d5584c"
+            title="# Elements - 13 , # Elements Covered - 13 ">VoteProposalResult</a>
+            
+    
+            <a href="../voteeasy/votes/result/VoteResultController.html" class="tag"
+            style="font-size: 13px;color:#d04437"
+            title="# Elements - 5 , # Elements Covered - 5 ">VoteResultController</a>
+            
+    
+            <a href="../voteeasy/votes/result/VoteResultService.html" class="tag"
+            style="font-size: 21px;color:#d9695f"
+            title="# Elements - 44 , # Elements Covered - 44 ">VoteResultService</a>
+            
+    
+            <a href="../voteeasy/votes/result/VoteResultView.html" class="tag"
+            style="font-size: 12px;color:#d04437"
+            title="# Elements - 2 , # Elements Covered - 2 ">VoteResultView</a>
+            
+    
+            <a href="../voteeasy/votes/VoteService.html" class="tag"
+            style="font-size: 48px;color:#89c495"
+            title="# Elements - 168 , # Elements Covered - 162 ">VoteService</a>
+            
+    
+            <a href="../voteeasy/votes/VotingController.html" class="tag"
+            style="font-size: 40px;color:#fae1a0"
+            title="# Elements - 135 , # Elements Covered - 131 ">VotingController</a>
+            
+    
+            <a href="../voteeasy/votes/VotingService.html" class="tag"
+            style="font-size: 20px;color:#d9695f"
+            title="# Elements - 40 , # Elements Covered - 40 ">VotingService</a>
+            
+    
+            <a href="../voteeasy/configuration/WebLanguageConfigurer.html" class="tag"
+            style="font-size: 14px;color:#d5584c"
+            title="# Elements - 11 , # Elements Covered - 11 ">WebLanguageConfigurer</a>
+            
+    
+            <a href="../voteeasy/configuration/WebLanguageConfigurer.html" class="tag"
+            style="font-size: 13px;color:#d5584c"
+            title="# Elements - 9 , # Elements Covered - 9 ">WebLanguageConfigurer.OnlyHardcodedLanguages</a>
+           </div>
+   
+          <div id="shallowPackageCloud"  style="display: none"  >
+                          
+    
+        
+    
+            <a href="../voteeasy/UserAndParticipationControllerAdvice.html" class="tag"
+            style="font-size: 48px;color:#89c495"
+            title="# Elements - 11 , # Elements Covered - 10 ">UserAndParticipationControllerAdvice</a>
+           </div>
+   </div>
+    </div> <!-- tabs-pane active-pane -->
+</div> <!-- aui-tabs horizontal-tabs -->
+
+                        </div> <!-- class="aui-page-panel-content-clover" -->
+                    <footer id="footer" role="contentinfo">
+    <section class="footer-body">
+        <ul>
+            <li>Report generated by <a target="_new" href="https://openclover.org">OpenClover</a> v 5.1.1
+                on Thu Dec 10 2026 19:42:05 UTC using coverage data from Thu Dec 10 2026 19:40:16 UTC.</li>
+            <li>Behind every line of code is someone who is wondering if there's room for a third coffee. <a href="https://openclover.org/donate">☕openclover.org/donate</a></li>
+        </ul>
+    </section>
+</footer>                </section> <!-- class="aui-page-panel-content" -->
+            </div> <!-- class="aui-page-panel-inner" -->
+        </div> <!-- class="aui-page-panel" -->
+    </div> <!-- id="page" -->
+</body>
+</html>

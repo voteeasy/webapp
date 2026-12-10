@@ -1,0 +1,10 @@
+var clover = new Object();
+
+// JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
+clover.pageData = {"classes":[{"el":90,"id":4791,"methods":[{"el":44,"sc":5,"sl":35},{"el":55,"sc":5,"sl":46},{"el":62,"sc":5,"sl":58},{"el":70,"sc":5,"sl":64},{"el":79,"sc":5,"sl":72},{"el":88,"sc":5,"sl":81}],"name":"UserServiceChangeNameTest","sl":22}]}
+
+// JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
+clover.testTargets = {"test_158":{"methods":[{"sl":58},{"sl":81}],"name":"updateFailsIFormUserIdDoesNotMatchLoggedInUser","pass":true,"statements":[{"sl":59},{"sl":60},{"sl":61},{"sl":83},{"sl":84},{"sl":85},{"sl":86},{"sl":87}]},"test_252":{"methods":[{"sl":35},{"sl":58}],"name":"updateChangeUserNameWithSecurityCheckSuccessCase","pass":true,"statements":[{"sl":37},{"sl":38},{"sl":39},{"sl":40},{"sl":41},{"sl":43},{"sl":59},{"sl":60},{"sl":61}]},"test_418":{"methods":[{"sl":58},{"sl":72}],"name":"updateFailsIFormDoesNotHaveAUserId","pass":true,"statements":[{"sl":59},{"sl":60},{"sl":61},{"sl":74},{"sl":75},{"sl":76},{"sl":77},{"sl":78}]},"test_54":{"methods":[{"sl":46},{"sl":58}],"name":"updateChangeUserPasswordWithSecurityCheckSuccessCase","pass":true,"statements":[{"sl":48},{"sl":49},{"sl":50},{"sl":51},{"sl":52},{"sl":54},{"sl":59},{"sl":60},{"sl":61}]},"test_646":{"methods":[{"sl":64}],"name":"updateFailsIfNoUserIsLoggedIn","pass":true,"statements":[{"sl":66},{"sl":67},{"sl":68},{"sl":69}]}}
+
+// JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [252], [], [252], [252], [252], [252], [252], [], [252], [], [], [54], [], [54], [54], [54], [54], [54], [], [54], [], [], [], [252, 158, 54, 418], [252, 158, 54, 418], [252, 158, 54, 418], [252, 158, 54, 418], [], [], [646], [], [646], [646], [646], [646], [], [], [418], [], [418], [418], [418], [418], [418], [], [], [158], [], [158], [158], [158], [158], [158], [], [], []]

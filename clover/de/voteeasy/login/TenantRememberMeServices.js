@@ -1,0 +1,10 @@
+var clover = new Object();
+
+// JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
+clover.pageData = {"classes":[{"el":57,"id":654,"methods":[{"el":20,"sc":5,"sl":18},{"el":29,"sc":5,"sl":22},{"el":36,"sc":5,"sl":31},{"el":46,"sc":5,"sl":38}],"name":"TenantRememberMeServices","sl":17},{"el":56,"id":669,"methods":[{"el":55,"sc":9,"sl":51}],"name":"TenantRememberMeServices.RememberedUser","sl":48}]}
+
+// JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
+clover.testTargets = {"test_152":{"methods":[{"sl":22},{"sl":31},{"sl":38},{"sl":51}],"name":"manipulatedRememberMeCookieCannotRestoreAuthentication","pass":true,"statements":[{"sl":24},{"sl":25},{"sl":28},{"sl":34},{"sl":39},{"sl":40},{"sl":41},{"sl":45},{"sl":52},{"sl":54}]},"test_537":{"methods":[{"sl":22},{"sl":31},{"sl":38},{"sl":51}],"name":"rememberMeCannotRestoreADeactivatedOrganisation","pass":true,"statements":[{"sl":24},{"sl":25},{"sl":28},{"sl":34},{"sl":39},{"sl":40},{"sl":41},{"sl":45},{"sl":52},{"sl":54}]},"test_65":{"methods":[{"sl":22},{"sl":31},{"sl":38},{"sl":51}],"name":"rememberMeRestoresTheCorrectOrganisationAndLogoutClearsTheCookie","pass":true,"statements":[{"sl":24},{"sl":25},{"sl":28},{"sl":34},{"sl":35},{"sl":39},{"sl":40},{"sl":41},{"sl":45},{"sl":52},{"sl":54}]},"test_662":{"methods":[{"sl":22},{"sl":31},{"sl":38},{"sl":51}],"name":"rememberMeRestoresTheCorrectOrganisationAndLogoutClearsTheCookie","pass":true,"statements":[{"sl":24},{"sl":25},{"sl":28},{"sl":34},{"sl":35},{"sl":39},{"sl":40},{"sl":41},{"sl":45},{"sl":52},{"sl":54}]}}
+
+// JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [65, 662, 152, 537], [], [65, 662, 152, 537], [65, 662, 152, 537], [], [], [65, 662, 152, 537], [], [], [65, 662, 152, 537], [], [], [65, 662, 152, 537], [65, 662], [], [], [65, 662, 152, 537], [65, 662, 152, 537], [65, 662, 152, 537], [65, 662, 152, 537], [], [], [], [65, 662, 152, 537], [], [], [], [], [], [65, 662, 152, 537], [65, 662, 152, 537], [], [65, 662, 152, 537], [], [], []]

@@ -1,0 +1,10 @@
+var clover = new Object();
+
+// JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
+clover.pageData = {"classes":[{"el":63,"id":92,"methods":[{"el":33,"sc":5,"sl":30},{"el":41,"sc":5,"sl":35},{"el":52,"sc":5,"sl":43},{"el":62,"sc":5,"sl":54}],"name":"LoginController","sl":27}]}
+
+// JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
+clover.testTargets = {"test_209":{"methods":[{"sl":43}],"name":"retrieveUsernameViaRepositoryWithoutMocks","pass":true,"statements":[{"sl":46},{"sl":47},{"sl":49},{"sl":51}]},"test_213":{"methods":[{"sl":54}],"name":"errorMessageCreatorForbidden","pass":true,"statements":[{"sl":56},{"sl":59}]},"test_240":{"methods":[{"sl":54}],"name":"errorMessageCreatorNotFound","pass":true,"statements":[{"sl":56},{"sl":58}]},"test_40":{"methods":[{"sl":54}],"name":"errorMessageCreatorDefaultCase","pass":true,"statements":[{"sl":56},{"sl":60}]},"test_412":{"methods":[{"sl":54}],"name":"errorMessageCreatorOkay","pass":true,"statements":[{"sl":56},{"sl":60}]},"test_441":{"methods":[{"sl":43}],"name":"retrieveUsernameViaRepositoryWithMocks","pass":true,"statements":[{"sl":46},{"sl":47},{"sl":49},{"sl":51}]},"test_635":{"methods":[{"sl":54}],"name":"errorMessageCreatorInternalServerError","pass":true,"statements":[{"sl":56},{"sl":57}]},"test_647":{"methods":[{"sl":35}],"name":"flashmessageIsTransmittedAndSetInTheModel","pass":true,"statements":[{"sl":37},{"sl":38},{"sl":40}]},"test_683":{"methods":[{"sl":30},{"sl":35}],"name":"welcomeViewsResolveFromAJarRatherThanAnExplodedSourceDirectory","pass":true,"statements":[{"sl":32},{"sl":37},{"sl":38},{"sl":40}]}}
+
+// JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [683], [], [683], [], [], [683, 647], [], [683, 647], [683, 647], [], [683, 647], [], [], [209, 441], [], [], [209, 441], [209, 441], [], [209, 441], [], [209, 441], [], [], [635, 240, 412, 40, 213], [], [635, 240, 412, 40, 213], [635], [240], [213], [412, 40], [], [], []]

@@ -1,0 +1,10 @@
+var clover = new Object();
+
+// JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
+clover.pageData = {"classes":[{"el":82,"id":6026,"methods":[{"el":25,"sc":5,"sl":17},{"el":35,"sc":5,"sl":27},{"el":41,"sc":5,"sl":37},{"el":50,"sc":5,"sl":43},{"el":59,"sc":5,"sl":52},{"el":66,"sc":5,"sl":61},{"el":73,"sc":5,"sl":68},{"el":80,"sc":5,"sl":75}],"name":"VoteProposalResultTest","sl":14}]}
+
+// JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
+clover.testTargets = {"test_163":{"methods":[{"sl":27}],"name":"verifySortingInViewWithoutItemOfAgenda","pass":true,"statements":[{"sl":29},{"sl":30},{"sl":31},{"sl":33},{"sl":34}]},"test_246":{"methods":[{"sl":52}],"name":"verifyResultAggregationIsNullSafeOnEmptyObjects","pass":true,"statements":[{"sl":54},{"sl":55},{"sl":57},{"sl":58}]},"test_345":{"methods":[{"sl":61}],"name":"verifyComparison","pass":true,"statements":[{"sl":63},{"sl":64},{"sl":65}]},"test_353":{"methods":[{"sl":68}],"name":"verifyComparisonWithItemOfAgendaAgainstWithout","pass":true,"statements":[{"sl":70},{"sl":71},{"sl":72}]},"test_394":{"methods":[{"sl":37},{"sl":43}],"name":"verifyResultAggregationWithExampleData","pass":true,"statements":[{"sl":39},{"sl":40},{"sl":44},{"sl":45},{"sl":46},{"sl":47},{"sl":48},{"sl":49}]},"test_445":{"methods":[{"sl":75}],"name":"verifyComparisonByStoppingTime","pass":true,"statements":[{"sl":77},{"sl":78},{"sl":79}]},"test_599":{"methods":[{"sl":17}],"name":"verifySortingInViewWithItemOfAgenda","pass":true,"statements":[{"sl":19},{"sl":20},{"sl":21},{"sl":23},{"sl":24}]}}
+
+// JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [599], [], [599], [599], [599], [], [599], [599], [], [], [163], [], [163], [163], [163], [], [163], [163], [], [], [394], [], [394], [394], [], [], [394], [394], [394], [394], [394], [394], [394], [], [], [246], [], [246], [246], [], [246], [246], [], [], [345], [], [345], [345], [345], [], [], [353], [], [353], [353], [353], [], [], [445], [], [445], [445], [445], [], [], []]
