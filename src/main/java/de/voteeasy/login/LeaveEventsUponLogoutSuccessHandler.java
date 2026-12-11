@@ -20,13 +20,15 @@ import java.util.Optional;
 @Slf4j
 @Component
 public class LeaveEventsUponLogoutSuccessHandler extends SimpleUrlLogoutSuccessHandler {
-    @SuppressWarnings("SpringJavaAutowiredFieldsWarningInspection")
-    @Autowired
-    private ParticipationService participationService;
+    private final ParticipationService participationService;
 
-    @SuppressWarnings("SpringJavaAutowiredFieldsWarningInspection")
+    private final UserRepository userRepository;
+
     @Autowired
-    private UserRepository userRepository;
+    public LeaveEventsUponLogoutSuccessHandler(ParticipationService participationService, UserRepository userRepository) {
+        this.participationService = participationService;
+        this.userRepository = userRepository;
+    }
 
     @Override
     public void onLogoutSuccess(HttpServletRequest request,
