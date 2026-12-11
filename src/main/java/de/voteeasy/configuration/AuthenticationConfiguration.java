@@ -37,18 +37,18 @@ import java.util.List;
 public class AuthenticationConfiguration {
     private static final String REMEMBER_ME_KEY = "voteEasyRememberMeKey";
 
-    @SuppressWarnings("SpringJavaAutowiredFieldsWarningInspection")
-    @Qualifier("VoteEasyUserDetailsService")
-    @Autowired
-    private UserDetailsService userDetailsService;
+    private final UserDetailsService userDetailsService;
 
-    @SuppressWarnings("SpringJavaAutowiredFieldsWarningInspection")
-    @Autowired
-    private LeaveEventsUponLogoutSuccessHandler leaveEventsUponLogoutSuccessHandler;
+    private final LeaveEventsUponLogoutSuccessHandler leaveEventsUponLogoutSuccessHandler;
 
-    @SuppressWarnings("SpringJavaAutowiredFieldsWarningInspection")
+    private final DataSource dataSource;
+
     @Autowired
-    private DataSource dataSource;
+    public AuthenticationConfiguration(@Qualifier("VoteEasyUserDetailsService") final UserDetailsService userDetailsService, final LeaveEventsUponLogoutSuccessHandler leaveEventsUponLogoutSuccessHandler, final DataSource dataSource) {
+        this.userDetailsService = userDetailsService;
+        this.leaveEventsUponLogoutSuccessHandler = leaveEventsUponLogoutSuccessHandler;
+        this.dataSource = dataSource;
+    }
 
     private String[] permitAllUris() {
         return List.of("/manifest.json", "/log**", "/register*", "/qr/**", "/static/**", "/img/**", "/css/**", "/js/**", "/**.png", "/**.ico").toArray(new String[]{});
@@ -56,7 +56,7 @@ public class AuthenticationConfiguration {
 
     @Bean
     @Order(1)
-    public SecurityFilterChain filterChain(final HttpSecurity http, final RememberMeServices rememberMeServices) throws Exception {
+    public SecurityFilterChain filterChain(final HttpSecurity http, final RememberMeServices rememberMeServices) {
         http.addFilterBefore(loginTenantAuthenticationFilter(rememberMeServices), UsernamePasswordAuthenticationFilter.class);
         http.securityContext(
                 (securityContext) -> securityContext.securityContextRepository(securityContextRepository()));

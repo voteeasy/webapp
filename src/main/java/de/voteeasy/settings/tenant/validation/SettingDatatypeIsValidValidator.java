@@ -59,13 +59,17 @@ class ValueTypeParser {
     }
 
     static boolean isValidUuid(SettingPropertyForm form) {
-        String key = form.getKey();
-        UUID value = null;
-        try {
-            value = UUID.fromString(form.getValue());
-        } catch (IllegalArgumentException | NullPointerException e) {
+        if(form.getValue() == null || form.getValue().isEmpty()) {
             return false;
         }
-        return SettingType.UUID.equals(SettingType.parseWithDefault(form.getType())) && !StringUtils.containsWhitespace(key) && value != null && StringUtils.isNotEmpty(key);
+
+        try {
+            UUID.fromString(form.getValue());
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+
+        String key = form.getKey();
+        return SettingType.UUID.equals(SettingType.parseWithDefault(form.getType())) && !StringUtils.containsWhitespace(key) && StringUtils.isNotEmpty(key);
     }
 }
