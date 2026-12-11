@@ -472,6 +472,10 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-site-plugin</artifactId>
         <version>3.22.0</version>
+        <configuration>
+          <!-- keep site generation timestamp instead of release timestamp -->
+          <outputTimestamp>x</outputTimestamp>
+        </configuration>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
