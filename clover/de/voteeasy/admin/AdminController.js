@@ -4,7 +4,7 @@ var clover = new Object();
 clover.pageData = {"classes":[{"el":52,"id":17,"methods":[{"el":27,"sc":5,"sl":23},{"el":43,"sc":5,"sl":29},{"el":51,"sc":5,"sl":45}],"name":"AdminController","sl":19}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_456":{"methods":[{"sl":45}],"name":"showVersionInformationDeliversTwoParts","pass":true,"statements":[{"sl":47},{"sl":48},{"sl":49},{"sl":50}]},"test_672":{"methods":[{"sl":29}],"name":"showCardinality","pass":true,"statements":[{"sl":34},{"sl":36},{"sl":37},{"sl":39},{"sl":40},{"sl":42}]}}
+clover.testTargets = {"test_535":{"methods":[{"sl":29}],"name":"showCardinality","pass":true,"statements":[{"sl":34},{"sl":36},{"sl":37},{"sl":39},{"sl":40},{"sl":42}]},"test_637":{"methods":[{"sl":45}],"name":"showVersionInformationDeliversTwoParts","pass":true,"statements":[{"sl":47},{"sl":48},{"sl":49},{"sl":50}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [672], [], [], [], [], [672], [], [672], [672], [], [672], [672], [], [672], [], [], [456], [], [456], [456], [456], [456], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [535], [], [], [], [], [535], [], [535], [535], [], [535], [535], [], [535], [], [], [637], [], [637], [637], [637], [637], [], []]

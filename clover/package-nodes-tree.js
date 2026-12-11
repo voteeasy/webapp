@@ -35,7 +35,7 @@ var Packages = {
     "text": "configuration",
     "package": "de.voteeasy.configuration",
     "url": "de/voteeasy/configuration/pkg-summary.html",
-            "coverage": "96.5%",
+            "coverage": "96.6%",
         "icon": "aui-icon aui-icon-small aui-iconfont-devtools-folder-closed",
             "li_attr": {"data-is-link": "true"},
         "a_attr": {"href": "de/voteeasy/configuration/pkg-summary.html"},

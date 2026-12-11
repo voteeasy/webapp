@@ -1,10 +1,10 @@
 var clover = new Object();
 
 // JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
-clover.pageData = {"classes":[{"el":19,"id":3815,"methods":[{"el":12,"sc":5,"sl":9},{"el":18,"sc":5,"sl":14}],"name":"CredentialsGeneratorTest","sl":7}]}
+clover.pageData = {"classes":[{"el":19,"id":3829,"methods":[{"el":12,"sc":5,"sl":9},{"el":18,"sc":5,"sl":14}],"name":"CredentialsGeneratorTest","sl":7}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_449":{"methods":[{"sl":14}],"name":"asBcryptHashAddsPrefixCorrectly","pass":true,"statements":[{"sl":16},{"sl":17}]},"test_491":{"methods":[{"sl":9}],"name":"generateSecureRandomString","pass":true,"statements":[{"sl":11}]}}
+clover.testTargets = {"test_218":{"methods":[{"sl":9}],"name":"generateSecureRandomString","pass":true,"statements":[{"sl":11}]},"test_640":{"methods":[{"sl":14}],"name":"asBcryptHashAddsPrefixCorrectly","pass":true,"statements":[{"sl":16},{"sl":17}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [491], [], [491], [], [], [449], [], [449], [449], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [218], [], [218], [], [], [640], [], [640], [640], [], []]

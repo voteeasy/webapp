@@ -1,7 +1,7 @@
 var clover = new Object();
 
 // JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
-clover.pageData = {"classes":[{"el":33,"id":4038,"methods":[{"el":22,"sc":5,"sl":19},{"el":32,"sc":5,"sl":24}],"name":"WithUserDetailsSecurityContextFactory","sl":14}]}
+clover.pageData = {"classes":[{"el":33,"id":4052,"methods":[{"el":22,"sc":5,"sl":19},{"el":32,"sc":5,"sl":24}],"name":"WithUserDetailsSecurityContextFactory","sl":14}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
 clover.testTargets = {}
