@@ -4,7 +4,7 @@ var clover = new Object();
 clover.pageData = {"classes":[{"el":30,"id":2532,"methods":[{"el":21,"sc":5,"sl":17},{"el":29,"sc":5,"sl":23}],"name":"PostgreSQLVersionITests","sl":13}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_184":{"methods":[{"sl":23}],"name":"composeUsesTheSameImageAndTheVersionedDataLayout","pass":true,"statements":[{"sl":25},{"sl":26}]},"test_381":{"methods":[{"sl":17}],"name":"integrationDatabaseRunsPostgreSQL19","pass":true,"statements":[{"sl":19},{"sl":20}]}}
+clover.testTargets = {"test_38":{"methods":[{"sl":17}],"name":"integrationDatabaseRunsPostgreSQL19","pass":true,"statements":[{"sl":19},{"sl":20}]},"test_74":{"methods":[{"sl":23}],"name":"composeUsesTheSameImageAndTheVersionedDataLayout","pass":true,"statements":[{"sl":25},{"sl":26}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [381], [], [381], [381], [], [], [184], [], [184], [184], [], [], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [38], [], [38], [38], [], [], [74], [], [74], [74], [], [], [], []]
