@@ -58,7 +58,7 @@ public class QrCodeService {
         // was TYPE_BYTE_GRAY
         BufferedImage image = new BufferedImage(barcode.getWidth(), barcode.getHeight(), BufferedImage.TYPE_INT_RGB);
         Graphics2D g2d = image.createGraphics();
-        Java2DRenderer renderer = new Java2DRenderer(g2d, 1, qrCodeParameter.getInkColor(), qrCodeParameter.getPaperColor());
+        Java2DRenderer renderer = new Java2DRenderer(g2d, 1, qrCodeParameter.getInkColor(), qrCodeParameter.getPaperColor(), 0);
         renderer.render(barcode);
 
         try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
