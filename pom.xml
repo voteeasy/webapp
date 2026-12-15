@@ -228,7 +228,7 @@
     <dependency>
       <groupId>uk.org.okapibarcode</groupId>
       <artifactId>okapibarcode</artifactId>
-      <version>0.5.7</version>
+      <version>0.6.0</version>
     </dependency>
   </dependencies>
   <reporting>
