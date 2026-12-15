@@ -4,7 +4,7 @@ var clover = new Object();
 clover.pageData = {"classes":[{"el":19,"id":4973,"methods":[{"el":18,"sc":5,"sl":11}],"name":"VoteProposalFormMapperTest","sl":9}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_24":{"methods":[{"sl":11}],"name":"toEntityPreservesPunctuationAndStillTrimsOptions","pass":true,"statements":[{"sl":13},{"sl":14},{"sl":15},{"sl":16}]}}
+clover.testTargets = {"test_103":{"methods":[{"sl":11}],"name":"toEntityPreservesPunctuationAndStillTrimsOptions","pass":true,"statements":[{"sl":13},{"sl":14},{"sl":15},{"sl":16}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [24], [], [24], [24], [24], [24], [], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [103], [], [103], [103], [103], [103], [], [], []]
