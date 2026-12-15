@@ -4,7 +4,7 @@ var clover = new Object();
 clover.pageData = {"classes":[{"el":30,"id":3032,"methods":[{"el":22,"sc":5,"sl":18},{"el":28,"sc":5,"sl":24}],"name":"GatheringValidationTest","sl":13}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_325":{"methods":[{"sl":18}],"name":"whenNameIsMissing_thenExceptionIsThrown","pass":true,"statements":[{"sl":20}]},"test_49":{"methods":[{"sl":24}],"name":"whenNameIsTooLong_thenExceptionIsThrown","pass":true,"statements":[{"sl":26}]}}
+clover.testTargets = {"test_433":{"methods":[{"sl":18}],"name":"whenNameIsMissing_thenExceptionIsThrown","pass":true,"statements":[{"sl":20}]},"test_52":{"methods":[{"sl":24}],"name":"whenNameIsTooLong_thenExceptionIsThrown","pass":true,"statements":[{"sl":26}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [325], [], [325], [], [], [], [49], [], [49], [], [], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [433], [], [433], [], [], [], [52], [], [52], [], [], [], []]

@@ -4,7 +4,7 @@ var clover = new Object();
 clover.pageData = {"classes":[{"el":41,"id":4961,"methods":[{"el":22,"sc":5,"sl":17},{"el":29,"sc":5,"sl":24},{"el":34,"sc":5,"sl":31},{"el":40,"sc":5,"sl":36}],"name":"VoteFormMapperTests","sl":14}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_355":{"methods":[{"sl":36}],"name":"classesShouldRespectBeanContract","pass":true,"statements":[{"sl":39}]},"test_406":{"methods":[{"sl":17},{"sl":24}],"name":"emptyListDuringConversion","pass":true,"statements":[{"sl":18},{"sl":19},{"sl":21},{"sl":26},{"sl":27},{"sl":28}]},"test_513":{"methods":[{"sl":31}],"name":"nullValuesAreSafe","pass":true,"statements":[{"sl":33}]}}
+clover.testTargets = {"test_179":{"methods":[{"sl":31}],"name":"nullValuesAreSafe","pass":true,"statements":[{"sl":33}]},"test_463":{"methods":[{"sl":17},{"sl":24}],"name":"emptyListDuringConversion","pass":true,"statements":[{"sl":18},{"sl":19},{"sl":21},{"sl":26},{"sl":27},{"sl":28}]},"test_82":{"methods":[{"sl":36}],"name":"classesShouldRespectBeanContract","pass":true,"statements":[{"sl":39}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [406], [406], [406], [], [406], [], [], [406], [], [406], [406], [406], [], [], [513], [], [513], [], [], [355], [], [], [355], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [463], [463], [463], [], [463], [], [], [463], [], [463], [463], [463], [], [], [179], [], [179], [], [], [82], [], [], [82], [], []]
