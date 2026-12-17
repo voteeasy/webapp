@@ -507,6 +507,7 @@
         <executions>
           <execution>
             <id>include-sbom-in-site</id>
+            <!-- avoid copying too early, as SBOM stuff is generated in Maven pre-site phase as well -->
             <phase>pre-site</phase>
             <goals>
               <goal>copy-resources</goal>
@@ -546,6 +547,7 @@
           </execution>
         </executions>
       </plugin>
+      <!-- https://github.com/CycloneDX/cyclonedx-maven-plugin/issues/595 - SpringBoot overrides config! -->
       <plugin>
         <groupId>org.cyclonedx</groupId>
         <artifactId>cyclonedx-maven-plugin</artifactId>
@@ -557,7 +559,7 @@
         </configuration>
         <executions>
           <execution>
-            <id>generate-sbom</id>
+            <id>generate-my-sbom</id>
             <phase>package</phase>
             <goals>
               <goal>makeAggregateBom</goal>
