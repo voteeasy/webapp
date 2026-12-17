@@ -4,7 +4,7 @@ var clover = new Object();
 clover.pageData = {"classes":[{"el":46,"id":6078,"methods":[{"el":29,"sc":3,"sl":26},{"el":36,"sc":3,"sl":31},{"el":45,"sc":3,"sl":38}],"name":"VoteResultControllerTest","sl":18}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_295":{"methods":[{"sl":31}],"name":"showResultsForGatheringNeedsAuthentication","pass":true,"statements":[{"sl":33}]},"test_582":{"methods":[{"sl":38}],"name":"showResultsForGathering","pass":true,"statements":[{"sl":41}]},"test_693":{"methods":[{"sl":26}],"name":"controllerIsWiredCorrectly","pass":true,"statements":[{"sl":28}]}}
+clover.testTargets = {"test_620":{"methods":[{"sl":31}],"name":"showResultsForGatheringNeedsAuthentication","pass":true,"statements":[{"sl":33}]},"test_678":{"methods":[{"sl":38}],"name":"showResultsForGathering","pass":true,"statements":[{"sl":41}]},"test_684":{"methods":[{"sl":26}],"name":"controllerIsWiredCorrectly","pass":true,"statements":[{"sl":28}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [693], [], [693], [], [], [295], [], [295], [], [], [], [], [582], [], [], [582], [], [], [], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [684], [], [684], [], [], [620], [], [620], [], [], [], [], [678], [], [], [678], [], [], [], [], []]
