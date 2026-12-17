@@ -28,7 +28,7 @@ public class GatheringController {
     private final ParticipationService participationService;
 
     @Autowired
-    public GatheringController(GatheringService gatheringService, ParticipationService participationService) {
+    public GatheringController(final GatheringService gatheringService, final ParticipationService participationService) {
         this.gatheringService = gatheringService;
         this.participationService = participationService;
     }
@@ -43,20 +43,20 @@ public class GatheringController {
 
     @PostMapping("/delete/{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public RedirectView deleteGathering(@PathVariable("id") UUID id) {
+    public RedirectView deleteGathering(@PathVariable("id") final UUID id) {
         gatheringService.deleteCascadinglyWithoutTenantCheck(id);
         return new RedirectView("/gatherings/");
     }
 
     @GetMapping("/new")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public ModelAndView showCreationForm(Gathering gathering) {
+    public ModelAndView showCreationForm(final Gathering gathering) {
         return new ModelAndView("gatherings/add");
     }
 
     @PostMapping("/add")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public ModelAndView addGathering(@Valid Gathering gathering, BindingResult result) {
+    public ModelAndView addGathering(@Valid final Gathering gathering, final BindingResult result) {
         if (result.hasErrors()) {
             return new ModelAndView("gatherings/add");
         }
@@ -67,7 +67,7 @@ public class GatheringController {
     }
 
     @GetMapping("/participate/{id}")
-    public ModelAndView joinGathering(@PathVariable("id") UUID id, Model model) {
+    public ModelAndView joinGathering(@PathVariable("id") final UUID id, final Model model) {
         model.addAttribute("gathering", gatheringService.getWithTenantCheck(id));
 
         return new ModelAndView("gatherings/participate");

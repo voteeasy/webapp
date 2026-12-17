@@ -11,12 +11,12 @@ import java.util.List;
 @Slf4j
 public class ValidVoteProposalOptionsValidator implements ConstraintValidator<ValidVoteProposalOptions, VoteProposalForm> {
     @Override
-    public void initialize(ValidVoteProposalOptions constraintAnnotation) {
+    public void initialize(final ValidVoteProposalOptions constraintAnnotation) {
         log.debug("{} validator started.", ValidVoteProposalOptions.class.getSimpleName());
     }
 
     @Override
-    public boolean isValid(VoteProposalForm value, ConstraintValidatorContext context) {
+    public boolean isValid(final VoteProposalForm value, final ConstraintValidatorContext context) {
         if (value == null) {
             return false;
         }
@@ -29,7 +29,7 @@ public class ValidVoteProposalOptionsValidator implements ConstraintValidator<Va
         return hasEmptyElementsOnly(selectedOptions);
     }
 
-    private boolean hasEmptyElementsOnly(List<String> selectedOptions) {
+    private boolean hasEmptyElementsOnly(final List<String> selectedOptions) {
         int emptyElements = 0;
         for (String selectedOption : selectedOptions) {
             if (selectedOption.isEmpty() || StringUtils.isEmpty(selectedOption) || StringUtils.isEmpty(selectedOption.trim())) {

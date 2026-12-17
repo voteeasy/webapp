@@ -15,11 +15,11 @@ public class ApplicationUserService {
     private final UserRepository userRepository;
 
     @Autowired
-    public ApplicationUserService(UserRepository userRepository) {
+    public ApplicationUserService(final UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
-    public Optional<User> currentlyLoggedInUserHasAtLeastOneOfRoles(String... roles) {
+    public Optional<User> currentlyLoggedInUserHasAtLeastOneOfRoles(final String... roles) {
         Optional<User> user = currentlyLoggedInUser();
         if (user.isPresent() && roles != null) {
             Collection<Role> userRoles = user.get().getRoles();

@@ -9,5 +9,5 @@ public interface RoleRepository extends JpaRepository<Role, UUID> {
     /*
     Remember to add "ROLE_" prefix to your name in order to properly find your roles!
      */
-    Optional<Role> findByName(String name);
+    Optional<Role> findByName(final String name);
 }

@@ -25,11 +25,11 @@ public class ServiceResult {
     @Builder.Default
     private Map<String, String> payload = new HashMap<>();
 
-    public void add(String key, String value) {
+    public void add(final String key, final String value) {
         payload.put(key, value);
     }
 
-    public String get(String key) {
+    public String get(final String key) {
         return payload.getOrDefault(key, "");
     }
 

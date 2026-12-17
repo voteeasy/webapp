@@ -28,7 +28,7 @@ public class BootstrapDataCreator {
     private final TenantRepository tenantRepository;
 
     @Autowired
-    public BootstrapDataCreator(GatheringService gatheringService, GatheringRepository gatheringRepository, UserRepository userRepository, VoteProposalRepository voteProposalRepository, OptionRepository optionRepository, RoleRepository roleRepository, TenantRepository tenantRepository) {
+    public BootstrapDataCreator(final GatheringService gatheringService, final GatheringRepository gatheringRepository, final UserRepository userRepository, final VoteProposalRepository voteProposalRepository, final OptionRepository optionRepository, final RoleRepository roleRepository, final TenantRepository tenantRepository) {
         this.gatheringService = gatheringService;
         this.gatheringRepository = gatheringRepository;
         this.userRepository = userRepository;

@@ -22,18 +22,18 @@ public class UserTokenRegistrationController {
     private final RegisterByUserTokenService registerByUserTokenService;
 
     @Autowired
-    public UserTokenRegistrationController(RegisterByUserTokenService registerByUserTokenService) {
+    public UserTokenRegistrationController(final RegisterByUserTokenService registerByUserTokenService) {
         this.registerByUserTokenService = registerByUserTokenService;
     }
 
     @RequestMapping("/register")
-    public ModelAndView showRegisterForm(Model model) {
+    public ModelAndView showRegisterForm(final Model model) {
         model.addAttribute("register", RegisterByUserTokenForm.builder().build());
         return new ModelAndView("register.html");
     }
 
     @PostMapping("/register")
-    public ModelAndView processRegisterForm(@Valid @ModelAttribute("register") final RegisterByUserTokenForm form, BindingResult result, RedirectAttributes redirectAttributes) {
+    public ModelAndView processRegisterForm(@Valid @ModelAttribute("register") final RegisterByUserTokenForm form, final BindingResult result, final RedirectAttributes redirectAttributes) {
         if (result.hasErrors()) {
             return new ModelAndView("register.html");
         }

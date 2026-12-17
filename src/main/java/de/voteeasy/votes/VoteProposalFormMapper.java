@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 @Validated
 public final class VoteProposalFormMapper {
 
-    static VoteProposal toEntity(@NonNull @Valid VoteProposalForm fromForm) {
+    static VoteProposal toEntity(@NonNull @Valid final VoteProposalForm fromForm) {
         VoteProposal.VoteProposalBuilder voteProposalBuilder = VoteProposal.builder();
 
         if (fromForm.getOptions() != null && !fromForm.getOptions().isEmpty()) {
@@ -34,7 +34,7 @@ public final class VoteProposalFormMapper {
         return voteProposalBuilder.build();
     }
 
-    static VoteProposalForm toForm(@NonNull VoteProposal fromDatabase) {
+    static VoteProposalForm toForm(@NonNull final VoteProposal fromDatabase) {
         VoteProposalForm form = new VoteProposalForm();
 
         if (fromDatabase.getOptions() != null) {

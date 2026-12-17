@@ -10,28 +10,28 @@ import java.util.UUID;
 
 public interface UserTokenRepository extends JpaRepository<UserToken, UUID> {
     // COUNT: all not-already redeemed token including disabled tokens
-    long countByRedeemedAtIsNullAndOrganisation(Tenant organisation);
+    long countByRedeemedAtIsNullAndOrganisation(final Tenant organisation);
 
     // COUNT: enabled, unredeemed tokens available for registration
-    long countByEnabledIsTrueAndRedeemedAtIsNullAndOrganisation(Tenant organisation);
+    long countByEnabledIsTrueAndRedeemedAtIsNullAndOrganisation(final Tenant organisation);
 
     // COUNT: all disabled tokens
-    long countByEnabledIsFalseAndOrganisation(Tenant organisation);
+    long countByEnabledIsFalseAndOrganisation(final Tenant organisation);
 
     // COUNT: all already redeemed token
-    long countByRedeemedAtIsNotNullAndOrganisation(Tenant organisation);
+    long countByRedeemedAtIsNotNullAndOrganisation(final Tenant organisation);
 
-    long countAllByOrganisation(Tenant organisation);
+    long countAllByOrganisation(final Tenant organisation);
 
     // all existing tokens
-    Set<UserToken> findAllByOrganisation(Tenant organisation, Sort sort);
+    Set<UserToken> findAllByOrganisation(final Tenant organisation, Sort sort);
 
     // all usable tokens
-    Set<UserToken> findAllByEnabledIsTrueAndRedeemedAtIsNullAndOrganisation(Tenant organisation);
+    Set<UserToken> findAllByEnabledIsTrueAndRedeemedAtIsNullAndOrganisation(final Tenant organisation);
 
-    Optional<UserToken> findByIdAndOrganisation(UUID tenantId, Tenant organisation);
+    Optional<UserToken> findByIdAndOrganisation(final UUID tenantId, Tenant organisation);
 
-    Optional<UserToken> findByTokenIgnoreCaseAndOrganisationEnabledIsTrue(String token);
+    Optional<UserToken> findByTokenIgnoreCaseAndOrganisationEnabledIsTrue(final String token);
 
-    Optional<UserToken> findByTokenIgnoreCase(String token);
+    Optional<UserToken> findByTokenIgnoreCase(final String token);
 }

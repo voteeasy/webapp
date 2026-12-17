@@ -19,7 +19,7 @@ public class LoginTenantAuthenticationFilter extends UsernamePasswordAuthenticat
     public static final String USER_TENANT_SEPARATOR = "\u2028";
 
     // for testing and consistent usage
-    public static String toUserNameWithTenant(@Nullable String userName, @Nullable String tenantName) {
+    public static String toUserNameWithTenant(@Nullable final String userName, @Nullable final String tenantName) {
         if (userName == null) {
             userName = "";
         }
@@ -34,7 +34,7 @@ public class LoginTenantAuthenticationFilter extends UsernamePasswordAuthenticat
     }
 
     @Override
-    public Authentication attemptAuthentication(HttpServletRequest request, HttpServletResponse response)
+    public Authentication attemptAuthentication(final HttpServletRequest request, final HttpServletResponse response)
             throws AuthenticationException {
         if (!RequestMethod.POST.name().equals(request.getMethod())) {
             log.error("Invalid authentication method invoked, was: {}", request);
@@ -46,7 +46,7 @@ public class LoginTenantAuthenticationFilter extends UsernamePasswordAuthenticat
         return this.getAuthenticationManager().authenticate(authRequest);
     }
 
-    private UsernamePasswordAuthenticationToken extractAuthParametersFromRequest(HttpServletRequest request) {
+    private UsernamePasswordAuthenticationToken extractAuthParametersFromRequest(final HttpServletRequest request) {
         String password = obtainPassword(request);
         if (password == null) {
             password = "";
@@ -55,7 +55,7 @@ public class LoginTenantAuthenticationFilter extends UsernamePasswordAuthenticat
         return new UsernamePasswordAuthenticationToken(toUserNameWithTenant(obtainUsername(request), obtainTenant(request)), password);
     }
 
-    private String obtainTenant(HttpServletRequest request) {
+    private String obtainTenant(final HttpServletRequest request) {
         return request.getParameter(FORM_FIELD_TENANT);
     }
 }

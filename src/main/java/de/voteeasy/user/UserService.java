@@ -26,12 +26,12 @@ public class UserService {
     private final UserRepository userRepository;
 
     @Autowired
-    public UserService(ApplicationUserService applicationUserService, UserRepository userRepository) {
+    public UserService(final ApplicationUserService applicationUserService, final UserRepository userRepository) {
         this.applicationUserService = applicationUserService;
         this.userRepository = userRepository;
     }
 
-    public ServiceResult updateUserWithSecurityCheck(@Valid @NotNull ChangeNameForm form) {
+    public ServiceResult updateUserWithSecurityCheck(@Valid @NotNull final ChangeNameForm form) {
         Optional<User> user = applicationUserService.currentlyLoggedInUser();
         if (user.isEmpty() || form.getUserId() == null || !form.getUserId().equals(user.get().getId())) {
             return ServiceResult.builder().status(HttpStatus.NOT_FOUND).messageKey("error.unknownId").build();
@@ -43,7 +43,7 @@ public class UserService {
         return ServiceResult.builder().messageKey("changeuser.success").status(HttpStatus.OK).build();
     }
 
-    public ServiceResult updateUserWithSecurityCheck(@Valid @NotNull ChangePasswordForm form) {
+    public ServiceResult updateUserWithSecurityCheck(@Valid @NotNull final ChangePasswordForm form) {
         Optional<User> user = applicationUserService.currentlyLoggedInUser();
         if (form.getUserId() == null || user.isEmpty() || !form.getUserId().equals(user.get().getId())) {
             return ServiceResult.builder().status(HttpStatus.NOT_FOUND).messageKey("error.unknownId").build();

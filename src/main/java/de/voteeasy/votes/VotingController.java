@@ -49,7 +49,7 @@ public class VotingController {
     private final ParticipationService participationService;
 
     @Autowired
-    public VotingController(GatheringService gatheringService, VotingService votingService, VoteService voteService, ParticipationService participationService) {
+    public VotingController(final GatheringService gatheringService, final VotingService votingService, final VoteService voteService, final ParticipationService participationService) {
         this.gatheringService = gatheringService;
         this.votingService = votingService;
         this.voteService = voteService;
@@ -57,13 +57,13 @@ public class VotingController {
     }
 
     @InitBinder("vote")
-    public void preserveSelectedOptionNames(WebDataBinder binder) {
+    public void preserveSelectedOptionNames(final WebDataBinder binder) {
         // Each radio/checkbox value is one complete option, even when it contains commas.
         binder.registerCustomEditor(Set.class, "selectedOptions", new CustomCollectionEditor(Set.class));
     }
 
     @GetMapping("/proposals/{id}")
-    public ModelAndView joinGathering(@PathVariable("id") UUID id, ModelMap model) {
+    public ModelAndView joinGathering(@PathVariable("id") final UUID id, final ModelMap model) {
         model.addAttribute("proposals", votingService.getProposalsForGathering(id));
         model.addAttribute("gatheringId", id);
         return new ModelAndView("votings/proposals", model);
@@ -71,7 +71,7 @@ public class VotingController {
 
     @GetMapping(value = "/proposals/add/{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public ModelAndView addNewVoteProposal(@PathVariable(name = "id") @NonNull UUID gatheringId, ModelMap model, RedirectAttributes redirectAttributes) {
+    public ModelAndView addNewVoteProposal(@PathVariable(name = "id") @NonNull final UUID gatheringId, final ModelMap model, final RedirectAttributes redirectAttributes) {
         Optional<Gathering> g = gatheringService.getWithTenantCheck(gatheringId);
         if (g.isEmpty()) {
             redirectAttributes.addFlashAttribute(FLASH_MESSAGE, "error.unknownId");
@@ -90,7 +90,7 @@ public class VotingController {
 
     @PostMapping(value = "/proposals/addproposal")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public ModelAndView saveVotingProposal(final @Valid @ModelAttribute("proposal") VoteProposalForm form, final BindingResult result, Model model, RedirectAttributes redirectAttributes) {
+    public ModelAndView saveVotingProposal(final @Valid @ModelAttribute("proposal") VoteProposalForm form, final BindingResult result, final Model model, final RedirectAttributes redirectAttributes) {
         if (result.hasErrors()) {
             Optional<Gathering> g = gatheringService.getWithTenantCheck(form.getGatheringId());
             if (g.isEmpty()) {
@@ -113,7 +113,7 @@ public class VotingController {
 
     @PostMapping("/proposals/delete/{proposalId}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public RedirectView deleteProposal(@PathVariable UUID proposalId, Model model, RedirectAttributes redirectAttributes) {
+    public RedirectView deleteProposal(@PathVariable final UUID proposalId, final Model model, final RedirectAttributes redirectAttributes) {
         final Optional<VoteProposal> proposal = voteService.getVoteProposalByIdWithTenantCheck(proposalId);
         if (proposal.isEmpty()) {
             redirectAttributes.addFlashAttribute(FLASH_MESSAGE, "error.unknownId");
@@ -127,7 +127,7 @@ public class VotingController {
 
     @GetMapping("/proposals/startVoting/{proposalId}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public RedirectView startVoting(@PathVariable UUID proposalId, RedirectAttributes redirectAttributes) {
+    public RedirectView startVoting(@PathVariable final UUID proposalId, final RedirectAttributes redirectAttributes) {
         voteService.startVoting(proposalId);
         redirectAttributes.addFlashAttribute(FLASH_MESSAGE, "success.votingStarted");
 
@@ -137,7 +137,7 @@ public class VotingController {
 
     @GetMapping("/proposals/endVoting/{proposalId}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public RedirectView endVoting(@PathVariable UUID proposalId, RedirectAttributes redirectAttributes) {
+    public RedirectView endVoting(@PathVariable final UUID proposalId, final RedirectAttributes redirectAttributes) {
         voteService.stopVoting(proposalId);
         redirectAttributes.addFlashAttribute(FLASH_MESSAGE, "success.votingFinished");
 
@@ -146,7 +146,7 @@ public class VotingController {
     }
 
     @GetMapping("/vote/{proposalId}")
-    public ModelAndView vote(@PathVariable UUID proposalId, ModelMap model, RedirectAttributes redirectAttributes) {
+    public ModelAndView vote(@PathVariable final UUID proposalId, final ModelMap model, final RedirectAttributes redirectAttributes) {
         Optional<VoteProposal> voteProposal = voteService.getVoteProposalByIdWithTenantCheck(proposalId);
         if (voteProposal.isEmpty()) {
             redirectAttributes.addFlashAttribute(FLASH_MESSAGE, "error.unknownId");
@@ -175,7 +175,7 @@ public class VotingController {
 
     // TODO #24: Using ModelAndView yields strange error
     @PostMapping(value = "/vote/dovote")
-    public String doVote(@Valid @ModelAttribute("vote") final VoteForm vote, final BindingResult result, Model model, RedirectAttributes redirectAttributes) {
+    public String doVote(@Valid @ModelAttribute("vote") final VoteForm vote, final BindingResult result, final Model model, final RedirectAttributes redirectAttributes) {
         Optional<VoteProposal> voteProposal = voteService.getVoteProposalByIdWithTenantCheck(vote.getVoteProposalId());
         if (voteProposal.isEmpty()) {
             redirectAttributes.addFlashAttribute(FLASH_MESSAGE, "error.unknownId");

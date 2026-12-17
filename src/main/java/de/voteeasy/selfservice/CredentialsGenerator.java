@@ -20,7 +20,7 @@ public class CredentialsGenerator {
         return randomBytes;
     }
 
-    private static String hashWithSHA256(byte[] inputBytes) throws NoSuchAlgorithmException {
+    private static String hashWithSHA256(final byte[] inputBytes) throws NoSuchAlgorithmException {
         MessageDigest digest = MessageDigest.getInstance("SHA-256");
         byte[] hashedBytes = digest.digest(inputBytes);
         return Base64.getEncoder().encodeToString(hashedBytes);
@@ -42,7 +42,7 @@ public class CredentialsGenerator {
      * @return properly hashed value of the given input, prefixed to be bcrypt encoded.
      * @throws IllegalArgumentException in case the given input is null.
      */
-    public static String asBcryptHash(@NonNull String input) {
+    public static String asBcryptHash(@NonNull final String input) {
         return "{bcrypt}" + new BCryptPasswordEncoder().encode(input);
     }
 

@@ -21,12 +21,12 @@ public class VoteResultController {
     private final VoteResultService voteResultService;
 
     @Autowired
-    public VoteResultController(VoteResultService voteResultService) {
+    public VoteResultController(final VoteResultService voteResultService) {
         this.voteResultService = voteResultService;
     }
 
     @GetMapping("/{gatheringId}")
-    public ModelAndView showResultsForGathering(@NotNull @PathVariable UUID gatheringId, ModelMap model) {
+    public ModelAndView showResultsForGathering(@NotNull @PathVariable final UUID gatheringId, final ModelMap model) {
         model.addAttribute("voteResult", voteResultService.aggregateResult(gatheringId));
         return new ModelAndView("results/index.html", model);
     }

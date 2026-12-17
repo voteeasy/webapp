@@ -32,14 +32,14 @@ public class VotingService {
     private final ApplicationUserService applicationUserService;
 
     @Autowired
-    public VotingService(VoteProposalRepository voteProposalRepository, OptionRepository optionRepository, GatheringService gatheringService, ApplicationUserService applicationUserService) {
+    public VotingService(final VoteProposalRepository voteProposalRepository, final OptionRepository optionRepository, final GatheringService gatheringService, final ApplicationUserService applicationUserService) {
         this.voteProposalRepository = voteProposalRepository;
         this.optionRepository = optionRepository;
         this.gatheringService = gatheringService;
         this.applicationUserService = applicationUserService;
     }
 
-    public Set<VoteProposal> getProposalsForGathering(@NotNull UUID gatheringId) {
+    public Set<VoteProposal> getProposalsForGathering(@NotNull final UUID gatheringId) {
         final Optional<User> loggedInUser = applicationUserService.currentlyLoggedInUser();
         if (loggedInUser.isEmpty()) {
             log.warn("Someone tried to retrieve data from gathering with id {} without being logged in.", gatheringId);
@@ -63,7 +63,7 @@ public class VotingService {
     /*
      * Adds the proposal and persists all entities belonging to the new entity.
      */
-    public ServiceResult addProposal(@NotNull @Valid VoteProposalForm voteProposalForm) {
+    public ServiceResult addProposal(@NotNull @Valid final VoteProposalForm voteProposalForm) {
         Optional<Gathering> g = gatheringService.getWithTenantCheck(voteProposalForm.getGatheringId());
         if (g.isEmpty()) {
             return ServiceResult.builder().status(HttpStatus.NOT_FOUND).messageKey("error.unknownId").build();

@@ -30,11 +30,11 @@ class TenantExportService {
     private final TenantStatisticsService tenantStatisticsService;
 
     @Autowired
-    TenantExportService(TenantStatisticsService tenantStatisticsService) {
+    TenantExportService(final TenantStatisticsService tenantStatisticsService) {
         this.tenantStatisticsService = tenantStatisticsService;
     }
 
-    void export(HttpServletResponse response, @NotNull Set<Tenant> tenants) throws IOException {
+    void export(final HttpServletResponse response, @NotNull final Set<Tenant> tenants) throws IOException {
         if (response != null) {
             StopWatch sw = new StopWatch();
             sw.start();

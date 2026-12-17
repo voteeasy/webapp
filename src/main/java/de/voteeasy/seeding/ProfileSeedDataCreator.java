@@ -9,7 +9,7 @@ import java.util.Optional;
 
 @Slf4j
 public class ProfileSeedDataCreator {
-    private static void createIfNotExistingWithCorrectPrefix(SeedRole definition, RoleRepository roleRepository) {
+    private static void createIfNotExistingWithCorrectPrefix(final SeedRole definition, final RoleRepository roleRepository) {
         String roleName = definition.name();
         Optional<Role> role = roleRepository.findByName(definition.getAuthority());
         if (role.isPresent()) {
@@ -22,7 +22,7 @@ public class ProfileSeedDataCreator {
         log.info("Created role {}", roleName);
     }
 
-    public void bootstrapRoleData(@NotNull RoleRepository roleRepository) {
+    public void bootstrapRoleData(@NotNull final RoleRepository roleRepository) {
         log.info("Bootstrapping ROLE data ....");
 
         for (SeedRole definition : SeedRole.values()) {

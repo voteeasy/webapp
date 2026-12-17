@@ -12,14 +12,14 @@ public enum SettingType {
      * @return the corresponding SettingType enum value,
      * or {@code ALPHANUMERIC} if the type is {@code null} or invalid.
      */
-    public static SettingType parseWithDefault(String type) {
+    public static SettingType parseWithDefault(final String type) {
         if(type == null) {
             return ALPHANUMERIC;
         }
 
         try {
             return SettingType.valueOf(type);
-        } catch (IllegalArgumentException e) {
+        } catch (final IllegalArgumentException e) {
             return ALPHANUMERIC;
         }
     }

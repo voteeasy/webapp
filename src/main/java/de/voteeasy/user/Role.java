@@ -38,18 +38,18 @@ public class Role implements Serializable {
 
     }
 
-    public Role(String name) {
+    public Role(final String name) {
         this.name = name;
     }
 
     // Testing only!
-    public Role(UUID id, String name) {
+    public Role(final UUID id, final String name) {
         this.id = id;
         this.name = name;
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Role role = (Role) o;

@@ -17,12 +17,12 @@ import static de.voteeasy.settings.tenant.validation.ValueTypeParser.isValidUuid
 @Slf4j
 public class SettingDatatypeIsValidValidator implements ConstraintValidator<SettingDatatypeIsValid, SettingPropertyForm> {
 
-    public void initialize(SettingDatatypeIsValid constraint) {
+    public void initialize(final SettingDatatypeIsValid constraint) {
         log.debug("Settings validator started.");
     }
 
     @Override
-    public boolean isValid(SettingPropertyForm value, ConstraintValidatorContext context) {
+    public boolean isValid(final SettingPropertyForm value, final ConstraintValidatorContext context) {
         if (value == null || value.getKey() == null || value.getValue() == null) {
             return false;
         }
@@ -35,13 +35,13 @@ public class SettingDatatypeIsValidValidator implements ConstraintValidator<Sett
 class ValueTypeParser {
     private static final Pattern INTEGER_VALUE = Pattern.compile("[+-]?[0-9]+");
 
-    static boolean isValidAlphanumeric(SettingPropertyForm form) {
+    static boolean isValidAlphanumeric(final SettingPropertyForm form) {
         String key = form.getKey().trim();
         String value = form.getValue() != null ? form.getValue().trim() : null;
         return SettingType.ALPHANUMERIC.equals(SettingType.parseWithDefault(form.getType())) && StringUtils.isNotEmpty(key) && StringUtils.isNotEmpty(value);
     }
 
-    static boolean isValidNumber(SettingPropertyForm form) {
+    static boolean isValidNumber(final SettingPropertyForm form) {
         String key = form.getKey();
         String value = form.getValue();
         if (!SettingType.NUMERIC.equals(SettingType.parseWithDefault(form.getType()))
@@ -53,19 +53,19 @@ class ValueTypeParser {
             // The regex checks the format; parsing checks the int range used by ReadSettingService.
             Integer.parseInt(value);
             return true;
-        } catch (NumberFormatException e) {
+        } catch (final NumberFormatException e) {
             return false;
         }
     }
 
-    static boolean isValidUuid(SettingPropertyForm form) {
+    static boolean isValidUuid(final SettingPropertyForm form) {
         if(form.getValue() == null || form.getValue().isEmpty()) {
             return false;
         }
 
         try {
             UUID.fromString(form.getValue());
-        } catch (IllegalArgumentException e) {
+        } catch (final IllegalArgumentException e) {
             return false;
         }
 

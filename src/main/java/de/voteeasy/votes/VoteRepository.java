@@ -9,13 +9,13 @@ import java.util.Set;
 import java.util.UUID;
 
 public interface VoteRepository extends JpaRepository<Vote, UUID> {
-    Set<Vote> findByVoter(User user);
+    Set<Vote> findByVoter(final User user);
 
-    Set<Vote> findByProposal(VoteProposal voteProposal);
+    Set<Vote> findByProposal(final VoteProposal voteProposal);
 
-    Optional<Vote> findByVoterAndProposal(User user, VoteProposal voteProposal);
+    Optional<Vote> findByVoterAndProposal(final User user, VoteProposal voteProposal);
 
-    Long deleteAllByProposal(VoteProposal voteProposal);
+    Long deleteAllByProposal(final VoteProposal voteProposal);
 
-    long countAllByVoter_Organisation(Tenant tenant);
+    long countAllByVoter_Organisation(final Tenant tenant);
 }

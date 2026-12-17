@@ -11,7 +11,7 @@ public class ApplicationUser extends User {
     private static final long serialVersionUID = 2203934453215335777L;
     private final UserTenant tenant;
 
-    public ApplicationUser(UserTenant tenant, String username, String password, Collection<? extends GrantedAuthority> authorities) {
+    public ApplicationUser(final UserTenant tenant, final String username, final String password, final Collection<? extends GrantedAuthority> authorities) {
         super(username, password, authorities);
         this.tenant = tenant;
     }

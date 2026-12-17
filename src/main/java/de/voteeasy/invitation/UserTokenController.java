@@ -38,7 +38,7 @@ public class UserTokenController {
     private final TenantService tenantService;
 
     @Autowired
-    public UserTokenController(UserTokenService userTokenService, ApplicationUserService applicationUserService, UserTokenCSVService userTokenCSVService, UserTokenExcelService userTokenExcelService, TenantService tenantService) {
+    public UserTokenController(final UserTokenService userTokenService, final ApplicationUserService applicationUserService, final UserTokenCSVService userTokenCSVService, final UserTokenExcelService userTokenExcelService, final TenantService tenantService) {
         this.userTokenService = userTokenService;
         this.applicationUserService = applicationUserService;
         this.userTokenCSVService = userTokenCSVService;
@@ -47,7 +47,7 @@ public class UserTokenController {
     }
 
     @RequestMapping("/")
-    public ModelAndView list(Model model, RedirectAttributes redirectAttributes) {
+    public ModelAndView list(final Model model, final RedirectAttributes redirectAttributes) {
         final Optional<User> user = applicationUserService.currentlyLoggedInUserHasAtLeastOneOfRoles("ADMIN");
         if (user.isEmpty()) {
             log.error("SPOOFING ATTEMPT: Unable to list tenants without a given user.");
@@ -71,7 +71,7 @@ public class UserTokenController {
     }
 
     @GetMapping("/export")
-    public void exportToCSV(HttpServletResponse response) throws IOException {
+    public void exportToCSV(final HttpServletResponse response) throws IOException {
         userTokenCSVService.export(response, userTokenService.getUsableToken());
     }
 
@@ -81,7 +81,7 @@ public class UserTokenController {
     }
 
     @PostMapping("/toggle/{tokenId}")
-    public ModelAndView toggleToken(@PathVariable("tokenId") UUID tokenId, RedirectAttributes redirectAttributes) {
+    public ModelAndView toggleToken(@PathVariable("tokenId") final UUID tokenId, final RedirectAttributes redirectAttributes) {
         ServiceResult result = userTokenService.toggleToken(tokenId);
         redirectAttributes.addFlashAttribute(VotingController.FLASH_MESSAGE, result.getMessageKey());
 
@@ -89,7 +89,7 @@ public class UserTokenController {
     }
 
     @PostMapping("/delete/{tokenId}")
-    public ModelAndView deleteToken(@PathVariable("tokenId") UUID tokenId, RedirectAttributes redirectAttributes) {
+    public ModelAndView deleteToken(@PathVariable("tokenId") final UUID tokenId, final RedirectAttributes redirectAttributes) {
         ServiceResult result = userTokenService.deleteToken(tokenId);
         redirectAttributes.addFlashAttribute(VotingController.FLASH_MESSAGE, result.getMessageKey());
 
@@ -97,7 +97,7 @@ public class UserTokenController {
     }
 
     @GetMapping("/create")
-    public ModelAndView createTokens(RedirectAttributes redirectAttributes) {
+    public ModelAndView createTokens(final RedirectAttributes redirectAttributes) {
         ServiceResult result = userTokenService.createToken();
         redirectAttributes.addFlashAttribute(VotingController.FLASH_MESSAGE, result.getMessageKey());
 
@@ -105,7 +105,7 @@ public class UserTokenController {
     }
 
     @PostMapping("/redeem/{tokenId}")
-    public ModelAndView redeemToken(@PathVariable("tokenId") UUID tokenId, RedirectAttributes redirectAttributes) {
+    public ModelAndView redeemToken(@PathVariable("tokenId") final UUID tokenId, final RedirectAttributes redirectAttributes) {
         ServiceResult result = userTokenService.redeemToken(tokenId, System.currentTimeMillis());
         redirectAttributes.addFlashAttribute(VotingController.FLASH_MESSAGE, result.getMessageKey());
 

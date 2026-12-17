@@ -17,28 +17,28 @@ class TenantStatisticsService {
     private final UserRepository userRepository;
 
     @Autowired
-    TenantStatisticsService(UserTokenRepository userTokenRepository, UserRepository userRepository) {
+    TenantStatisticsService(final UserTokenRepository userTokenRepository, final UserRepository userRepository) {
         this.userTokenRepository = userTokenRepository;
         this.userRepository = userRepository;
     }
 
-    long getUserTokenCount(Tenant t) {
+    long getUserTokenCount(final Tenant t) {
         return userTokenRepository.countAllByOrganisation(t);
     }
 
-    long getActiveUserCount(Tenant t) {
+    long getActiveUserCount(final Tenant t) {
         return userRepository.countAllByOrganisation(t);
     }
 
-    long getAvailableUserTokenCount(Tenant t) {
+    long getAvailableUserTokenCount(final Tenant t) {
         return userTokenRepository.countByRedeemedAtIsNullAndOrganisation(t);
     }
 
-    long getDisabledUserTokenCount(Tenant t) {
+    long getDisabledUserTokenCount(final Tenant t) {
         return userTokenRepository.countByEnabledIsFalseAndOrganisation(t);
     }
 
-    long getAlreadyRedeemedUserTokenCount(Tenant t) {
+    long getAlreadyRedeemedUserTokenCount(final Tenant t) {
         return userTokenRepository.countByRedeemedAtIsNotNullAndOrganisation(t);
     }
 }

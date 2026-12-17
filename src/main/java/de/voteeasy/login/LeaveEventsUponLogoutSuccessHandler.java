@@ -25,14 +25,14 @@ public class LeaveEventsUponLogoutSuccessHandler extends SimpleUrlLogoutSuccessH
     private final UserRepository userRepository;
 
     @Autowired
-    public LeaveEventsUponLogoutSuccessHandler(ParticipationService participationService, UserRepository userRepository) {
+    public LeaveEventsUponLogoutSuccessHandler(final ParticipationService participationService, final UserRepository userRepository) {
         this.participationService = participationService;
         this.userRepository = userRepository;
     }
 
     @Override
-    public void onLogoutSuccess(HttpServletRequest request,
-                                HttpServletResponse response, Authentication authentication)
+    public void onLogoutSuccess(final HttpServletRequest request,
+                                final HttpServletResponse response, final Authentication authentication)
             throws IOException, ServletException {
 
         if (authentication != null && authentication.getPrincipal() instanceof ApplicationUser userDetails) {

@@ -60,12 +60,12 @@ public class Gathering implements Serializable, Comparable<Gathering> {
     public Gathering() {
     }
 
-    public Gathering(String name, Tenant organisation) {
+    public Gathering(final String name, final Tenant organisation) {
         this.name = name;
         this.organisation = organisation;
     }
 
-    public Gathering(String name, Tenant organisation, User startedBy) {
+    public Gathering(final String name, final Tenant organisation, final User startedBy) {
         this.name = name;
         this.organisation = organisation;
         this.startedBy = startedBy;
@@ -83,7 +83,7 @@ public class Gathering implements Serializable, Comparable<Gathering> {
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Gathering gathering = (Gathering) o;
@@ -96,7 +96,7 @@ public class Gathering implements Serializable, Comparable<Gathering> {
     }
 
     @Override
-    public int compareTo(Gathering o) {
+    public int compareTo(final Gathering o) {
         return Comparator.comparing(Gathering::getName, Comparator.naturalOrder()).thenComparing(Gathering::getStartedAt).compare(this, o);
     }
 }

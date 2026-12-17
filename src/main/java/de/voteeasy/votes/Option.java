@@ -42,17 +42,17 @@ public class Option implements Serializable, Comparable<Option> {
 
     }
 
-    public Option(@NotEmpty(message = "{NotEmpty.option.name}") String name) {
+    public Option(@NotEmpty(message = "{NotEmpty.option.name}") final String name) {
         this.name = name;
     }
 
-    public Option(@NotEmpty(message = "{NotEmpty.option.name}") String name, VoteProposal voteProposal) {
+    public Option(@NotEmpty(message = "{NotEmpty.option.name}") final String name, final VoteProposal voteProposal) {
         this.name = name;
         this.voteProposal = voteProposal;
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Option option = (Option) o;
@@ -73,7 +73,7 @@ public class Option implements Serializable, Comparable<Option> {
     }
 
     @Override
-    public int compareTo(Option o) {
+    public int compareTo(final Option o) {
         return Comparator.comparing(Option::getName, Comparator.naturalOrder()).compare(this, o);
     }
 }

@@ -40,12 +40,12 @@ public class Tenant implements Serializable, Comparable<Tenant> {
 
     }
 
-    public Tenant(String name) {
+    public Tenant(final String name) {
         this.name = name;
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Tenant tenant = (Tenant) o;
@@ -69,7 +69,7 @@ public class Tenant implements Serializable, Comparable<Tenant> {
     }
 
     @Override
-    public int compareTo(Tenant o) {
+    public int compareTo(final Tenant o) {
         return Comparator.comparing(Tenant::getName).thenComparing(Tenant::getCreatedAt).thenComparing(Tenant::isEnabled).compare(this, o);
     }
 }

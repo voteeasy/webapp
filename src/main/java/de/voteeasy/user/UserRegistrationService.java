@@ -33,13 +33,13 @@ public class UserRegistrationService {
     private final RoleRepository roleRepository;
 
     @Autowired
-    public UserRegistrationService(UserRepository userRepository, UserTokenRepository userTokenRepository, RoleRepository roleRepository) {
+    public UserRegistrationService(final UserRepository userRepository, final UserTokenRepository userTokenRepository, final RoleRepository roleRepository) {
         this.userRepository = userRepository;
         this.userTokenRepository = userTokenRepository;
         this.roleRepository = roleRepository;
     }
 
-    private static String trimNullSafe(String input) {
+    private static String trimNullSafe(final String input) {
         if (input != null) {
             return input.trim();
         }
@@ -51,7 +51,7 @@ public class UserRegistrationService {
         return roleRepository.findByName(RoleService.ROLE_PREFIX + "USER").get();
     }
 
-    public ServiceResult createUserFromToken(@Valid @NotNull RegisterByUserTokenForm form, @NotNull Tenant tenant) {
+    public ServiceResult createUserFromToken(@Valid @NotNull final RegisterByUserTokenForm form, @NotNull final Tenant tenant) {
         String userName = trimNullSafe(form.getToken());
         if (StringUtils.isEmpty(userName)) {
             return ERROR;
@@ -83,7 +83,7 @@ public class UserRegistrationService {
         return result;
     }
 
-    private Optional<UserToken> redeemToken(String token) {
+    private Optional<UserToken> redeemToken(final String token) {
         // 4.set token to redeemed and save
         Optional<UserToken> t = userTokenRepository.findByTokenIgnoreCase(token);
         if (t.isEmpty() || !t.get().isEnabled() || t.get().getRedeemedAt() != null) {
@@ -96,7 +96,7 @@ public class UserRegistrationService {
         return Optional.of(userTokenRepository.save(tokenDatabase));
     }
 
-    private User createUserInDatabase(String password, String userName, Tenant tenant) {
+    private User createUserInDatabase(final String password, final String userName, final Tenant tenant) {
         // 3.create user with username == token/uppercased and fullName n/a in token's tenant
         User userByToken = User.builder()
                 .userName(userName.toUpperCase())
@@ -108,7 +108,7 @@ public class UserRegistrationService {
         return userRepository.save(userByToken);
     }
 
-    private boolean isUserNameUsedAlready(String userName) {
+    private boolean isUserNameUsedAlready(final String userName) {
         return userRepository.findByUserNameIgnoreCase(userName).isPresent();
     }
 

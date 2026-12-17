@@ -32,34 +32,34 @@ public class SettingController {
     private final SettingService settingService;
 
     @Autowired
-    public SettingController(ApplicationUserService applicationUserService, SettingService settingService) {
+    public SettingController(final ApplicationUserService applicationUserService, final SettingService settingService) {
         this.applicationUserService = applicationUserService;
         this.settingService = settingService;
     }
 
     @GetMapping("/")
-    public ModelAndView showMyProperties(Model model) {
+    public ModelAndView showMyProperties(final Model model) {
         model.addAttribute("properties", settingService.getMySettings());
         return new ModelAndView("tsettings/properties/myproperties.html");
     }
 
     @PreAuthorize("hasRole('ROLE_TENANT_ADMIN')")
     @GetMapping("/{tenantId}")
-    public ModelAndView showPropertiesByTenantId(@PathVariable("tenantId") UUID id, Model model) {
+    public ModelAndView showPropertiesByTenantId(@PathVariable("tenantId") final UUID id, final Model model) {
         model.addAttribute("properties", settingService.getSettings(id));
         return new ModelAndView("tsettings/properties/properties.html");
     }
 
     @PreAuthorize("hasRole('ROLE_TENANT_ADMIN')")
     @GetMapping("/keys")
-    public ModelAndView showAvailableKeys(Model model) {
+    public ModelAndView showAvailableKeys(final Model model) {
         model.addAttribute("keys", settingService.getAllKeys(SettingScope.TENANT));
         return new ModelAndView("tsettings/properties/keys.html");
     }
 
     @PreAuthorize("hasRole('ROLE_TENANT_ADMIN')")
     @GetMapping("/add/{tenantId}")
-    public ModelAndView showAddSettingForm(Model model, @PathVariable("tenantId") UUID id) {
+    public ModelAndView showAddSettingForm(final Model model, @PathVariable("tenantId") final UUID id) {
         final Optional<User> user = applicationUserService.currentlyLoggedInUserHasAtLeastOneOfRoles("TENANT_ADMIN");
         final Optional<Tenant> tenant = settingService.getTenantDetails(id);
         if (user.isEmpty() || tenant.isEmpty()) {
@@ -74,7 +74,7 @@ public class SettingController {
 
     @PreAuthorize("hasRole('ROLE_TENANT_ADMIN')")
     @PostMapping("/add/{targetTenantId}")
-    public ModelAndView submitAddSettingForm(final Model model, @PathVariable("targetTenantId") final UUID id, @Valid @ModelAttribute("setting") final SettingPropertyForm form, final BindingResult result, RedirectAttributes redirectAttributes) {
+    public ModelAndView submitAddSettingForm(final Model model, @PathVariable("targetTenantId") final UUID id, @Valid @ModelAttribute("setting") final SettingPropertyForm form, final BindingResult result, final RedirectAttributes redirectAttributes) {
         final Optional<Tenant> tenant = settingService.getTenantDetails(id);
         if (result.hasErrors() || tenant.isEmpty()) {
             return new ModelAndView("tsettings/properties/property-add.html");
@@ -88,7 +88,7 @@ public class SettingController {
 
     @PreAuthorize("hasRole('ROLE_TENANT_ADMIN')")
     @PostMapping("/delete/{tenantId}/{settingId}")
-    public ModelAndView deleteSetting(@PathVariable("tenantId") UUID tenantId, @PathVariable("settingId") UUID id, RedirectAttributes redirectAttributes) {
+    public ModelAndView deleteSetting(@PathVariable("tenantId") final UUID tenantId, @PathVariable("settingId") final UUID id, final RedirectAttributes redirectAttributes) {
         final ServiceResult serviceResult = settingService.deleteProperty(id);
         log.info("Deleting settings property for tenant {} was {}", tenantId, serviceResult.getStatus().name());
         redirectAttributes.addFlashAttribute(VotingController.FLASH_MESSAGE, serviceResult.getMessageKey());

@@ -48,7 +48,7 @@ public class Vote implements Serializable, Comparable<Vote> {
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Vote vote = (Vote) o;
@@ -70,7 +70,7 @@ public class Vote implements Serializable, Comparable<Vote> {
     }
 
     @Override
-    public int compareTo(Vote o) {
+    public int compareTo(final Vote o) {
         return Comparator.comparing(Vote::getCreatedAt).compare(this, o);
     }
 }

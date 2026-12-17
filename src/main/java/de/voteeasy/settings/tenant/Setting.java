@@ -68,7 +68,7 @@ public class Setting implements Serializable, Comparable<Setting> {
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Setting setting = (Setting) o;
@@ -96,7 +96,7 @@ public class Setting implements Serializable, Comparable<Setting> {
     }
 
     @Override
-    public int compareTo(Setting o) {
+    public int compareTo(final Setting o) {
         return Comparator.comparing(Setting::getType).thenComparing(Setting::getKey).thenComparing(Setting::getScope).compare(this, o);
     }
 }

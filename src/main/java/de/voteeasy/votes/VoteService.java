@@ -27,7 +27,7 @@ public class VoteService {
     private final OptionRepository optionRepository;
     private final ApplicationUserService applicationUserService;
 
-    public VoteService(VoteProposalRepository voteProposalRepository, VoteRepository voteRepository, OptionRepository optionRepository, ApplicationUserService applicationUserService) {
+    public VoteService(final VoteProposalRepository voteProposalRepository, final VoteRepository voteRepository, final OptionRepository optionRepository, final ApplicationUserService applicationUserService) {
         this.voteProposalRepository = voteProposalRepository;
         this.voteRepository = voteRepository;
         this.optionRepository = optionRepository;
@@ -35,7 +35,7 @@ public class VoteService {
     }
 
     @Transactional(readOnly = true)
-    public Optional<VoteProposal> getVoteProposalByIdWithTenantCheck(@NotNull UUID voteProposalId) {
+    public Optional<VoteProposal> getVoteProposalByIdWithTenantCheck(@NotNull final UUID voteProposalId) {
         Optional<User> currentUser = applicationUserService.currentlyLoggedInUser();
         if (currentUser.isEmpty()) {
             log.warn("Someone tried to retrieve VoteProposal with id {} without being logged in.", voteProposalId);
@@ -54,18 +54,18 @@ public class VoteService {
     }
 
     @Transactional
-    public void deleteProposalById(@NotNull UUID voteProposalId) {
+    public void deleteProposalById(@NotNull final UUID voteProposalId) {
         Optional<VoteProposal> proposal = getVoteProposalByIdWithTenantCheck(voteProposalId);
         proposal.ifPresent(this::removeProposal);
     }
 
     @PreAuthorize("hasRole('ROLE_TENANT_ADMIN')")
     @Transactional
-    public void deleteProposalByIdAsTenantAdmin(@NotNull UUID voteProposalId) {
+    public void deleteProposalByIdAsTenantAdmin(@NotNull final UUID voteProposalId) {
         voteProposalRepository.findById(voteProposalId).ifPresent(this::removeProposal);
     }
 
-    private void removeProposal(VoteProposal proposal) {
+    private void removeProposal(final VoteProposal proposal) {
         // Delete votes and their option links before cascading deletion to the proposal's options.
         log.info("Successfully removed {} votes of proposal with id {}", voteRepository.deleteAllByProposal(proposal), proposal.getId());
         voteRepository.flush();
@@ -74,7 +74,7 @@ public class VoteService {
     }
 
     @Transactional
-    public void startVoting(@NotNull UUID voteProposalId) {
+    public void startVoting(@NotNull final UUID voteProposalId) {
         Optional<VoteProposal> voteProposal = getVoteProposalByIdWithTenantCheck(voteProposalId);
         if (voteProposal.isPresent()) {
             VoteProposal proposal = voteProposal.get();
@@ -87,7 +87,7 @@ public class VoteService {
     }
 
     @Transactional
-    public void stopVoting(@NotNull UUID voteProposalId) {
+    public void stopVoting(@NotNull final UUID voteProposalId) {
         Optional<VoteProposal> voteProposal = getVoteProposalByIdWithTenantCheck(voteProposalId);
         if (voteProposal.isPresent()) {
             VoteProposal proposal = voteProposal.get();
@@ -100,7 +100,7 @@ public class VoteService {
     }
 
     @Transactional
-    public ServiceResult performVote(@Valid @NotNull VoteForm voteForm) {
+    public ServiceResult performVote(@Valid @NotNull final VoteForm voteForm) {
         Optional<VoteProposal> voteProposal = voteProposalRepository.findById(voteForm.getVoteProposalId());
 
         if (voteProposal.isEmpty()) {
@@ -158,7 +158,7 @@ public class VoteService {
 
     /** Checks the persisted proposal and organisation state, not the login-time session snapshot. */
     @Transactional(readOnly = true)
-    public Optional<String> getVotingRestriction(VoteProposal proposal) {
+    public Optional<String> getVotingRestriction(final VoteProposal proposal) {
         if (proposal.getStoppedAt() != null) {
             return Optional.of("error.closedAlready");
         }
@@ -176,13 +176,13 @@ public class VoteService {
     }
 
     @Transactional(readOnly = true)
-    public boolean isUserAllowedToVote(@NotNull UUID voteProposalId, @NotNull User u) {
+    public boolean isUserAllowedToVote(@NotNull final UUID voteProposalId, @NotNull final User u) {
         final Optional<VoteProposal> proposal = getVoteProposalByIdWithTenantCheck(voteProposalId);
         return proposal.filter(voteProposal -> voteRepository.findByVoterAndProposal(u, voteProposal).isEmpty()).isPresent();
     }
 
     @Transactional(readOnly = true)
-    public Optional<Vote> getVoteFromUser(@NotNull UUID proposalId) {
+    public Optional<Vote> getVoteFromUser(@NotNull final UUID proposalId) {
 
         Optional<User> applicationUser = applicationUserService.currentlyLoggedInUser();
         if (applicationUser.isPresent()) {
@@ -198,7 +198,7 @@ public class VoteService {
     }
 
     @Transactional
-    public ServiceResult deleteVote(@NotNull UUID voteId) {
+    public ServiceResult deleteVote(@NotNull final UUID voteId) {
         final Optional<Vote> vote = voteRepository.findById(voteId);
         if (vote.isEmpty()) {
             log.warn("Somebody tried to delete an unknown vote with id {}", voteId);
@@ -215,7 +215,7 @@ public class VoteService {
     }
 
     @Transactional(readOnly = true)
-    boolean canUserDeleteOwnVote(@NotNull Vote vote) {
+    boolean canUserDeleteOwnVote(@NotNull final Vote vote) {
         if (vote == null || vote.getProposal() == null || vote.getVoter() == null) {
             return false;
         }
@@ -223,7 +223,7 @@ public class VoteService {
         return vote.getProposal().getStoppedAt() == null && applicationUserService.currentlyLoggedInUser().equals(Optional.ofNullable(vote.getVoter()));
     }
 
-    public boolean shouldVotesBeShown(@NotNull Optional<VoteProposal> proposal) {
+    public boolean shouldVotesBeShown(@NotNull final Optional<VoteProposal> proposal) {
         if (proposal.isEmpty()) {
             return false;
         }

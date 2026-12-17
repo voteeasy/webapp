@@ -75,7 +75,7 @@ public class User implements Serializable, Comparable<User> {
 
     }
 
-    public User(UUID id, String userName, String fullName, String passwordHash, Long createdAt, boolean enabled, Collection<Role> roles, Tenant organisation) {
+    public User(final UUID id, final String userName, final String fullName, final String passwordHash, final Long createdAt, final boolean enabled, final Collection<Role> roles, final Tenant organisation) {
         this.id = id;
         this.userName = userName;
         this.fullName = fullName;
@@ -86,7 +86,7 @@ public class User implements Serializable, Comparable<User> {
         this.organisation = organisation;
     }
 
-    public User(String userName, String fullName, String passwordHash, Tenant organisation) {
+    public User(final String userName, final String fullName, final String passwordHash, final Tenant organisation) {
         this.userName = userName;
         this.fullName = fullName;
         this.passwordHash = passwordHash;
@@ -94,7 +94,7 @@ public class User implements Serializable, Comparable<User> {
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         User user = (User) o;
@@ -121,7 +121,7 @@ public class User implements Serializable, Comparable<User> {
     }
 
     @Override
-    public int compareTo(User o) {
+    public int compareTo(final User o) {
         return Comparator.comparing(User::getFullName).thenComparing(User::getUserName).thenComparing(User::getCreatedAt).compare(this, o);
     }
 }

@@ -73,7 +73,7 @@ public class VoteProposal implements Serializable, Comparable<VoteProposal> {
     public VoteProposal() {
     }
 
-    public VoteProposal(UUID id, String itemOfAgenda, String name, Long createdAt, Long startedAt, Long stoppedAt, Boolean isAnonymized, Boolean isAdminAllowedToVote, Set<Option> options, Gathering gathering) {
+    public VoteProposal(final UUID id, final String itemOfAgenda, final String name, final Long createdAt, final Long startedAt, final Long stoppedAt, final Boolean isAnonymized, final Boolean isAdminAllowedToVote, final Set<Option> options, final Gathering gathering) {
         this.id = id;
         this.name = name;
         this.createdAt = createdAt;
@@ -87,7 +87,7 @@ public class VoteProposal implements Serializable, Comparable<VoteProposal> {
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         VoteProposal that = (VoteProposal) o;
@@ -115,7 +115,7 @@ public class VoteProposal implements Serializable, Comparable<VoteProposal> {
     }
 
     @Override
-    public int compareTo(VoteProposal other) {
+    public int compareTo(final VoteProposal other) {
         if (getItemOfAgenda() == null || other == null || other.getItemOfAgenda() == null) {
             return Comparator.comparing(VoteProposal::getName, Comparator.naturalOrder()).thenComparing(VoteProposal::getCreatedAt).compare(this, other);
         }

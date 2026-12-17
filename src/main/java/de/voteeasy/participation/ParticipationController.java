@@ -26,7 +26,7 @@ public class ParticipationController {
     private final GatheringService gatheringService;
 
     @Autowired
-    public ParticipationController(ParticipationService participationService, GatheringService gatheringService) {
+    public ParticipationController(final ParticipationService participationService, final GatheringService gatheringService) {
         this.participationService = participationService;
         this.gatheringService = gatheringService;
     }
@@ -40,7 +40,7 @@ public class ParticipationController {
     }
 
     @PostMapping("/participate/{gatheringId}")
-    public RedirectView takePart(@PathVariable("gatheringId") UUID gatheringId, RedirectAttributes redirectAttributes) {
+    public RedirectView takePart(@PathVariable("gatheringId") final UUID gatheringId, final RedirectAttributes redirectAttributes) {
         ServiceResult result = participationService.participateIn(gatheringService.getWithTenantCheck(gatheringId));
         redirectAttributes.addFlashAttribute(VotingController.FLASH_MESSAGE, result.getMessageKey());
         if (HttpStatus.OK.equals(result.getStatus())) {
@@ -51,7 +51,7 @@ public class ParticipationController {
     }
 
     @PostMapping("/leave/{gatheringId}")
-    public RedirectView leave(@PathVariable("gatheringId") UUID gatheringId, RedirectAttributes redirectAttributes) {
+    public RedirectView leave(@PathVariable("gatheringId") final UUID gatheringId, final RedirectAttributes redirectAttributes) {
         ServiceResult result = participationService.leave();
         redirectAttributes.addFlashAttribute(VotingController.FLASH_MESSAGE, result.getMessageKey());
         if (HttpStatus.OK.equals(result.getStatus())) {

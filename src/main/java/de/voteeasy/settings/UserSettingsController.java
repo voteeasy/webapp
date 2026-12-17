@@ -30,13 +30,13 @@ public class UserSettingsController {
     private final UserService userService;
 
     @Autowired
-    public UserSettingsController(ApplicationUserService applicationUserService, UserService userService) {
+    public UserSettingsController(final ApplicationUserService applicationUserService, final UserService userService) {
         this.applicationUserService = applicationUserService;
         this.userService = userService;
     }
 
     @GetMapping("/changeName")
-    public ModelAndView showChangeNameForm(Model model) {
+    public ModelAndView showChangeNameForm(final Model model) {
         final Optional<User> user = applicationUserService.currentlyLoggedInUser();
         if (user.isEmpty()) {
             log.error("SPOOFING ATTEMPT: Unable to edit user without a given user.");
@@ -51,7 +51,7 @@ public class UserSettingsController {
     }
 
     @PostMapping("/changeName")
-    public ModelAndView changeName(@Valid @ModelAttribute("account") final ChangeNameForm form, final BindingResult result, RedirectAttributes redirectAttributes) {
+    public ModelAndView changeName(@Valid @ModelAttribute("account") final ChangeNameForm form, final BindingResult result, final RedirectAttributes redirectAttributes) {
         if (result.hasErrors()) {
             return new ModelAndView("settings/changeName");
         } else {
@@ -63,7 +63,7 @@ public class UserSettingsController {
     }
 
     @GetMapping("/changePassword")
-    public ModelAndView changePassword(Model model) {
+    public ModelAndView changePassword(final Model model) {
         final Optional<User> user = applicationUserService.currentlyLoggedInUser();
         if (user.isEmpty()) {
             log.error("SPOOFING ATTEMPT: Unable to change password without a given user.");
@@ -78,7 +78,7 @@ public class UserSettingsController {
     }
 
     @PostMapping("/changePassword")
-    public ModelAndView changePassword(@Valid @ModelAttribute("account") final ChangePasswordForm form, BindingResult result, RedirectAttributes redirectAttributes) {
+    public ModelAndView changePassword(@Valid @ModelAttribute("account") final ChangePasswordForm form, final BindingResult result, final RedirectAttributes redirectAttributes) {
         if (result.hasErrors()) {
             return new ModelAndView("settings/changePassword");
         } else {

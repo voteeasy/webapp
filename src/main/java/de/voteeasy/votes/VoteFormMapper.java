@@ -7,7 +7,7 @@ import java.util.TreeSet;
 
 public class VoteFormMapper {
 
-    static Set<String> extractAvailableOptions(@NotNull Set<Option> options) {
+    static Set<String> extractAvailableOptions(@NotNull final Set<Option> options) {
         if (options == null) {
             return Collections.emptySet();
         }

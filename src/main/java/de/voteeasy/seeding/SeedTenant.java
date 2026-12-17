@@ -13,7 +13,7 @@ public enum SeedTenant {
     private final boolean enabled;
     private final boolean isSuperAdmin;
 
-    SeedTenant(String tenantName, boolean enabled, boolean isSuperAdmin) {
+    SeedTenant(final String tenantName, final boolean enabled, final boolean isSuperAdmin) {
         this.tenantName = tenantName;
         this.enabled = enabled;
         this.isSuperAdmin = isSuperAdmin;

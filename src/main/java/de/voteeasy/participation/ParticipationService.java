@@ -22,7 +22,7 @@ public class ParticipationService {
     private final ParticipationRepository participationRepository;
 
     @Autowired
-    public ParticipationService(ApplicationUserService applicationUserService, ParticipationRepository participationRepository) {
+    public ParticipationService(final ApplicationUserService applicationUserService, final ParticipationRepository participationRepository) {
         this.applicationUserService = applicationUserService;
         this.participationRepository = participationRepository;
     }
@@ -60,7 +60,7 @@ public class ParticipationService {
         return Optional.empty();
     }
 
-    ServiceResult participateIn(Optional<Gathering> gathering) {
+    ServiceResult participateIn(final Optional<Gathering> gathering) {
         if (gathering.isEmpty()) {
             return ServiceResult.builder().status(HttpStatus.NOT_FOUND).messageKey("participation.notWorking").build();
         }
@@ -82,18 +82,18 @@ public class ParticipationService {
         return leave(userFromDatabase.get());
     }
 
-    public ServiceResult leave(User user) {
+    public ServiceResult leave(final User user) {
         finishActiveParticipation(user);
         log.debug("User {} left a meeting.", user);
         return ServiceResult.builder().status(HttpStatus.OK).messageKey("participation.leave.success").build();
     }
 
-    private ServiceResult createNewParticipation(Gathering gathering, User user) {
+    private ServiceResult createNewParticipation(final Gathering gathering, final User user) {
         participationRepository.save(new Participation(user, gathering));
         return ServiceResult.builder().status(HttpStatus.OK).messageKey("participation.success").build();
     }
 
-    private void finishActiveParticipation(User user) {
+    private void finishActiveParticipation(final User user) {
         final Set<Participation> openParticipations = participationRepository.findByOwnerAndStoppedAtIsNull(user);
         if (openParticipations.isEmpty()) {
             log.debug("User does not take part in any meetings yet.");
@@ -107,7 +107,7 @@ public class ParticipationService {
     }
 
     @Transactional
-    public void deleteFor(@NotNull Gathering g) {
+    public void deleteFor(@NotNull final Gathering g) {
         log.info("Removing {} participation entries for gathering with id {}", participationRepository.deleteAllByEvent(g), g.getId());
     }
 

@@ -17,14 +17,14 @@ public class UserAndParticipationControllerAdvice {
     private final HttpServletRequest servletRequest;
 
     @Autowired
-    public UserAndParticipationControllerAdvice(ApplicationUserService applicationUserService, ParticipationService participationService, HttpServletRequest servletRequest) {
+    public UserAndParticipationControllerAdvice(final ApplicationUserService applicationUserService, final ParticipationService participationService, final HttpServletRequest servletRequest) {
         this.applicationUserService = applicationUserService;
         this.participationService = participationService;
         this.servletRequest = servletRequest;
     }
 
     @ModelAttribute
-    public void handleRequest(Model model) {
+    public void handleRequest(final Model model) {
         participationService.getCurrentParticipation().ifPresent(participation -> model.addAttribute("participation", participation));
         applicationUserService.currentlyLoggedInUser().ifPresent(user -> model.addAttribute("user", user));
         if (servletRequest != null) {

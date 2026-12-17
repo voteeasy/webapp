@@ -23,18 +23,18 @@ public class QrCodeController {
     private final QrCodeService qrCodeService;
 
     @Autowired
-    public QrCodeController(QrCodeService qrCodeService) {
+    public QrCodeController(final QrCodeService qrCodeService) {
         this.qrCodeService = qrCodeService;
     }
 
     // Query parameters keep slashes and other reserved characters out of path segments.
     @GetMapping
-    public ResponseEntity<byte[]> generateQrCode(HttpServletRequest request,
-                                               @RequestParam String tenant,
-                                               @RequestParam String user,
-                                               @RequestParam String password,
-                                               @RequestParam Optional<String> ink,
-                                               @RequestParam Optional<String> paper) {
+    public ResponseEntity<byte[]> generateQrCode(final HttpServletRequest request,
+                                               @RequestParam final String tenant,
+                                               @RequestParam final String user,
+                                               @RequestParam final String password,
+                                               @RequestParam final Optional<String> ink,
+                                               @RequestParam final Optional<String> paper) {
         return generateQrCodeWithExternalParameters(request, tenant, user, password, ink, paper);
     }
 
@@ -44,7 +44,7 @@ public class QrCodeController {
             "/{tenant}/{user}/{password}",
             // with custom colors
             "/{tenant}/{user}/{password}/{ink}/{paper}"})
-    public ResponseEntity<byte[]> generateQrCodeWithExternalParameters(HttpServletRequest request, @PathVariable String tenant, @PathVariable String user, @PathVariable String password, @PathVariable Optional<String> ink, @PathVariable Optional<String> paper) {
+    public ResponseEntity<byte[]> generateQrCodeWithExternalParameters(final HttpServletRequest request, @PathVariable final String tenant, @PathVariable final String user, @PathVariable final String password, @PathVariable final Optional<String> ink, @PathVariable final Optional<String> paper) {
         return ResponseEntity.ok().contentType(MediaType.IMAGE_PNG).body( //
                 this.qrCodeService.renderQrCode(request, //
                         new QrCodeService.QrCodeParameter(tenant, user, password, ink, paper)));

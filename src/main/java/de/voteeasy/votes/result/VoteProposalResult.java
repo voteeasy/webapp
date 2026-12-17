@@ -32,7 +32,7 @@ public class VoteProposalResult implements Comparable<VoteProposalResult> {
     }
 
     @Override
-    public int compareTo(VoteProposalResult other) {
+    public int compareTo(final VoteProposalResult other) {
         if (itemOfAgenda == null || itemOfAgenda.isEmpty()) {
             return Comparator.comparing(VoteProposalResult::getStoppedAt).thenComparing(VoteProposalResult::getName).compare(this, other);
         }

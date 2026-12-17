@@ -34,14 +34,14 @@ public class VoteResultService {
 
 
     @Autowired
-    public VoteResultService(VoteRepository voteRepository, VoteProposalRepository voteProposalRepository, GatheringService gatheringService, ApplicationUserService applicationUserService) {
+    public VoteResultService(final VoteRepository voteRepository, final VoteProposalRepository voteProposalRepository, final GatheringService gatheringService, final ApplicationUserService applicationUserService) {
         this.voteRepository = voteRepository;
         this.voteProposalRepository = voteProposalRepository;
         this.gatheringService = gatheringService;
         this.applicationUserService = applicationUserService;
     }
 
-    public Optional<VoteResultView> aggregateResult(@NonNull UUID gatheringId) {
+    public Optional<VoteResultView> aggregateResult(@NonNull final UUID gatheringId) {
         final Optional<User> user = applicationUserService.currentlyLoggedInUser();
         if (user.isEmpty()) {
             return Optional.empty();
@@ -71,7 +71,7 @@ public class VoteResultService {
         return Optional.of(resultBuilder.build());
     }
 
-    private Map<String, AtomicLong> aggregateOptions(@NonNull VoteProposal voteProposal) {
+    private Map<String, AtomicLong> aggregateOptions(@NonNull final VoteProposal voteProposal) {
         if (voteProposal.getOptions().isEmpty()) {
             return Collections.emptyMap();
         }

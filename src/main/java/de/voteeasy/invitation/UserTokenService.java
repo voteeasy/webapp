@@ -38,7 +38,7 @@ public class UserTokenService {
     private final TenantService tenantService;
 
     @Autowired
-    public UserTokenService(UserTokenRepository userTokenRepository, ApplicationUserService applicationUserService, ReadSettingService readSettingService, TenantService tenantService) {
+    public UserTokenService(final UserTokenRepository userTokenRepository, final ApplicationUserService applicationUserService, final ReadSettingService readSettingService, final TenantService tenantService) {
         this.userTokenRepository = userTokenRepository;
         this.applicationUserService = applicationUserService;
         this.readSettingService = readSettingService;
@@ -61,7 +61,7 @@ public class UserTokenService {
         return userTokenRepository.findAllByEnabledIsTrueAndRedeemedAtIsNullAndOrganisation(user.get().getOrganisation());
     }
 
-    public Set<UserToken> getToken(Tenant tenant) {
+    public Set<UserToken> getToken(final Tenant tenant) {
         if (tenant == null) {
             return Collections.emptySet();
         }
@@ -91,7 +91,7 @@ public class UserTokenService {
         return ServiceResult.builder().status(HttpStatus.OK).messageKey("token.generated").build();
     }
 
-    private void generateToken(@NotNull Tenant tenant) {
+    private void generateToken(@NotNull final Tenant tenant) {
         // generate a new token until no errors happen
         while (true) {
             try {
@@ -101,13 +101,13 @@ public class UserTokenService {
                         .build();
                 userTokenRepository.save(token);
                 return;
-            } catch (Exception e) {
+            } catch (final Exception e) {
                 log.info("Generating a new token as an exception happened, probably unique constraint violation.", e);
             }
         }
     }
 
-    public ServiceResult toggleToken(UUID tokenId) {
+    public ServiceResult toggleToken(final UUID tokenId) {
         Optional<User> user = applicationUserService.currentlyLoggedInUser();
         if (user.isEmpty() || tokenId == null) {
             return ServiceResult.builder().status(HttpStatus.NOT_FOUND).messageKey("error.unknownId").build();
@@ -125,7 +125,7 @@ public class UserTokenService {
         return ServiceResult.builder().status(HttpStatus.OK).messageKey("token.toggled").build();
     }
 
-    public ServiceResult deleteToken(UUID tokenId) {
+    public ServiceResult deleteToken(final UUID tokenId) {
         Optional<User> user = applicationUserService.currentlyLoggedInUser();
         if (user.isEmpty() || tokenId == null) {
             return ServiceResult.builder().status(HttpStatus.NOT_FOUND).messageKey("error.unknownId").build();
@@ -140,7 +140,7 @@ public class UserTokenService {
         return ServiceResult.builder().status(HttpStatus.OK).messageKey("token.deleted").build();
     }
 
-    public ServiceResult redeemToken(UUID tokenId, Long timestamp) {
+    public ServiceResult redeemToken(final UUID tokenId, final Long timestamp) {
         Optional<User> user = applicationUserService.currentlyLoggedInUser();
         if (user.isEmpty() || tokenId == null) {
             return ServiceResult.builder().status(HttpStatus.NOT_FOUND).messageKey("error.unknownId").build();

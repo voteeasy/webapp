@@ -61,7 +61,7 @@ public class SelfServiceRegistrationService {
     private final TenantRepository tenantRepository;
 
     @Autowired
-    SelfServiceRegistrationService(RoleRepository roleRepository, UserRepository userRepository, TenantRepository tenantRepository) {
+    SelfServiceRegistrationService(final RoleRepository roleRepository, final UserRepository userRepository, final TenantRepository tenantRepository) {
         this.roleRepository = roleRepository;
         this.userRepository = userRepository;
         this.tenantRepository = tenantRepository;
@@ -73,11 +73,11 @@ public class SelfServiceRegistrationService {
      * @param captcha selected captcha value.
      * @return {@code true} if the chosen captcha value is wrong, {@code false} otherwise.
      */
-    boolean isCaptchaWrong(String captcha) {
+    boolean isCaptchaWrong(final String captcha) {
         return !"star".equals(captcha);
     }
 
-    public ServiceResult createOrganisation(@Valid SelfServiceRegistrationForm form) {
+    public ServiceResult createOrganisation(@Valid final SelfServiceRegistrationForm form) {
         Set<Tenant> tenants = tenantRepository.findByNameIgnoreCase(form.getTenantname());
         if (tenants.isEmpty()) {
             log.info("Creating new organisation {} via self service registration.", form.getTenantname());
@@ -88,7 +88,7 @@ public class SelfServiceRegistrationService {
         return ServiceResult.builder().status(HttpStatus.FORBIDDEN).messageKey("error.tenants.doublenames").build();
     }
 
-    private ServiceResult createTenantWithAccounts(@Valid SelfServiceRegistrationForm form) {
+    private ServiceResult createTenantWithAccounts(@Valid final SelfServiceRegistrationForm form) {
         try {
             String initialPassword = CredentialsGenerator.generateSecureRandomString();
             String initialAdminPassword = CredentialsGenerator.generateSecureRandomString();
@@ -103,7 +103,7 @@ public class SelfServiceRegistrationService {
             payload.put(INITIAL_ADMIN_PASSWORD, initialAdminPassword);
             payload.put(CREATION_TIMESTAMP, formatTimestamp(newTenant.getCreatedAt()));
             return ServiceResult.builder().status(HttpStatus.OK).payload(payload).build();
-        } catch (IllegalArgumentException iae) {
+        } catch (final IllegalArgumentException iae) {
             log.info("Unable to create new tenant {}", form.getTenantname(), iae);
             return ServiceResult.builder().status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
@@ -125,7 +125,7 @@ public class SelfServiceRegistrationService {
      * @param input given user input.
      * @return trimmed and cleaned up user input.
      */
-    private String escapeHtml(String input) {
+    private String escapeHtml(final String input) {
         if (input != null) {
             return StringUtils.trim(Jsoup.clean(input, Safelist.none()));  // Clean and escape HTML tags
         }
@@ -138,23 +138,23 @@ public class SelfServiceRegistrationService {
      * @param timestamp timestamp.
      * @return formatted timestamp.
      */
-    String formatTimestamp(Long timestamp) {
+    String formatTimestamp(final Long timestamp) {
         DateTimeFormatter europeanDateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         return europeanDateFormatter.format(LocalDateTime.ofInstant(Instant.ofEpochMilli(timestamp), ZoneId.of("UTC")));
     }
 
-    private Optional<Role> get(String roleName) {
+    private Optional<Role> get(final String roleName) {
         return roleRepository.findByName(RoleService.ROLE_PREFIX + roleName);
     }
 
-    private Tenant createTenant(String tenantName) {
+    private Tenant createTenant(final String tenantName) {
         Tenant t = tenantRepository.save(new Tenant(tenantName));
         log.debug("Tenant {} has been created. CreationDate = {}", tenantName, t.getCreatedAt());
         return t;
     }
 
     @SuppressWarnings("OptionalGetWithoutIsPresent")
-    private void bootstrapUserRelatedData(Tenant tenant, String initialPassword, String initialAdminPassword) {
+    private void bootstrapUserRelatedData(final Tenant tenant, final String initialPassword, final String initialAdminPassword) {
         String tenantName = tenant.getName();
         // in case any of the roles do not exist the installation is faulty and we want this exception to happen
         Role user = get("USER").get();

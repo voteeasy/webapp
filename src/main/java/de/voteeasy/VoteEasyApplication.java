@@ -12,7 +12,7 @@ import java.util.stream.Stream;
 @Slf4j
 public class VoteEasyApplication {
 
-    public static void main(String[] args) {
+    public static void main(final String[] args) {
         ApplicationContext applicationContext = SpringApplication.run(VoteEasyApplication.class, args);
 
         log.info("Started application with {} beans", applicationContext.getBeanDefinitionCount());

@@ -33,7 +33,7 @@ public class GatheringService {
     private final ParticipationService participationService;
 
     @Autowired
-    public GatheringService(GatheringRepository gatheringRepository, VoteService voteService, ApplicationUserService applicationUserService, ParticipationService participationService) {
+    public GatheringService(final GatheringRepository gatheringRepository, final VoteService voteService, final ApplicationUserService applicationUserService, final ParticipationService participationService) {
         this.gatheringRepository = gatheringRepository;
         this.voteService = voteService;
         this.applicationUserService = applicationUserService;
@@ -41,7 +41,7 @@ public class GatheringService {
     }
 
     @Transactional
-    public Gathering saveWithTenantAndUser(@Valid @NotNull Gathering gathering) {
+    public Gathering saveWithTenantAndUser(@Valid @NotNull final Gathering gathering) {
         Optional<User> currentUser = applicationUserService.currentlyLoggedInUser();
         if (currentUser.isPresent()) {
             User u = currentUser.get();
@@ -54,7 +54,7 @@ public class GatheringService {
 
     @PreAuthorize("hasRole('ROLE_TENANT_ADMIN')")
     @Transactional
-    public Gathering saveAsGiven(@Valid @NotNull Gathering g) {
+    public Gathering saveAsGiven(@Valid @NotNull final Gathering g) {
         return gatheringRepository.save(g);
     }
 
@@ -69,7 +69,7 @@ public class GatheringService {
     }
 
     @Transactional(readOnly = true)
-    public Optional<Gathering> getWithTenantCheck(UUID id) {
+    public Optional<Gathering> getWithTenantCheck(final UUID id) {
         Optional<User> currentUser = applicationUserService.currentlyLoggedInUser();
         if (currentUser.isEmpty()) {
             log.warn("Someone tried to retrieve data with gatheringId {} without being logged in.", id);
@@ -87,7 +87,7 @@ public class GatheringService {
 
     @PreAuthorize("hasRole('ROLE_TENANT_ADMIN')")
     @Transactional
-    public void deleteCascadinglyWithoutTenantCheck(@NotNull Tenant tenant) {
+    public void deleteCascadinglyWithoutTenantCheck(@NotNull final Tenant tenant) {
         Set<Gathering> gatherings = gatheringRepository.findByOrganisation(tenant);
         if (!gatherings.isEmpty() && AuthorityUtils.authorityListToSet(SecurityContextHolder.getContext().getAuthentication().getAuthorities()).contains("ROLE_TENANT_ADMIN")) {
             log.info("Removing {} gatherings", gatherings.size());
@@ -102,7 +102,7 @@ public class GatheringService {
      * <li>VoteProposal
      * <li>Gathering
      */
-    private void removeGathering(@NotNull Gathering g, Consumer<UUID> deleteProposal) {
+    private void removeGathering(@NotNull final Gathering g, final Consumer<UUID> deleteProposal) {
         log.warn("Will remove gathering {}", g.getId());
         // remove all participations
         participationService.deleteFor(g);
@@ -116,7 +116,7 @@ public class GatheringService {
     }
 
     @Transactional
-    public void deleteCascadinglyWithoutTenantCheck(@NotNull UUID gatheringId) {
+    public void deleteCascadinglyWithoutTenantCheck(@NotNull final UUID gatheringId) {
         Optional<Gathering> g = getWithTenantCheck(gatheringId);
         if (g.isPresent() && AuthorityUtils.authorityListToSet(SecurityContextHolder.getContext().getAuthentication().getAuthorities()).contains("ROLE_ADMIN")) {
             removeGathering(g.get(), voteService::deleteProposalById);

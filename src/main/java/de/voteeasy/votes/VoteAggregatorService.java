@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class VoteAggregatorService {
-    public List<Object> getAsChart(Set<Vote> votes) {
+    public List<Object> getAsChart(final Set<Vote> votes) {
         if (votes == null || votes.isEmpty()) {
             return Collections.emptyList();
         }

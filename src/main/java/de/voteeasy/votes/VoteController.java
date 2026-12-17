@@ -32,7 +32,7 @@ public class VoteController {
     private final ApplicationUserService applicationUserService;
 
     @Autowired
-    public VoteController(VoteRepository voteRepository, VoteService voteService, VoteAggregatorService voteAggregatorService, ApplicationUserService applicationUserService) {
+    public VoteController(final VoteRepository voteRepository, final VoteService voteService, final VoteAggregatorService voteAggregatorService, final ApplicationUserService applicationUserService) {
         this.voteRepository = voteRepository;
         this.voteService = voteService;
         this.voteAggregatorService = voteAggregatorService;
@@ -55,7 +55,7 @@ public class VoteController {
     }
 
     @GetMapping("/proposal/{id}")
-    public ModelAndView showVotesForVoteProposal(@NotNull @PathVariable UUID id) {
+    public ModelAndView showVotesForVoteProposal(@NotNull @PathVariable final UUID id) {
         Set<Vote> myVotes = new TreeSet<>();
 
         ModelAndView modelAndView = new ModelAndView("votes/show-by-id");
@@ -81,7 +81,7 @@ public class VoteController {
 
     @PostMapping("/delete/{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public ModelAndView deleteVote(@NotNull @PathVariable("id") UUID voteId, RedirectAttributes redirectAttributes) {
+    public ModelAndView deleteVote(@NotNull @PathVariable("id") final UUID voteId, final RedirectAttributes redirectAttributes) {
         ModelAndView modelAndView = new ModelAndView("redirect:/votes/");
 
         final ServiceResult serviceResult = voteService.deleteVote(voteId);

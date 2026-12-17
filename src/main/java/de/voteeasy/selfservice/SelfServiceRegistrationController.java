@@ -22,12 +22,12 @@ public class SelfServiceRegistrationController {
     private final SelfServiceRegistrationService selfServiceRegistrationService;
 
     @Autowired
-    public SelfServiceRegistrationController(SelfServiceRegistrationService selfServiceRegistrationService) {
+    public SelfServiceRegistrationController(final SelfServiceRegistrationService selfServiceRegistrationService) {
         this.selfServiceRegistrationService = selfServiceRegistrationService;
     }
 
     @RequestMapping("/registerselfservice")
-    public ModelAndView registerSelfService(Model model) {
+    public ModelAndView registerSelfService(final Model model) {
         model.addAttribute("register", SelfServiceRegistrationForm.builder().build());
         return new ModelAndView("registerselfservice.html");
     }

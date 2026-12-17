@@ -29,7 +29,7 @@ public class QrCodeService {
      * @param qrCodeParameter QR-code input parameters that are added to the underlying URL.
      * @return QR code. If the content cannot be set as expected an empty URL is returned.
      */
-    QrCode createQrCode(HttpServletRequest request, QrCodeParameter qrCodeParameter) {
+    QrCode createQrCode(final HttpServletRequest request, final QrCodeParameter qrCodeParameter) {
         QrCode barcode = new QrCode();
         try {
             barcode.setFontName("Monospaced");
@@ -38,7 +38,7 @@ public class QrCodeService {
             barcode.setBarHeight(50);
             barcode.setHumanReadableLocation(HumanReadableLocation.BOTTOM);
             barcode.setContent(generateLink(request, qrCodeParameter));
-        } catch (OkapiInputException e) {
+        } catch (final OkapiInputException e) {
             log.error("Will return empty QR code due to: {}", e.getMessage());
             barcode.setContent("Something went wrong");
         }
@@ -52,7 +52,7 @@ public class QrCodeService {
      * @param qrCodeParameter    QR-code input parameters that are added to the underlying URL.
      * @return a completely rendered QR code as {@code PNG} image. In case of IO errors an empty byte array will be returned that does not work as a QR code.
      */
-    public byte[] renderQrCode(HttpServletRequest httpServletRequest, QrCodeParameter qrCodeParameter) {
+    public byte[] renderQrCode(final HttpServletRequest httpServletRequest, final QrCodeParameter qrCodeParameter) {
         QrCode barcode = createQrCode(httpServletRequest, qrCodeParameter);
 
         // was TYPE_BYTE_GRAY
@@ -64,7 +64,7 @@ public class QrCodeService {
         try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             ImageIO.write(image, "png", out);
             return out.toByteArray();
-        } catch (IOException e) {
+        } catch (final IOException e) {
             log.error("Will return empty QR code image due to: {}", e.getMessage());
             return new byte[]{};
         }
@@ -77,7 +77,7 @@ public class QrCodeService {
      * @param qrCodeParameter QR-code input parameters that are added to the underlying URL.
      * @return a completely rendered link with parameters.
      */
-    String generateLink(HttpServletRequest request, QrCodeParameter qrCodeParameter) {
+    String generateLink(final HttpServletRequest request, final QrCodeParameter qrCodeParameter) {
         String host = request.getLocalName();
         StringBuilder url = new StringBuilder();
 
@@ -136,7 +136,7 @@ public class QrCodeService {
          * @param fallback existing color if no matching took place or given value cannot be parsed.
          * @return color mapped to QR-lib defaults or RGB or fallback passed in as parameter.
          */
-        public static Color getColor(Optional<String> color, Color fallback) {
+        public static Color getColor(final Optional<String> color, final Color fallback) {
             if (color.isPresent()) {
                 switch (color.get().toLowerCase()) {
                     case "blue":
@@ -154,7 +154,7 @@ public class QrCodeService {
                         // https://rgbcolorcode.com/color/converter/
                         try {
                             return new Color(color.get());
-                        } catch (IllegalArgumentException e) {
+                        } catch (final IllegalArgumentException e) {
                             // fallthrough intentionally to return fallback
                             log.info("Color '{}' is invalid, will return fallback due to: {}", color.get(), e.getMessage());
                         }

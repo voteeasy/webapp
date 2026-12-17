@@ -9,14 +9,14 @@ import jakarta.validation.Valid;
 @Validated
 class SettingPropertyFormMapper {
 
-    private static String trimToLowerCaseOrNullIfEmpty(String input) {
+    private static String trimToLowerCaseOrNullIfEmpty(final String input) {
         if (input != null) {
             return input.trim().toLowerCase();
         }
         return null;
     }
 
-    static Setting toEntity(@NonNull @Valid SettingPropertyForm form) {
+    static Setting toEntity(@NonNull @Valid final SettingPropertyForm form) {
         final Setting.SettingBuilder settingBuilder = Setting.builder();
 
         settingBuilder.key(StringUtils.deleteWhitespace(trimToLowerCaseOrNullIfEmpty(form.getKey())));

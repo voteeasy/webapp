@@ -21,7 +21,7 @@ import java.util.Optional;
 @Slf4j
 public class GatheringSeedDataCreator {
 
-    public void bootstrapGatheringData(@NotNull GatheringRepository gatheringRepository, @NotNull GatheringService gatheringService, @NotNull UserRepository userRepository, @NotNull VoteProposalRepository voteProposalRepository, @NotNull OptionRepository optionRepository, @NotNull TenantRepository tenantRepository) {
+    public void bootstrapGatheringData(@NotNull final GatheringRepository gatheringRepository, @NotNull final GatheringService gatheringService, @NotNull final UserRepository userRepository, @NotNull final VoteProposalRepository voteProposalRepository, @NotNull final OptionRepository optionRepository, @NotNull final TenantRepository tenantRepository) {
 
         for (String tenant : UserSeedDataCreator.TENANTS) {
             log.info("Bootstrapping GATHERING data for {} ....", tenant);
@@ -96,7 +96,7 @@ public class GatheringSeedDataCreator {
         }
     }
 
-    private void createOptionsForVoteProposal(OptionRepository optionRepository, List<String> options, VoteProposal proposal) {
+    private void createOptionsForVoteProposal(final OptionRepository optionRepository, final List<String> options, final VoteProposal proposal) {
         for (String name : options) {
             optionRepository.save(new Option(name, proposal));
         }

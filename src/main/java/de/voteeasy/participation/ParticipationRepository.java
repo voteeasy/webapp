@@ -12,7 +12,7 @@ import java.util.UUID;
 public interface ParticipationRepository extends JpaRepository<Participation, UUID> {
 
     // all open participations for a given user in case of problems during logout/deployment
-    Set<Participation> findByOwnerAndStoppedAtIsNull(User owner);
+    Set<Participation> findByOwnerAndStoppedAtIsNull(final User owner);
 
     // all active participants of a gathering
     @Query("SELECT new de.voteeasy.participation.Participant(g.name, p.startedAt, p.owner.userName, p.owner.fullName) " +
@@ -22,13 +22,13 @@ public interface ParticipationRepository extends JpaRepository<Participation, UU
             "AND p.event = :gathering " +
             "AND g.organisation = :owner " +
             "ORDER BY p.startedAt")
-    Set<Participant> findAllByEventAndOwnerAndStoppedAtIsNull(Gathering gathering, Tenant owner);
+    Set<Participant> findAllByEventAndOwnerAndStoppedAtIsNull(final Gathering gathering, Tenant owner);
 
     // set of all for a given user
-    Set<Participation> findByOwnerOrderByStartedAtDesc(User owner);
+    Set<Participation> findByOwnerOrderByStartedAtDesc(final User owner);
 
     // remove all by event (used for cascading deletes
-    Long deleteAllByEvent(Gathering gathering);
+    Long deleteAllByEvent(final Gathering gathering);
 
-    long countAllByEvent_Organisation(Tenant tenant);
+    long countAllByEvent_Organisation(final Tenant tenant);
 }

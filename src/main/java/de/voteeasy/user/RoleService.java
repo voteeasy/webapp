@@ -18,11 +18,11 @@ public class RoleService {
     private final RoleRepository roleRepository;
 
     @Autowired
-    public RoleService(RoleRepository roleRepository) {
+    public RoleService(final RoleRepository roleRepository) {
         this.roleRepository = roleRepository;
     }
 
-    public Optional<Role> getByNameWithoutPrefix(String name) {
+    public Optional<Role> getByNameWithoutPrefix(final String name) {
         if (StringUtils.isAnyEmpty(name)) {
             return Optional.empty();
         }

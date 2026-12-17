@@ -24,16 +24,16 @@ public class RegisterByUserTokenService {
     private final UserRegistrationService userRegistrationService;
 
     @Autowired
-    public RegisterByUserTokenService(UserTokenRepository userTokenRepository, UserRegistrationService userRegistrationService) {
+    public RegisterByUserTokenService(final UserTokenRepository userTokenRepository, final final UserRegistrationService userRegistrationService) {
         this.userTokenRepository = userTokenRepository;
         this.userRegistrationService = userRegistrationService;
     }
 
-    private Optional<UserToken> getToken(String token) {
+    private Optional<UserToken> getToken(final String token) {
         return userTokenRepository.findByTokenIgnoreCaseAndOrganisationEnabledIsTrue(token);
     }
 
-    public ServiceResult redeemToken(@Valid @NotNull RegisterByUserTokenForm form) {
+    public ServiceResult redeemToken(@Valid @NotNull final final RegisterByUserTokenForm form) {
         // 1.check if token exists with trim to avoid copy&paste errors
         String token = form.getToken();
         if (StringUtils.isEmpty(token)) {
@@ -51,7 +51,7 @@ public class RegisterByUserTokenService {
         return userRegistrationService.createUserFromToken(form, userToken.get().getOrganisation());
     }
 
-    private static String maskTokenForLog(String token) {
+    private static String maskTokenForLog(final String token) {
         // Never reveal a short token or allow user-supplied line breaks to forge log entries.
         String safeToken = token.trim().replaceAll("[\\p{Cntrl}\\p{Zl}\\p{Zp}]", "?");
         if (safeToken.length() < 9) {

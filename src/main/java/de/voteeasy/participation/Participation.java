@@ -45,13 +45,13 @@ public class Participation implements Serializable, Comparable<Participation> {
 
     }
 
-    public Participation(User owner, Gathering event) {
+    public Participation(final User owner, final Gathering event) {
         this.owner = owner;
         this.event = event;
     }
 
     @Override
-    public int compareTo(Participation o) {
+    public int compareTo(final Participation o) {
         return Comparator.comparing(Participation::getStartedAt).compare(this, o);
     }
 
@@ -68,7 +68,7 @@ public class Participation implements Serializable, Comparable<Participation> {
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Participation that = (Participation) o;

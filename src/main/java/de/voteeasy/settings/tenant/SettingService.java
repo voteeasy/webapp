@@ -30,17 +30,17 @@ public class SettingService {
     private final TenantService tenantService;
 
     @Autowired
-    public SettingService(ApplicationUserService applicationUserService, SettingRepository settingRepository, TenantService tenantService) {
+    public SettingService(final ApplicationUserService applicationUserService, final SettingRepository settingRepository, final TenantService tenantService) {
         this.applicationUserService = applicationUserService;
         this.settingRepository = settingRepository;
         this.tenantService = tenantService;
     }
 
-    public Optional<Setting> getTenantSetting(String key, Tenant targetTenant) {
+    public Optional<Setting> getTenantSetting(final String key, final Tenant targetTenant) {
         return getSetting(key, TENANT, targetTenant);
     }
 
-    public Optional<Setting> getSetting(String key, SettingScope scope, Tenant targetTenant) {
+    public Optional<Setting> getSetting(final String key, final SettingScope scope, final Tenant targetTenant) {
         if (key == null) {
             return Optional.empty();
         }
@@ -68,21 +68,21 @@ public class SettingService {
     }
 
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    private Set<Setting> getSettings(Tenant t) {
+    private Set<Setting> getSettings(final Tenant t) {
         return settingRepository.getAllByTenant(t);
     }
 
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public Set<Setting> getSettings(UUID id) {
+    public Set<Setting> getSettings(final UUID id) {
         Optional<Tenant> t = tenantService.getTenant(id);
         return t.isPresent() ? getSettings(t.get()) : Collections.emptySortedSet();
     }
 
-    public Set<SettingKeyUsage> getAllKeys(SettingScope scope) {
+    public Set<SettingKeyUsage> getAllKeys(final SettingScope scope) {
         return settingRepository.getAllByScope(scope);
     }
 
-    public ServiceResult addProperty(@Valid SettingPropertyForm form, Tenant tenant) {
+    public ServiceResult addProperty(@Valid final SettingPropertyForm form, final Tenant tenant) {
         Optional<User> user = applicationUserService.currentlyLoggedInUserHasAtLeastOneOfRoles("TENANT_ADMIN");
         if (form.getUserId() == null || user.isEmpty() || !form.getUserId().equals(user.get().getId()) || tenant == null) {
             return ServiceResult.builder().status(HttpStatus.METHOD_NOT_ALLOWED).messageKey("error.unknownId").build();
@@ -104,11 +104,11 @@ public class SettingService {
         return ServiceResult.builder().messageKey("property.create.success").status(HttpStatus.OK).build();
     }
 
-    public Optional<Tenant> getTenantDetails(UUID id) {
+    public Optional<Tenant> getTenantDetails(final UUID id) {
         return tenantService.getTenant(id);
     }
 
-    public ServiceResult deleteProperty(UUID id) {
+    public ServiceResult deleteProperty(final UUID id) {
         if (id == null) {
             return ServiceResult.builder().status(HttpStatus.NOT_FOUND).messageKey("error.unknownId").build();
         }

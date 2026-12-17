@@ -61,7 +61,7 @@ public class UserToken implements Serializable, Comparable<UserToken> {
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         UserToken userToken = (UserToken) o;
@@ -87,7 +87,7 @@ public class UserToken implements Serializable, Comparable<UserToken> {
     }
 
     @Override
-    public int compareTo(UserToken o) {
+    public int compareTo(final UserToken o) {
         return Comparator.comparing(UserToken::getOrganisation).thenComparing(UserToken::getToken).thenComparing(UserToken::getCreatedAt).compare(this, o);
     }
 }

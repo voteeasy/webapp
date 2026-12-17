@@ -23,7 +23,7 @@ public class UserSeedDataCreator {
     public static final String VOTE_EASY = SeedTenant.VOTE_EASY.getTenantName();
     static final List<String> TENANTS = Arrays.stream(SeedTenant.values()).map(SeedTenant::getTenantName).toList();
 
-    private static void prepareTenantData(TenantRepository tenantRepository) {
+    private static void prepareTenantData(final TenantRepository tenantRepository) {
         log.info("Bootstrapping TENANT data ....");
         for (SeedTenant definition : SeedTenant.values()) {
             String name = definition.getTenantName();
@@ -41,7 +41,7 @@ public class UserSeedDataCreator {
         log.info("TENANT - Bootstrapping finished with {} tenants", tenantRepository.count());
     }
 
-    public void bootstrapUserRelatedData(@NotNull RoleRepository roleRepository, @NotNull UserRepository userRepository, @NotNull TenantRepository tenantRepository) {
+    public void bootstrapUserRelatedData(@NotNull final RoleRepository roleRepository, @NotNull final UserRepository userRepository, @NotNull final TenantRepository tenantRepository) {
         log.info("Bootstrapping USER data ....");
         prepareTenantData(tenantRepository);
 
@@ -59,7 +59,7 @@ public class UserSeedDataCreator {
                 for (SeedRole role : SeedRole.values()) {
                     roles.put(role, roleRepository.findByName(role.getAuthority()).orElseThrow());
                 }
-            } catch (NoSuchElementException e) {
+            } catch (final NoSuchElementException e) {
                 log.error("One of the expected roles does not exist. Will stop the application now.", e);
                 System.exit(-1);
                 return;

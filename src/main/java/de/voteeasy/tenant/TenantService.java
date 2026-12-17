@@ -57,7 +57,7 @@ public class TenantService {
     private final SettingRepository settingRepository;
 
     @Autowired
-    public TenantService(TenantRepository tenantRepository, GatheringService gatheringService, UserRepository userRepository, RoleService roleService, OptionRepository optionRepository, VoteProposalRepository voteProposalRepository, UserTokenRepository userTokenRepository, SettingRepository settingRepository) {
+    public TenantService(final TenantRepository tenantRepository, final GatheringService gatheringService, final UserRepository userRepository, final RoleService roleService, final OptionRepository optionRepository, final VoteProposalRepository voteProposalRepository, final UserTokenRepository userTokenRepository, final SettingRepository settingRepository) {
         this.tenantRepository = tenantRepository;
         this.gatheringService = gatheringService;
         this.userRepository = userRepository;
@@ -80,7 +80,7 @@ public class TenantService {
 
     @SuppressWarnings("OptionalGetWithoutIsPresent")
     @Transactional
-    public ServiceResult createTenant(@Valid @NotNull CreateTenantForm form) {
+    public ServiceResult createTenant(@Valid @NotNull final CreateTenantForm form) {
 
         // 1. verify name is still available
         final Set<Tenant> tenants = tenantRepository.findByNameIgnoreCase(form.getName());
@@ -128,7 +128,7 @@ public class TenantService {
         return ServiceResult.builder().status(HttpStatus.OK).messageKey("success.tenant.new").build();
     }
 
-    private void createOptionsForVoteProposal(List<String> options, VoteProposal proposal) {
+    private void createOptionsForVoteProposal(final List<String> options, final VoteProposal proposal) {
         for (String name : options) {
             optionRepository.save(new Option(name, proposal));
         }
@@ -136,7 +136,7 @@ public class TenantService {
 
     @Transactional
     @PreAuthorize("hasRole('ROLE_TENANT_ADMIN')")
-    public ServiceResult deleteTenant(@NotNull UUID tenantId) {
+    public ServiceResult deleteTenant(@NotNull final UUID tenantId) {
         Optional<Tenant> tenantToDelete = getTenant(tenantId);
         if (tenantToDelete.isEmpty()) {
             return ServiceResult.builder().status(HttpStatus.NOT_FOUND).messageKey("error.unknownId").build();
@@ -168,7 +168,7 @@ public class TenantService {
     }
 
     @Transactional
-    public ServiceResult toggleTenant(@NotNull UUID tenantId) {
+    public ServiceResult toggleTenant(@NotNull final UUID tenantId) {
         Optional<Tenant> t = getTenant(tenantId);
         if (t.isEmpty()) {
             return ServiceResult.builder().status(HttpStatus.NOT_FOUND).messageKey("error.unknownId").build();
@@ -186,7 +186,7 @@ public class TenantService {
     }
 
     @PreAuthorize("isAuthenticated()")
-    public boolean isProtected(@NotNull Tenant tenant) {
+    public boolean isProtected(@NotNull final Tenant tenant) {
         if (tenant != null && !StringUtils.isEmpty(tenant.getName())) {
             for (String protectedTenant : PROTECTED_TENANTS) {
                 if (protectedTenant.equalsIgnoreCase(tenant.getName())) {
@@ -198,7 +198,7 @@ public class TenantService {
         return false;
     }
 
-    public Optional<Tenant> getTenant(UUID tenantId) {
+    public Optional<Tenant> getTenant(final UUID tenantId) {
         return tenantRepository.findById(tenantId);
     }
 }

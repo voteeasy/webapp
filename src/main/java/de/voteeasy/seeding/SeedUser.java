@@ -18,14 +18,14 @@ public enum SeedUser {
     private final String passwordHash;
     private final List<SeedRole> roles;
 
-    SeedUser(String username, String displayName, String passwordHash, SeedRole... roles) {
+    SeedUser(final String username, final String displayName, final String passwordHash, final SeedRole... roles) {
         this.username = username;
         this.displayName = displayName;
         this.passwordHash = passwordHash;
         this.roles = List.of(roles);
     }
 
-    public List<SeedRole> rolesFor(SeedTenant tenant) {
+    public List<SeedRole> rolesFor(final SeedTenant tenant) {
         if (!tenant.isSuperAdmin() || !roles.contains(SeedRole.ADMIN)) {
             return roles;
         }

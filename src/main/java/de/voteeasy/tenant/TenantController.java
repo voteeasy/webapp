@@ -36,14 +36,14 @@ public class TenantController {
     private final TenantExportService tenantExportService;
 
     @Autowired
-    public TenantController(ApplicationUserService applicationUserService, TenantService tenantService, TenantExportService tenantExportService) {
+    public TenantController(final ApplicationUserService applicationUserService, final TenantService tenantService, final TenantExportService tenantExportService) {
         this.applicationUserService = applicationUserService;
         this.tenantService = tenantService;
         this.tenantExportService = tenantExportService;
     }
 
     @GetMapping("/")
-    public ModelAndView list(Model model) {
+    public ModelAndView list(final Model model) {
         final Optional<User> user = applicationUserService.currentlyLoggedInUserHasAtLeastOneOfRoles("TENANT_ADMIN");
         if (user.isEmpty()) {
             log.error("SPOOFING ATTEMPT: Unable to list tenants without a given user.");
@@ -56,7 +56,7 @@ public class TenantController {
     }
 
     @GetMapping("/overdue")
-    public ModelAndView listOverdue(Model model) {
+    public ModelAndView listOverdue(final Model model) {
         final Optional<User> user = applicationUserService.currentlyLoggedInUserHasAtLeastOneOfRoles("TENANT_ADMIN");
         if (user.isEmpty()) {
             log.error("SPOOFING ATTEMPT: Unable to list overdue tenants without a given user.");
@@ -69,12 +69,12 @@ public class TenantController {
     }
 
     @GetMapping("/export")
-    public void csvList(HttpServletResponse response) throws IOException {
+    public void csvList(final HttpServletResponse response) throws IOException {
         tenantExportService.export(response, tenantService.list());
     }
 
     @GetMapping("/add")
-    public ModelAndView showCreateTenantForm(Model model) {
+    public ModelAndView showCreateTenantForm(final Model model) {
         final Optional<User> user = applicationUserService.currentlyLoggedInUserHasAtLeastOneOfRoles("TENANT_ADMIN");
         if (user.isEmpty()) {
             log.error("SPOOFING ATTEMPT: Unable to create tenant without a given user.");
@@ -104,7 +104,7 @@ public class TenantController {
     }
 
     @PostMapping("/toggle/{tenantId}")
-    public ModelAndView toggleTenant(@PathVariable("tenantId") UUID tenantId, RedirectAttributes redirectAttributes) {
+    public ModelAndView toggleTenant(@PathVariable("tenantId") final UUID tenantId, final RedirectAttributes redirectAttributes) {
         ServiceResult result = tenantService.toggleTenant(tenantId);
         redirectAttributes.addFlashAttribute(VotingController.FLASH_MESSAGE, result.getMessageKey());
 
@@ -112,7 +112,7 @@ public class TenantController {
     }
 
     @PostMapping("/delete/{tenantId}")
-    public ModelAndView deleteTenant(@PathVariable("tenantId") UUID tenantId, RedirectAttributes redirectAttributes) {
+    public ModelAndView deleteTenant(@PathVariable("tenantId") final UUID tenantId, final RedirectAttributes redirectAttributes) {
         ServiceResult result = tenantService.deleteTenant(tenantId);
         redirectAttributes.addFlashAttribute(VotingController.FLASH_MESSAGE, result.getMessageKey());
         return new ModelAndView("redirect:/settings/tenant/");
