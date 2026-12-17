@@ -12,11 +12,11 @@ import java.lang.annotation.Target;
 @Documented
 public @interface ValidPassword {
 
-    String message() default "{changepassword.passwordequal.error}";
+  String message() default "{changepassword.passwordequal.error}";
 
-    Class<?>[] groups() default {};
+  Class<?>[] groups() default {};
 
-    Class<? extends Payload>[] payload() default {};
+  Class<? extends Payload>[] payload() default {};
 
-    String field();
+  String field();
 }

@@ -10,11 +10,11 @@ import lombok.Data;
 @AllArgsConstructor
 @Builder
 public class SelfServiceRegistrationForm {
-    // User column has length of 100, but needs to have space for '-admin' (6)
-    @Size(min = 3, max = 90)
-    @NotEmpty(message = "{NotEmpty.selfregister.tenantname}")
-    private String tenantname;
+  // User column has length of 100, but needs to have space for '-admin' (6)
+  @Size(min = 3, max = 90)
+  @NotEmpty(message = "{NotEmpty.selfregister.tenantname}")
+  private String tenantname;
 
-    @NotEmpty(message = "{NotEmpty.selfregister.captcha}")
-    private String captcha;
+  @NotEmpty(message = "{NotEmpty.selfregister.captcha}")
+  private String captcha;
 }

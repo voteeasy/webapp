@@ -29,35 +29,35 @@ import nl.jqno.equalsverifier.EqualsVerifier;
 import org.junit.jupiter.api.Test;
 
 class EqualsVerifierTest {
-    @Test
-    void classesShouldRespectBeanContract() {
-        // POJO
-        EqualsVerifier.forClass(VoteProposalResult.class);
-        EqualsVerifier.forClass(VoteResultView.class);
-        EqualsVerifier.forClass(RelatedGathering.class);
-        EqualsVerifier.forClass(UserTenant.class);
-        EqualsVerifier.forClass(ApplicationUser.class);
-        EqualsVerifier.forClass(CreateTenantForm.class);
-        EqualsVerifier.forClass(SettingType.class);
-        EqualsVerifier.forClass(SettingScope.class);
-        EqualsVerifier.forClass(SettingPropertyForm.class);
-        EqualsVerifier.forClass(SettingKeyUsage.class);
-        EqualsVerifier.forClass(ChangeNameForm.class);
-        EqualsVerifier.forClass(ChangePasswordForm.class);
-        EqualsVerifier.forClass(ServiceResult.class);
-        EqualsVerifier.forClass(RegisterByUserTokenForm.class);
-        EqualsVerifier.forClass(CardinalityResult.class);
+  @Test
+  void classesShouldRespectBeanContract() {
+    // POJO
+    EqualsVerifier.forClass(VoteProposalResult.class);
+    EqualsVerifier.forClass(VoteResultView.class);
+    EqualsVerifier.forClass(RelatedGathering.class);
+    EqualsVerifier.forClass(UserTenant.class);
+    EqualsVerifier.forClass(ApplicationUser.class);
+    EqualsVerifier.forClass(CreateTenantForm.class);
+    EqualsVerifier.forClass(SettingType.class);
+    EqualsVerifier.forClass(SettingScope.class);
+    EqualsVerifier.forClass(SettingPropertyForm.class);
+    EqualsVerifier.forClass(SettingKeyUsage.class);
+    EqualsVerifier.forClass(ChangeNameForm.class);
+    EqualsVerifier.forClass(ChangePasswordForm.class);
+    EqualsVerifier.forClass(ServiceResult.class);
+    EqualsVerifier.forClass(RegisterByUserTokenForm.class);
+    EqualsVerifier.forClass(CardinalityResult.class);
 
-        // database entities
-        EqualsVerifier.forClass(Vote.class);
-        EqualsVerifier.forClass(Tenant.class);
-        EqualsVerifier.forClass(Gathering.class);
-        EqualsVerifier.forClass(User.class);
-        EqualsVerifier.forClass(Role.class);
-        EqualsVerifier.forClass(Setting.class);
-        EqualsVerifier.forClass(Option.class);
-        EqualsVerifier.forClass(VoteProposal.class);
-        EqualsVerifier.forClass(Participation.class);
-        EqualsVerifier.forClass(UserToken.class);
-    }
+    // database entities
+    EqualsVerifier.forClass(Vote.class);
+    EqualsVerifier.forClass(Tenant.class);
+    EqualsVerifier.forClass(Gathering.class);
+    EqualsVerifier.forClass(User.class);
+    EqualsVerifier.forClass(Role.class);
+    EqualsVerifier.forClass(Setting.class);
+    EqualsVerifier.forClass(Option.class);
+    EqualsVerifier.forClass(VoteProposal.class);
+    EqualsVerifier.forClass(Participation.class);
+    EqualsVerifier.forClass(UserToken.class);
+  }
 }

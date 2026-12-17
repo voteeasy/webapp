@@ -6,7 +6,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,29 +14,30 @@ import lombok.NoArgsConstructor;
 @EqualsAndHashCode
 @NoArgsConstructor
 public class CardinalityResult {
-    private final Map<String, Long> tableCardinalities = new TreeMap<>(Comparator.comparing(String::toString));
+  private final Map<String, Long> tableCardinalities =
+      new TreeMap<>(Comparator.comparing(String::toString));
 
-    public void put(final String tableName, final Long cardinality) {
-        tableCardinalities.put(tableName, cardinality);
+  public void put(final String tableName, final Long cardinality) {
+    tableCardinalities.put(tableName, cardinality);
+  }
+
+  public Long calculateAndGetTotal() {
+    return tableCardinalities.values().stream().mapToLong(cardinality -> cardinality).sum();
+  }
+
+  public List<Object> getAsChart() {
+    if (tableCardinalities.isEmpty()) {
+      return Collections.emptyList();
     }
 
-    public Long calculateAndGetTotal() {
-        return tableCardinalities.values().stream().mapToLong(cardinality -> cardinality).sum();
+    List<Object> innerElements = new ArrayList<>(tableCardinalities.size());
+    for (Map.Entry<String, Long> element : tableCardinalities.entrySet()) {
+      innerElements.add(List.of(element.getKey(), element.getValue()));
     }
 
-    public List<Object> getAsChart() {
-        if (tableCardinalities.isEmpty()) {
-            return Collections.emptyList();
-        }
+    // sort by name/key
+    innerElements.sort(Comparator.comparing(Object::toString));
 
-        List<Object> innerElements = new ArrayList<>(tableCardinalities.size());
-        for (Map.Entry<String, Long> element : tableCardinalities.entrySet()) {
-            innerElements.add(List.of(element.getKey(), element.getValue()));
-        }
-
-        // sort by name/key
-        innerElements.sort(Comparator.comparing(Object::toString));
-
-        return innerElements;
-    }
+    return innerElements;
+  }
 }

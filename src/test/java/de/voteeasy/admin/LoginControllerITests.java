@@ -1,11 +1,5 @@
 package de.voteeasy.admin;
 
-import de.voteeasy.AbstractIT;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.test.context.support.WithMockUser;
-import org.springframework.test.web.servlet.MockMvc;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.equalToCompressingWhiteSpace;
@@ -16,35 +10,48 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
+import de.voteeasy.AbstractIT;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.web.servlet.MockMvc;
+
 class LoginControllerITests extends AbstractIT {
-    @Autowired
-    private LoginController loginController;
+  @Autowired private LoginController loginController;
 
-    @Autowired
-    private MockMvc mvc;
+  @Autowired private MockMvc mvc;
 
-    @Test
-    void controllerIsCorrectlyWired() {
-        assertThat(loginController).isNotNull();
-    }
+  @Test
+  void controllerIsCorrectlyWired() {
+    assertThat(loginController).isNotNull();
+  }
 
-    @Test
-    void controllerNeedsAuthentication() throws Exception {
-        mvc.perform(get("/app/flashmessage")).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login"));
-    }
+  @Test
+  void controllerNeedsAuthentication() throws Exception {
+    mvc.perform(get("/app/flashmessage"))
+        .andExpect(status().is3xxRedirection())
+        .andExpect(redirectedUrl("/login"));
+  }
 
-    @Test
-    @WithMockUser(username = "user", roles = {"USER", "ADMIN"})
-    void flashmessageIsTransmittedAndSetInTheModel() throws Exception {
-        mvc.perform(get("/app/flashmessage")).andExpect(status().isOk()).andExpect(view().name("app/index.html"))
-                //.andDo(print())
-                .andExpect(model().attribute("flashmessage", equalTo("headers.commands")));
-    }
+  @Test
+  @WithMockUser(
+      username = "user",
+      roles = {"USER", "ADMIN"})
+  void flashmessageIsTransmittedAndSetInTheModel() throws Exception {
+    mvc.perform(get("/app/flashmessage"))
+        .andExpect(status().isOk())
+        .andExpect(view().name("app/index.html"))
+        // .andDo(print())
+        .andExpect(model().attribute("flashmessage", equalTo("headers.commands")));
+  }
 
-    @Test
-    @WithMockUser(username = "user", roles = {"USER", "ADMIN"})
-    void retrieveUsernameViaRepositoryWithoutMocks() throws Exception {
-        mvc.perform(get("/app/username")).andExpect(status().isOk())
-                .andExpect(content().string(equalToCompressingWhiteSpace("ANONYMOUS")));
-    }
+  @Test
+  @WithMockUser(
+      username = "user",
+      roles = {"USER", "ADMIN"})
+  void retrieveUsernameViaRepositoryWithoutMocks() throws Exception {
+    mvc.perform(get("/app/username"))
+        .andExpect(status().isOk())
+        .andExpect(content().string(equalToCompressingWhiteSpace("ANONYMOUS")));
+  }
 }

@@ -1,0 +1,14 @@
+#!/bin/bash
+# Pre-commit hook to automatically fix code style issues
+# Place this file at: .git/hooks/pre-commit and chmod +x it
+
+echo "Running code style checks and fixes..."
+
+# Apply Spotless fixes for imports
+./mvnw spotless:apply -q 2>/dev/null
+
+# Note: final keywords auf Parametern müssen manuell oder via IDE-Inspection hinzugefügt werden
+# Man kann aber IDE kurzzeitig konfigurieren
+
+echo "Code style fixes applied."
+exit 0

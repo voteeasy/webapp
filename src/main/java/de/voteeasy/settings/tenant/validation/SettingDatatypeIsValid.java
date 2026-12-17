@@ -11,9 +11,9 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 @Constraint(validatedBy = SettingDatatypeIsValidValidator.class)
 public @interface SettingDatatypeIsValid {
-    String message() default "setting.combination.error";
+  String message() default "setting.combination.error";
 
-    Class<?>[] groups() default {};
+  Class<?>[] groups() default {};
 
-    Class<? extends Payload>[] payload() default {};
+  Class<? extends Payload>[] payload() default {};
 }

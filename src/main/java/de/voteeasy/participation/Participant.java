@@ -10,8 +10,8 @@ import lombok.Setter;
 @AllArgsConstructor
 @Builder
 public class Participant {
-    private String gathering;
-    private Long since;
-    private String userName;
-    private String fullName;
+  private String gathering;
+  private Long since;
+  private String userName;
+  private String fullName;
 }

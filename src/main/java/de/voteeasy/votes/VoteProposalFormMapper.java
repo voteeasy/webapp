@@ -1,51 +1,54 @@
 package de.voteeasy.votes;
 
-import org.apache.commons.collections4.list.TreeList;
-import org.jspecify.annotations.NonNull;
-import org.springframework.validation.annotation.Validated;
-
 import jakarta.validation.Valid;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
+import org.apache.commons.collections4.list.TreeList;
+import org.jspecify.annotations.NonNull;
+import org.springframework.validation.annotation.Validated;
 
 @Validated
 public final class VoteProposalFormMapper {
 
-    static VoteProposal toEntity(@NonNull @Valid VoteProposalForm fromForm) {
-        VoteProposal.VoteProposalBuilder voteProposalBuilder = VoteProposal.builder();
+  static VoteProposal toEntity(@NonNull @Valid final VoteProposalForm fromForm) {
+    VoteProposal.VoteProposalBuilder voteProposalBuilder = VoteProposal.builder();
 
-        if (fromForm.getOptions() != null && !fromForm.getOptions().isEmpty()) {
-            Set<Option> options = new TreeSet<>();
-            fromForm.getOptions().forEach(name -> {
-                String trimmed = name.trim();
-                if (!trimmed.isEmpty()) {
-                    options.add(new Option(trimmed));
-                }
-            });
-            voteProposalBuilder.options(options);
-        }
-
-        voteProposalBuilder.name(fromForm.getName());
-        voteProposalBuilder.itemOfAgenda(fromForm.getItemOfAgenda());
-        voteProposalBuilder.isAnonymized(fromForm.isAnonymized());
-        voteProposalBuilder.isAdminAllowedToVote(fromForm.isAdminAllowedToVote());
-
-        return voteProposalBuilder.build();
+    if (fromForm.getOptions() != null && !fromForm.getOptions().isEmpty()) {
+      Set<Option> options = new TreeSet<>();
+      fromForm
+          .getOptions()
+          .forEach(name -> {
+            String trimmed = name.trim();
+            if (!trimmed.isEmpty()) {
+              options.add(new Option(trimmed));
+            }
+          });
+      voteProposalBuilder.options(options);
     }
 
-    static VoteProposalForm toForm(@NonNull VoteProposal fromDatabase) {
-        VoteProposalForm form = new VoteProposalForm();
+    voteProposalBuilder.name(fromForm.getName());
+    voteProposalBuilder.itemOfAgenda(fromForm.getItemOfAgenda());
+    voteProposalBuilder.isAnonymized(fromForm.isAnonymized());
+    voteProposalBuilder.isAdminAllowedToVote(fromForm.isAdminAllowedToVote());
 
-        if (fromDatabase.getOptions() != null) {
-            form.setOptions(new TreeList<>(fromDatabase.getOptions().stream().map(Option::getName).collect(Collectors.toSet())));
-        }
+    return voteProposalBuilder.build();
+  }
 
-        form.setName(fromDatabase.getName());
-        form.setItemOfAgenda(fromDatabase.getItemOfAgenda());
-        form.setAnonymized(fromDatabase.isAnonymized());
-        form.setAdminAllowedToVote(fromDatabase.isAdminAllowedToVote());
+  static VoteProposalForm toForm(@NonNull final VoteProposal fromDatabase) {
+    VoteProposalForm form = new VoteProposalForm();
 
-        return form;
+    if (fromDatabase.getOptions() != null) {
+      form.setOptions(
+          new TreeList<>(
+              fromDatabase.getOptions().stream().map(Option::getName).collect(Collectors.toSet())));
     }
+
+    form.setName(fromDatabase.getName());
+    form.setItemOfAgenda(fromDatabase.getItemOfAgenda());
+    form.setAnonymized(fromDatabase.isAnonymized());
+    form.setAdminAllowedToVote(fromDatabase.isAdminAllowedToVote());
+
+    return form;
+  }
 }

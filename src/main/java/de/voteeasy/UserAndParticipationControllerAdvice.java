@@ -12,24 +12,30 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 @Slf4j
 @ControllerAdvice
 public class UserAndParticipationControllerAdvice {
-    private final ApplicationUserService applicationUserService;
-    private final ParticipationService participationService;
-    private final HttpServletRequest servletRequest;
+  private final ApplicationUserService applicationUserService;
+  private final ParticipationService participationService;
+  private final HttpServletRequest servletRequest;
 
-    @Autowired
-    public UserAndParticipationControllerAdvice(ApplicationUserService applicationUserService, ParticipationService participationService, HttpServletRequest servletRequest) {
-        this.applicationUserService = applicationUserService;
-        this.participationService = participationService;
-        this.servletRequest = servletRequest;
+  @Autowired
+  public UserAndParticipationControllerAdvice(
+      final ApplicationUserService applicationUserService,
+      final ParticipationService participationService,
+      final HttpServletRequest servletRequest) {
+    this.applicationUserService = applicationUserService;
+    this.participationService = participationService;
+    this.servletRequest = servletRequest;
+  }
+
+  @ModelAttribute
+  public void handleRequest(final Model model) {
+    participationService
+        .getCurrentParticipation()
+        .ifPresent(participation -> model.addAttribute("participation", participation));
+    applicationUserService
+        .currentlyLoggedInUser()
+        .ifPresent(user -> model.addAttribute("user", user));
+    if (servletRequest != null) {
+      model.addAttribute("servletPath", servletRequest.getServletPath());
     }
-
-    @ModelAttribute
-    public void handleRequest(Model model) {
-        participationService.getCurrentParticipation().ifPresent(participation -> model.addAttribute("participation", participation));
-        applicationUserService.currentlyLoggedInUser().ifPresent(user -> model.addAttribute("user", user));
-        if (servletRequest != null) {
-            model.addAttribute("servletPath", servletRequest.getServletPath());
-        }
-    }
-
+  }
 }
