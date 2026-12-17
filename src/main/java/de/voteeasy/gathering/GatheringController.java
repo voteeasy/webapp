@@ -33,7 +33,7 @@ public class GatheringController {
         this.participationService = participationService;
     }
 
-    @RequestMapping("/")
+    @GetMapping("/")
     public ModelAndView showAll() {
         ModelAndView modelAndView = new ModelAndView(HOME_LINK);
         participationService.getCurrentParticipation().ifPresent(participation -> modelAndView.addObject("participation", participation));
