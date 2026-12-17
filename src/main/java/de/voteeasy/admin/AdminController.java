@@ -42,7 +42,7 @@ public class AdminController {
         return modelAndView;
     }
 
-    @RequestMapping("/version")
+    @RequestMapping(method = RequestMethod.GET, value = "/version")
     public ModelAndView showVersionInformation() {
         ModelAndView modelAndView = new ModelAndView("admin/version");
         modelAndView.addObject("versioninformation", versionService.getBuildProperties());
