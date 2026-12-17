@@ -446,6 +446,7 @@
           <artifactId>spotbugs-maven-plugin</artifactId>
           <version>4.10.5.0</version>
           <configuration>
+            <addSourceDirs>true</addSourceDirs>
             <excludeFilterFile>${project.basedir}/spotbugs-exclude.xml</excludeFilterFile>
             <plugins>
               <plugin>
