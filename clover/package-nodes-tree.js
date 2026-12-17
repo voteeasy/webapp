@@ -119,7 +119,7 @@ var Packages = {
     "text": "seeding",
     "package": "de.voteeasy.seeding",
     "url": "de/voteeasy/seeding/pkg-summary.html",
-            "coverage": "84.4%",
+            "coverage": "85.7%",
         "icon": "aui-icon aui-icon-small aui-iconfont-devtools-folder-closed",
             "li_attr": {"data-is-link": "true"},
         "a_attr": {"href": "de/voteeasy/seeding/pkg-summary.html"},
