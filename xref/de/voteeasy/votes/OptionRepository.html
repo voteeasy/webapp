@@ -9,16 +9,16 @@
 <a class="jxr_linenumber" name="L1" href="#L1">1</a>   <strong class="jxr_keyword">package</strong> de.voteeasy.votes;
 <a class="jxr_linenumber" name="L2" href="#L2">2</a>   
 <a class="jxr_linenumber" name="L3" href="#L3">3</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.tenant.Tenant;
-<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <strong class="jxr_keyword">import</strong> org.springframework.data.domain.Sort;
-<a class="jxr_linenumber" name="L5" href="#L5">5</a>   <strong class="jxr_keyword">import</strong> org.springframework.data.jpa.repository.JpaRepository;
-<a class="jxr_linenumber" name="L6" href="#L6">6</a>   
-<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <strong class="jxr_keyword">import</strong> java.util.Set;
-<a class="jxr_linenumber" name="L8" href="#L8">8</a>   <strong class="jxr_keyword">import</strong> java.util.UUID;
-<a class="jxr_linenumber" name="L9" href="#L9">9</a>   
-<a class="jxr_linenumber" name="L10" href="#L10">10</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">interface</strong> <a name="OptionRepository" href="../../../de/voteeasy/votes/OptionRepository.html#OptionRepository">OptionRepository</a> <strong class="jxr_keyword">extends</strong> JpaRepository&lt;Option, UUID&gt; {
-<a class="jxr_linenumber" name="L11" href="#L11">11</a>      Set&lt;Option&gt; findByNameInAndVoteProposalEquals(Set&lt;String&gt; names, <a name="VoteProposal" href="../../../de/voteeasy/votes/VoteProposal.html#VoteProposal">VoteProposal</a> voteProposal, Sort sort);
+<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <strong class="jxr_keyword">import</strong> java.util.Set;
+<a class="jxr_linenumber" name="L5" href="#L5">5</a>   <strong class="jxr_keyword">import</strong> java.util.UUID;
+<a class="jxr_linenumber" name="L6" href="#L6">6</a>   <strong class="jxr_keyword">import</strong> org.springframework.data.domain.Sort;
+<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <strong class="jxr_keyword">import</strong> org.springframework.data.jpa.repository.JpaRepository;
+<a class="jxr_linenumber" name="L8" href="#L8">8</a>   
+<a class="jxr_linenumber" name="L9" href="#L9">9</a>   <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">interface</strong> <a name="OptionRepository" href="../../../de/voteeasy/votes/OptionRepository.html#OptionRepository">OptionRepository</a> <strong class="jxr_keyword">extends</strong> JpaRepository&lt;Option, UUID&gt; {
+<a class="jxr_linenumber" name="L10" href="#L10">10</a>    Set&lt;Option&gt; findByNameInAndVoteProposalEquals(
+<a class="jxr_linenumber" name="L11" href="#L11">11</a>        Set&lt;String&gt; names, <strong class="jxr_keyword">final</strong> <a name="VoteProposal" href="../../../de/voteeasy/votes/VoteProposal.html#VoteProposal">VoteProposal</a> voteProposal, Sort sort);
 <a class="jxr_linenumber" name="L12" href="#L12">12</a>  
-<a class="jxr_linenumber" name="L13" href="#L13">13</a>      <strong class="jxr_keyword">long</strong> countAllByVoteProposal_Gathering_Organisation(<a name="Tenant" href="../../../de/voteeasy/tenant/Tenant.html#Tenant">Tenant</a> tenant);
+<a class="jxr_linenumber" name="L13" href="#L13">13</a>    <strong class="jxr_keyword">long</strong> countAllByVoteProposal_Gathering_Organisation(<strong class="jxr_keyword">final</strong> <a name="Tenant" href="../../../de/voteeasy/tenant/Tenant.html#Tenant">Tenant</a> tenant);
 <a class="jxr_linenumber" name="L14" href="#L14">14</a>  }
 </pre>
 <hr/>

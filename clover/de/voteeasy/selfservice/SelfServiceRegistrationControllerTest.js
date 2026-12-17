@@ -1,10 +1,10 @@
 var clover = new Object();
 
 // JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
-clover.pageData = {"classes":[{"el":66,"id":3878,"methods":[{"el":26,"sc":5,"sl":23},{"el":35,"sc":5,"sl":28},{"el":54,"sc":5,"sl":37},{"el":64,"sc":5,"sl":56}],"name":"SelfServiceRegistrationControllerTest","sl":15}]}
+clover.pageData = {"classes":[{"el":69,"id":3876,"methods":[{"el":24,"sc":3,"sl":21},{"el":33,"sc":3,"sl":26},{"el":58,"sc":3,"sl":35},{"el":68,"sc":3,"sl":60}],"name":"SelfServiceRegistrationControllerTest","sl":15}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_111":{"methods":[{"sl":28}],"name":"showSelfRegisterForm","pass":true,"statements":[{"sl":30}]},"test_521":{"methods":[{"sl":56}],"name":"postEmptySelfRegisterFormYieldsError","pass":true,"statements":[{"sl":58}]},"test_675":{"methods":[{"sl":37}],"name":"successfulRegistrationUsesEncodedQueryParametersForQrImages","pass":true,"statements":[{"sl":39},{"sl":45}]},"test_695":{"methods":[{"sl":23}],"name":"wiringWorkedCorrectly","pass":true,"statements":[{"sl":25}]}}
+clover.testTargets = {"test_111":{"methods":[{"sl":60}],"name":"postEmptySelfRegisterFormYieldsError","pass":true,"statements":[{"sl":62}]},"test_123":{"methods":[{"sl":35}],"name":"successfulRegistrationUsesEncodedQueryParametersForQrImages","pass":true,"statements":[{"sl":37},{"sl":47}]},"test_209":{"methods":[{"sl":26}],"name":"showSelfRegisterForm","pass":true,"statements":[{"sl":28}]},"test_630":{"methods":[{"sl":21}],"name":"wiringWorkedCorrectly","pass":true,"statements":[{"sl":23}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [695], [], [695], [], [], [111], [], [111], [], [], [], [], [], [], [675], [], [675], [], [], [], [], [], [675], [], [], [], [], [], [], [], [], [], [], [521], [], [521], [], [], [], [], [], [], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [630], [], [630], [], [], [209], [], [209], [], [], [], [], [], [], [123], [], [123], [], [], [], [], [], [], [], [], [], [123], [], [], [], [], [], [], [], [], [], [], [], [], [111], [], [111], [], [], [], [], [], [], []]

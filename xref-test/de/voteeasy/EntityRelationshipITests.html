@@ -8,140 +8,169 @@
 <div id="overview"><a href="../../../testapidocs/de/voteeasy/EntityRelationshipITests.html">View Javadoc</a></div><pre>
 <a class="jxr_linenumber" name="L1" href="#L1">1</a>   <strong class="jxr_keyword">package</strong> de.voteeasy;
 <a class="jxr_linenumber" name="L2" href="#L2">2</a>   
-<a class="jxr_linenumber" name="L3" href="#L3">3</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.gathering.Gathering;
-<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.invitation.UserToken;
-<a class="jxr_linenumber" name="L5" href="#L5">5</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.participation.Participation;
-<a class="jxr_linenumber" name="L6" href="#L6">6</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.settings.tenant.Setting;
-<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.settings.tenant.SettingType;
-<a class="jxr_linenumber" name="L8" href="#L8">8</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.tenant.Tenant;
-<a class="jxr_linenumber" name="L9" href="#L9">9</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.user.User;
-<a class="jxr_linenumber" name="L10" href="#L10">10</a>  <strong class="jxr_keyword">import</strong> de.voteeasy.votes.Vote;
-<a class="jxr_linenumber" name="L11" href="#L11">11</a>  <strong class="jxr_keyword">import</strong> de.voteeasy.votes.VoteProposal;
-<a class="jxr_linenumber" name="L12" href="#L12">12</a>  <strong class="jxr_keyword">import</strong> jakarta.persistence.EntityManager;
-<a class="jxr_linenumber" name="L13" href="#L13">13</a>  <strong class="jxr_keyword">import</strong> jakarta.persistence.PersistenceException;
-<a class="jxr_linenumber" name="L14" href="#L14">14</a>  <strong class="jxr_keyword">import</strong> jakarta.persistence.metamodel.Attribute;
-<a class="jxr_linenumber" name="L15" href="#L15">15</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.api.Test;
-<a class="jxr_linenumber" name="L16" href="#L16">16</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.params.ParameterizedTest;
-<a class="jxr_linenumber" name="L17" href="#L17">17</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.params.provider.Arguments;
-<a class="jxr_linenumber" name="L18" href="#L18">18</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.params.provider.MethodSource;
-<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> org.springframework.beans.factory.annotation.Autowired;
-<a class="jxr_linenumber" name="L20" href="#L20">20</a>  <strong class="jxr_keyword">import</strong> org.springframework.transaction.annotation.Transactional;
-<a class="jxr_linenumber" name="L21" href="#L21">21</a>  
-<a class="jxr_linenumber" name="L22" href="#L22">22</a>  <strong class="jxr_keyword">import</strong> java.util.UUID;
-<a class="jxr_linenumber" name="L23" href="#L23">23</a>  <strong class="jxr_keyword">import</strong> java.util.stream.Stream;
-<a class="jxr_linenumber" name="L24" href="#L24">24</a>  
-<a class="jxr_linenumber" name="L25" href="#L25">25</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.assertj.core.api.Assertions.assertThat;
-<a class="jxr_linenumber" name="L26" href="#L26">26</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.assertj.core.api.Assertions.assertThatThrownBy;
-<a class="jxr_linenumber" name="L27" href="#L27">27</a>  
-<a class="jxr_linenumber" name="L28" href="#L28">28</a>  @Transactional
-<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <strong class="jxr_keyword">class</strong> <a name="EntityRelationshipITests" href="../../de/voteeasy/EntityRelationshipITests.html#EntityRelationshipITests">EntityRelationshipITests</a> <strong class="jxr_keyword">extends</strong> <a name="AbstractIT" href="../../de/voteeasy/AbstractIT.html#AbstractIT">AbstractIT</a> {
-<a class="jxr_linenumber" name="L30" href="#L30">30</a>      @Autowired
-<a class="jxr_linenumber" name="L31" href="#L31">31</a>      <strong class="jxr_keyword">private</strong> EntityManager entityManager;
-<a class="jxr_linenumber" name="L32" href="#L32">32</a>  
-<a class="jxr_linenumber" name="L33" href="#L33">33</a>      <strong class="jxr_keyword">static</strong> Stream&lt;Arguments&gt; sharedReferences() {
-<a class="jxr_linenumber" name="L34" href="#L34">34</a>          <strong class="jxr_keyword">return</strong> Stream.of(
-<a class="jxr_linenumber" name="L35" href="#L35">35</a>                  Arguments.of(User.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"organisation"</span>),
-<a class="jxr_linenumber" name="L36" href="#L36">36</a>                  Arguments.of(Gathering.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"organisation"</span>),
-<a class="jxr_linenumber" name="L37" href="#L37">37</a>                  Arguments.of(Gathering.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"startedBy"</span>),
-<a class="jxr_linenumber" name="L38" href="#L38">38</a>                  Arguments.of(Participation.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"owner"</span>),
-<a class="jxr_linenumber" name="L39" href="#L39">39</a>                  Arguments.of(Participation.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"event"</span>),
-<a class="jxr_linenumber" name="L40" href="#L40">40</a>                  Arguments.of(UserToken.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"organisation"</span>),
-<a class="jxr_linenumber" name="L41" href="#L41">41</a>                  Arguments.of(Setting.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"createdBy"</span>),
-<a class="jxr_linenumber" name="L42" href="#L42">42</a>                  Arguments.of(Setting.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"tenant"</span>),
-<a class="jxr_linenumber" name="L43" href="#L43">43</a>                  Arguments.of(Vote.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"voter"</span>),
-<a class="jxr_linenumber" name="L44" href="#L44">44</a>                  Arguments.of(Vote.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"proposal"</span>)
-<a class="jxr_linenumber" name="L45" href="#L45">45</a>          );
-<a class="jxr_linenumber" name="L46" href="#L46">46</a>      }
-<a class="jxr_linenumber" name="L47" href="#L47">47</a>  
-<a class="jxr_linenumber" name="L48" href="#L48">48</a>      @ParameterizedTest(name = <span class="jxr_string">"{0}.{1} permits a shared target"</span>)
-<a class="jxr_linenumber" name="L49" href="#L49">49</a>      @MethodSource(<span class="jxr_string">"sharedReferences"</span>)
-<a class="jxr_linenumber" name="L50" href="#L50">50</a>      <strong class="jxr_keyword">void</strong> sharedReferencesAreMappedAsManyToOne(Class&lt;?&gt; entity, String attribute) {
-<a class="jxr_linenumber" name="L51" href="#L51">51</a>          <em class="jxr_comment">// Persistence alone would not detect an incorrect annotation against a Liquibase-managed schema.</em>
-<a class="jxr_linenumber" name="L52" href="#L52">52</a>          assertThat(entityManager.getMetamodel().entity(entity).getSingularAttribute(attribute).getPersistentAttributeType())
-<a class="jxr_linenumber" name="L53" href="#L53">53</a>                  .isEqualTo(Attribute.PersistentAttributeType.MANY_TO_ONE);
-<a class="jxr_linenumber" name="L54" href="#L54">54</a>      }
-<a class="jxr_linenumber" name="L55" href="#L55">55</a>  
-<a class="jxr_linenumber" name="L56" href="#L56">56</a>      @Test
-<a class="jxr_linenumber" name="L57" href="#L57">57</a>      <strong class="jxr_keyword">void</strong> multipleRecordsCanReferenceTheSameOrganisationUserMeetingAndProposal() {
-<a class="jxr_linenumber" name="L58" href="#L58">58</a>          Tenant organisation = persist(<strong class="jxr_keyword">new</strong> Tenant(<span class="jxr_string">"relationships-"</span> + UUID.randomUUID()));
-<a class="jxr_linenumber" name="L59" href="#L59">59</a>          User alice = persist(<strong class="jxr_keyword">new</strong> User(<span class="jxr_string">"alice"</span>, <span class="jxr_string">"Alice"</span>, <span class="jxr_string">"unused-test-hash"</span>, organisation));
-<a class="jxr_linenumber" name="L60" href="#L60">60</a>          User bob = persist(<strong class="jxr_keyword">new</strong> User(<span class="jxr_string">"bob"</span>, <span class="jxr_string">"Bob"</span>, <span class="jxr_string">"unused-test-hash"</span>, organisation));
-<a class="jxr_linenumber" name="L61" href="#L61">61</a>          Gathering first = persist(<strong class="jxr_keyword">new</strong> Gathering(<span class="jxr_string">"First meeting"</span>, organisation, alice));
-<a class="jxr_linenumber" name="L62" href="#L62">62</a>          Gathering second = persist(<strong class="jxr_keyword">new</strong> Gathering(<span class="jxr_string">"Second meeting"</span>, organisation, alice));
-<a class="jxr_linenumber" name="L63" href="#L63">63</a>          VoteProposal firstProposal = persist(VoteProposal.builder().name(<span class="jxr_string">"First proposal"</span>).gathering(first).build());
-<a class="jxr_linenumber" name="L64" href="#L64">64</a>          VoteProposal secondProposal = persist(VoteProposal.builder().name(<span class="jxr_string">"Second proposal"</span>).gathering(second).build());
-<a class="jxr_linenumber" name="L65" href="#L65">65</a>  
-<a class="jxr_linenumber" name="L66" href="#L66">66</a>          Participation ended = <strong class="jxr_keyword">new</strong> Participation(alice, first);
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>          ended.setStoppedAt(System.currentTimeMillis());
-<a class="jxr_linenumber" name="L68" href="#L68">68</a>          persist(ended);
-<a class="jxr_linenumber" name="L69" href="#L69">69</a>          persist(<strong class="jxr_keyword">new</strong> Participation(alice, first));
-<a class="jxr_linenumber" name="L70" href="#L70">70</a>          persist(<strong class="jxr_keyword">new</strong> Participation(bob, first));
-<a class="jxr_linenumber" name="L71" href="#L71">71</a>          persist(<strong class="jxr_keyword">new</strong> Participation(alice, second));
-<a class="jxr_linenumber" name="L72" href="#L72">72</a>          persist(UserToken.builder().token(UUID.randomUUID().toString()).organisation(organisation).build());
-<a class="jxr_linenumber" name="L73" href="#L73">73</a>          persist(UserToken.builder().token(UUID.randomUUID().toString()).organisation(organisation).build());
-<a class="jxr_linenumber" name="L74" href="#L74">74</a>          persist(Setting.builder().key(<span class="jxr_string">"first.setting"</span>).value(<span class="jxr_string">"first"</span>).type(SettingType.ALPHANUMERIC)
-<a class="jxr_linenumber" name="L75" href="#L75">75</a>                  .createdBy(alice).tenant(organisation).build());
-<a class="jxr_linenumber" name="L76" href="#L76">76</a>          persist(Setting.builder().key(<span class="jxr_string">"second.setting"</span>).value(<span class="jxr_string">"second"</span>).type(SettingType.ALPHANUMERIC)
-<a class="jxr_linenumber" name="L77" href="#L77">77</a>                  .createdBy(alice).tenant(organisation).build());
-<a class="jxr_linenumber" name="L78" href="#L78">78</a>          persistVote(alice, firstProposal);
-<a class="jxr_linenumber" name="L79" href="#L79">79</a>          persistVote(bob, firstProposal);
-<a class="jxr_linenumber" name="L80" href="#L80">80</a>          persistVote(alice, secondProposal);
-<a class="jxr_linenumber" name="L81" href="#L81">81</a>  
-<a class="jxr_linenumber" name="L82" href="#L82">82</a>          entityManager.flush();
-<a class="jxr_linenumber" name="L83" href="#L83">83</a>          entityManager.clear();
-<a class="jxr_linenumber" name="L84" href="#L84">84</a>  
-<a class="jxr_linenumber" name="L85" href="#L85">85</a>          assertThat(count(<span class="jxr_string">"User"</span>, <span class="jxr_string">"organisation.id"</span>, organisation.getId())).isEqualTo(2);
-<a class="jxr_linenumber" name="L86" href="#L86">86</a>          assertThat(count(<span class="jxr_string">"Gathering"</span>, <span class="jxr_string">"organisation.id"</span>, organisation.getId())).isEqualTo(2);
-<a class="jxr_linenumber" name="L87" href="#L87">87</a>          assertThat(count(<span class="jxr_string">"Gathering"</span>, <span class="jxr_string">"startedBy.id"</span>, alice.getId())).isEqualTo(2);
-<a class="jxr_linenumber" name="L88" href="#L88">88</a>          assertThat(count(<span class="jxr_string">"Participation"</span>, <span class="jxr_string">"owner.id"</span>, alice.getId())).isEqualTo(3);
-<a class="jxr_linenumber" name="L89" href="#L89">89</a>          assertThat(count(<span class="jxr_string">"Participation"</span>, <span class="jxr_string">"event.id"</span>, first.getId())).isEqualTo(3);
-<a class="jxr_linenumber" name="L90" href="#L90">90</a>          assertThat(count(<span class="jxr_string">"UserToken"</span>, <span class="jxr_string">"organisation.id"</span>, organisation.getId())).isEqualTo(2);
-<a class="jxr_linenumber" name="L91" href="#L91">91</a>          assertThat(count(<span class="jxr_string">"Setting"</span>, <span class="jxr_string">"createdBy.id"</span>, alice.getId())).isEqualTo(2);
-<a class="jxr_linenumber" name="L92" href="#L92">92</a>          assertThat(count(<span class="jxr_string">"Setting"</span>, <span class="jxr_string">"tenant.id"</span>, organisation.getId())).isEqualTo(2);
-<a class="jxr_linenumber" name="L93" href="#L93">93</a>          assertThat(count(<span class="jxr_string">"Vote"</span>, <span class="jxr_string">"voter.id"</span>, alice.getId())).isEqualTo(2);
-<a class="jxr_linenumber" name="L94" href="#L94">94</a>          assertThat(count(<span class="jxr_string">"Vote"</span>, <span class="jxr_string">"proposal.id"</span>, firstProposal.getId())).isEqualTo(2);
-<a class="jxr_linenumber" name="L95" href="#L95">95</a>      }
-<a class="jxr_linenumber" name="L96" href="#L96">96</a>  
-<a class="jxr_linenumber" name="L97" href="#L97">97</a>      @Test
-<a class="jxr_linenumber" name="L98" href="#L98">98</a>      <strong class="jxr_keyword">void</strong> usernamesRemainUniqueWithinAnOrganisationButCanBeReusedInAnother() {
-<a class="jxr_linenumber" name="L99" href="#L99">99</a>          Tenant first = persist(<strong class="jxr_keyword">new</strong> Tenant(<span class="jxr_string">"first-"</span> + UUID.randomUUID()));
-<a class="jxr_linenumber" name="L100" href="#L100">100</a>         Tenant second = persist(<strong class="jxr_keyword">new</strong> Tenant(<span class="jxr_string">"second-"</span> + UUID.randomUUID()));
-<a class="jxr_linenumber" name="L101" href="#L101">101</a>         persist(<strong class="jxr_keyword">new</strong> User(<span class="jxr_string">"same-name"</span>, <span class="jxr_string">"First user"</span>, <span class="jxr_string">"unused-test-hash"</span>, first));
-<a class="jxr_linenumber" name="L102" href="#L102">102</a>         persist(<strong class="jxr_keyword">new</strong> User(<span class="jxr_string">"same-name"</span>, <span class="jxr_string">"Second user"</span>, <span class="jxr_string">"unused-test-hash"</span>, second));
-<a class="jxr_linenumber" name="L103" href="#L103">103</a>         entityManager.flush();
-<a class="jxr_linenumber" name="L104" href="#L104">104</a>         entityManager.clear();
-<a class="jxr_linenumber" name="L105" href="#L105">105</a>         assertThat(count(<span class="jxr_string">"User"</span>, <span class="jxr_string">"organisation.id"</span>, first.getId())).isEqualTo(1);
-<a class="jxr_linenumber" name="L106" href="#L106">106</a>         assertThat(count(<span class="jxr_string">"User"</span>, <span class="jxr_string">"organisation.id"</span>, second.getId())).isEqualTo(1);
-<a class="jxr_linenumber" name="L107" href="#L107">107</a> 
-<a class="jxr_linenumber" name="L108" href="#L108">108</a>         persist(<strong class="jxr_keyword">new</strong> User(<span class="jxr_string">"same-name"</span>, <span class="jxr_string">"Duplicate user"</span>, <span class="jxr_string">"unused-test-hash"</span>, entityManager.find(Tenant.<strong class="jxr_keyword">class</strong>, first.getId())));
-<a class="jxr_linenumber" name="L109" href="#L109">109</a>         assertThatThrownBy(() -&gt; entityManager.flush()).isInstanceOf(PersistenceException.<strong class="jxr_keyword">class</strong>);
-<a class="jxr_linenumber" name="L110" href="#L110">110</a>     }
-<a class="jxr_linenumber" name="L111" href="#L111">111</a> 
-<a class="jxr_linenumber" name="L112" href="#L112">112</a>     @Test
-<a class="jxr_linenumber" name="L113" href="#L113">113</a>     <strong class="jxr_keyword">void</strong> aUserMustBelongToAnOrganisation() {
-<a class="jxr_linenumber" name="L114" href="#L114">114</a>         assertThatThrownBy(() -&gt; {
-<a class="jxr_linenumber" name="L115" href="#L115">115</a>             persist(<strong class="jxr_keyword">new</strong> User(<span class="jxr_string">"orphan"</span>, <span class="jxr_string">"Orphan user"</span>, <span class="jxr_string">"unused-test-hash"</span>, <strong class="jxr_keyword">null</strong>));
-<a class="jxr_linenumber" name="L116" href="#L116">116</a>             entityManager.flush();
-<a class="jxr_linenumber" name="L117" href="#L117">117</a>         }).isInstanceOf(PersistenceException.<strong class="jxr_keyword">class</strong>);
-<a class="jxr_linenumber" name="L118" href="#L118">118</a>     }
-<a class="jxr_linenumber" name="L119" href="#L119">119</a> 
-<a class="jxr_linenumber" name="L120" href="#L120">120</a>     <strong class="jxr_keyword">private</strong> &lt;T&gt; T persist(T entity) {
-<a class="jxr_linenumber" name="L121" href="#L121">121</a>         entityManager.persist(entity);
-<a class="jxr_linenumber" name="L122" href="#L122">122</a>         <strong class="jxr_keyword">return</strong> entity;
-<a class="jxr_linenumber" name="L123" href="#L123">123</a>     }
-<a class="jxr_linenumber" name="L124" href="#L124">124</a> 
-<a class="jxr_linenumber" name="L125" href="#L125">125</a>     <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> persistVote(User user, VoteProposal proposal) {
-<a class="jxr_linenumber" name="L126" href="#L126">126</a>         Vote vote = <strong class="jxr_keyword">new</strong> Vote();
-<a class="jxr_linenumber" name="L127" href="#L127">127</a>         vote.setVoter(user);
-<a class="jxr_linenumber" name="L128" href="#L128">128</a>         vote.setProposal(proposal);
-<a class="jxr_linenumber" name="L129" href="#L129">129</a>         persist(vote);
-<a class="jxr_linenumber" name="L130" href="#L130">130</a>     }
-<a class="jxr_linenumber" name="L131" href="#L131">131</a> 
-<a class="jxr_linenumber" name="L132" href="#L132">132</a>     <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">long</strong> count(String entity, String reference, UUID id) {
-<a class="jxr_linenumber" name="L133" href="#L133">133</a>         <strong class="jxr_keyword">return</strong> entityManager.createQuery(<span class="jxr_string">"select count(e) from "</span> + entity + <span class="jxr_string">" e where e."</span> + reference + <span class="jxr_string">" = :id"</span>, Long.<strong class="jxr_keyword">class</strong>)
-<a class="jxr_linenumber" name="L134" href="#L134">134</a>                 .setParameter(<span class="jxr_string">"id"</span>, id).getSingleResult();
-<a class="jxr_linenumber" name="L135" href="#L135">135</a>     }
-<a class="jxr_linenumber" name="L136" href="#L136">136</a> }
+<a class="jxr_linenumber" name="L3" href="#L3">3</a>   <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.assertj.core.api.Assertions.assertThat;
+<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.assertj.core.api.Assertions.assertThatThrownBy;
+<a class="jxr_linenumber" name="L5" href="#L5">5</a>   
+<a class="jxr_linenumber" name="L6" href="#L6">6</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.gathering.Gathering;
+<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.invitation.UserToken;
+<a class="jxr_linenumber" name="L8" href="#L8">8</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.participation.Participation;
+<a class="jxr_linenumber" name="L9" href="#L9">9</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.settings.tenant.Setting;
+<a class="jxr_linenumber" name="L10" href="#L10">10</a>  <strong class="jxr_keyword">import</strong> de.voteeasy.settings.tenant.SettingType;
+<a class="jxr_linenumber" name="L11" href="#L11">11</a>  <strong class="jxr_keyword">import</strong> de.voteeasy.tenant.Tenant;
+<a class="jxr_linenumber" name="L12" href="#L12">12</a>  <strong class="jxr_keyword">import</strong> de.voteeasy.user.User;
+<a class="jxr_linenumber" name="L13" href="#L13">13</a>  <strong class="jxr_keyword">import</strong> de.voteeasy.votes.Vote;
+<a class="jxr_linenumber" name="L14" href="#L14">14</a>  <strong class="jxr_keyword">import</strong> de.voteeasy.votes.VoteProposal;
+<a class="jxr_linenumber" name="L15" href="#L15">15</a>  <strong class="jxr_keyword">import</strong> jakarta.persistence.EntityManager;
+<a class="jxr_linenumber" name="L16" href="#L16">16</a>  <strong class="jxr_keyword">import</strong> jakarta.persistence.PersistenceException;
+<a class="jxr_linenumber" name="L17" href="#L17">17</a>  <strong class="jxr_keyword">import</strong> jakarta.persistence.metamodel.Attribute;
+<a class="jxr_linenumber" name="L18" href="#L18">18</a>  <strong class="jxr_keyword">import</strong> java.util.UUID;
+<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> java.util.stream.Stream;
+<a class="jxr_linenumber" name="L20" href="#L20">20</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.api.Test;
+<a class="jxr_linenumber" name="L21" href="#L21">21</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.params.ParameterizedTest;
+<a class="jxr_linenumber" name="L22" href="#L22">22</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.params.provider.Arguments;
+<a class="jxr_linenumber" name="L23" href="#L23">23</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.params.provider.MethodSource;
+<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <strong class="jxr_keyword">import</strong> org.springframework.beans.factory.annotation.Autowired;
+<a class="jxr_linenumber" name="L25" href="#L25">25</a>  <strong class="jxr_keyword">import</strong> org.springframework.transaction.annotation.Transactional;
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>  
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>  @Transactional
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <strong class="jxr_keyword">class</strong> <a name="EntityRelationshipITests" href="../../de/voteeasy/EntityRelationshipITests.html#EntityRelationshipITests">EntityRelationshipITests</a> <strong class="jxr_keyword">extends</strong> <a name="AbstractIT" href="../../de/voteeasy/AbstractIT.html#AbstractIT">AbstractIT</a> {
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>    @Autowired <strong class="jxr_keyword">private</strong> EntityManager entityManager;
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>  
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>    <strong class="jxr_keyword">static</strong> Stream&lt;Arguments&gt; sharedReferences() {
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>      <strong class="jxr_keyword">return</strong> Stream.of(
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>          Arguments.of(User.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"organisation"</span>),
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>          Arguments.of(Gathering.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"organisation"</span>),
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>          Arguments.of(Gathering.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"startedBy"</span>),
+<a class="jxr_linenumber" name="L36" href="#L36">36</a>          Arguments.of(Participation.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"owner"</span>),
+<a class="jxr_linenumber" name="L37" href="#L37">37</a>          Arguments.of(Participation.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"event"</span>),
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>          Arguments.of(UserToken.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"organisation"</span>),
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>          Arguments.of(Setting.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"createdBy"</span>),
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>          Arguments.of(Setting.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"tenant"</span>),
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>          Arguments.of(Vote.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"voter"</span>),
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>          Arguments.of(Vote.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"proposal"</span>));
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>    }
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>  
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>    @ParameterizedTest(name = <span class="jxr_string">"{0}.{1} permits a shared target"</span>)
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>    @MethodSource(<span class="jxr_string">"sharedReferences"</span>)
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>    <strong class="jxr_keyword">void</strong> sharedReferencesAreMappedAsManyToOne(Class&lt;?&gt; entity, String attribute) {
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>      <em class="jxr_comment">// Persistence alone would not detect an incorrect annotation against a Liquibase-managed</em>
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>      <em class="jxr_comment">// schema.</em>
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>      assertThat(
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>              entityManager
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>                  .getMetamodel()
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>                  .entity(entity)
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>                  .getSingularAttribute(attribute)
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>                  .getPersistentAttributeType())
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>          .isEqualTo(Attribute.PersistentAttributeType.MANY_TO_ONE);
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>    }
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>    @Test
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>    <strong class="jxr_keyword">void</strong> multipleRecordsCanReferenceTheSameOrganisationUserMeetingAndProposal() {
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>      Tenant organisation = persist(<strong class="jxr_keyword">new</strong> Tenant(<span class="jxr_string">"relationships-"</span> + UUID.randomUUID()));
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>      User alice = persist(<strong class="jxr_keyword">new</strong> User(<span class="jxr_string">"alice"</span>, <span class="jxr_string">"Alice"</span>, <span class="jxr_string">"unused-test-hash"</span>, organisation));
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>      User bob = persist(<strong class="jxr_keyword">new</strong> User(<span class="jxr_string">"bob"</span>, <span class="jxr_string">"Bob"</span>, <span class="jxr_string">"unused-test-hash"</span>, organisation));
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>      Gathering first = persist(<strong class="jxr_keyword">new</strong> Gathering(<span class="jxr_string">"First meeting"</span>, organisation, alice));
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>      Gathering second = persist(<strong class="jxr_keyword">new</strong> Gathering(<span class="jxr_string">"Second meeting"</span>, organisation, alice));
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>      VoteProposal firstProposal =
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>          persist(VoteProposal.builder().name(<span class="jxr_string">"First proposal"</span>).gathering(first).build());
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>      VoteProposal secondProposal =
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>          persist(VoteProposal.builder().name(<span class="jxr_string">"Second proposal"</span>).gathering(second).build());
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>      Participation ended = <strong class="jxr_keyword">new</strong> Participation(alice, first);
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>      ended.setStoppedAt(System.currentTimeMillis());
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>      persist(ended);
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>      persist(<strong class="jxr_keyword">new</strong> Participation(alice, first));
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>      persist(<strong class="jxr_keyword">new</strong> Participation(bob, first));
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>      persist(<strong class="jxr_keyword">new</strong> Participation(alice, second));
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>      persist(
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>          UserToken.builder().token(UUID.randomUUID().toString()).organisation(organisation).build());
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>      persist(
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>          UserToken.builder().token(UUID.randomUUID().toString()).organisation(organisation).build());
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>      persist(
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>          Setting.builder()
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>              .key(<span class="jxr_string">"first.setting"</span>)
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>              .value(<span class="jxr_string">"first"</span>)
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>              .type(SettingType.ALPHANUMERIC)
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>              .createdBy(alice)
+<a class="jxr_linenumber" name="L87" href="#L87">87</a>              .tenant(organisation)
+<a class="jxr_linenumber" name="L88" href="#L88">88</a>              .build());
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>      persist(
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>          Setting.builder()
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>              .key(<span class="jxr_string">"second.setting"</span>)
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>              .value(<span class="jxr_string">"second"</span>)
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>              .type(SettingType.ALPHANUMERIC)
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>              .createdBy(alice)
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>              .tenant(organisation)
+<a class="jxr_linenumber" name="L96" href="#L96">96</a>              .build());
+<a class="jxr_linenumber" name="L97" href="#L97">97</a>      persistVote(alice, firstProposal);
+<a class="jxr_linenumber" name="L98" href="#L98">98</a>      persistVote(bob, firstProposal);
+<a class="jxr_linenumber" name="L99" href="#L99">99</a>      persistVote(alice, secondProposal);
+<a class="jxr_linenumber" name="L100" href="#L100">100</a> 
+<a class="jxr_linenumber" name="L101" href="#L101">101</a>     entityManager.flush();
+<a class="jxr_linenumber" name="L102" href="#L102">102</a>     entityManager.clear();
+<a class="jxr_linenumber" name="L103" href="#L103">103</a> 
+<a class="jxr_linenumber" name="L104" href="#L104">104</a>     assertThat(count(<span class="jxr_string">"User"</span>, <span class="jxr_string">"organisation.id"</span>, organisation.getId())).isEqualTo(2);
+<a class="jxr_linenumber" name="L105" href="#L105">105</a>     assertThat(count(<span class="jxr_string">"Gathering"</span>, <span class="jxr_string">"organisation.id"</span>, organisation.getId())).isEqualTo(2);
+<a class="jxr_linenumber" name="L106" href="#L106">106</a>     assertThat(count(<span class="jxr_string">"Gathering"</span>, <span class="jxr_string">"startedBy.id"</span>, alice.getId())).isEqualTo(2);
+<a class="jxr_linenumber" name="L107" href="#L107">107</a>     assertThat(count(<span class="jxr_string">"Participation"</span>, <span class="jxr_string">"owner.id"</span>, alice.getId())).isEqualTo(3);
+<a class="jxr_linenumber" name="L108" href="#L108">108</a>     assertThat(count(<span class="jxr_string">"Participation"</span>, <span class="jxr_string">"event.id"</span>, first.getId())).isEqualTo(3);
+<a class="jxr_linenumber" name="L109" href="#L109">109</a>     assertThat(count(<span class="jxr_string">"UserToken"</span>, <span class="jxr_string">"organisation.id"</span>, organisation.getId())).isEqualTo(2);
+<a class="jxr_linenumber" name="L110" href="#L110">110</a>     assertThat(count(<span class="jxr_string">"Setting"</span>, <span class="jxr_string">"createdBy.id"</span>, alice.getId())).isEqualTo(2);
+<a class="jxr_linenumber" name="L111" href="#L111">111</a>     assertThat(count(<span class="jxr_string">"Setting"</span>, <span class="jxr_string">"tenant.id"</span>, organisation.getId())).isEqualTo(2);
+<a class="jxr_linenumber" name="L112" href="#L112">112</a>     assertThat(count(<span class="jxr_string">"Vote"</span>, <span class="jxr_string">"voter.id"</span>, alice.getId())).isEqualTo(2);
+<a class="jxr_linenumber" name="L113" href="#L113">113</a>     assertThat(count(<span class="jxr_string">"Vote"</span>, <span class="jxr_string">"proposal.id"</span>, firstProposal.getId())).isEqualTo(2);
+<a class="jxr_linenumber" name="L114" href="#L114">114</a>   }
+<a class="jxr_linenumber" name="L115" href="#L115">115</a> 
+<a class="jxr_linenumber" name="L116" href="#L116">116</a>   @Test
+<a class="jxr_linenumber" name="L117" href="#L117">117</a>   <strong class="jxr_keyword">void</strong> usernamesRemainUniqueWithinAnOrganisationButCanBeReusedInAnother() {
+<a class="jxr_linenumber" name="L118" href="#L118">118</a>     Tenant first = persist(<strong class="jxr_keyword">new</strong> Tenant(<span class="jxr_string">"first-"</span> + UUID.randomUUID()));
+<a class="jxr_linenumber" name="L119" href="#L119">119</a>     Tenant second = persist(<strong class="jxr_keyword">new</strong> Tenant(<span class="jxr_string">"second-"</span> + UUID.randomUUID()));
+<a class="jxr_linenumber" name="L120" href="#L120">120</a>     persist(<strong class="jxr_keyword">new</strong> User(<span class="jxr_string">"same-name"</span>, <span class="jxr_string">"First user"</span>, <span class="jxr_string">"unused-test-hash"</span>, first));
+<a class="jxr_linenumber" name="L121" href="#L121">121</a>     persist(<strong class="jxr_keyword">new</strong> User(<span class="jxr_string">"same-name"</span>, <span class="jxr_string">"Second user"</span>, <span class="jxr_string">"unused-test-hash"</span>, second));
+<a class="jxr_linenumber" name="L122" href="#L122">122</a>     entityManager.flush();
+<a class="jxr_linenumber" name="L123" href="#L123">123</a>     entityManager.clear();
+<a class="jxr_linenumber" name="L124" href="#L124">124</a>     assertThat(count(<span class="jxr_string">"User"</span>, <span class="jxr_string">"organisation.id"</span>, first.getId())).isEqualTo(1);
+<a class="jxr_linenumber" name="L125" href="#L125">125</a>     assertThat(count(<span class="jxr_string">"User"</span>, <span class="jxr_string">"organisation.id"</span>, second.getId())).isEqualTo(1);
+<a class="jxr_linenumber" name="L126" href="#L126">126</a> 
+<a class="jxr_linenumber" name="L127" href="#L127">127</a>     persist(
+<a class="jxr_linenumber" name="L128" href="#L128">128</a>         <strong class="jxr_keyword">new</strong> User(
+<a class="jxr_linenumber" name="L129" href="#L129">129</a>             <span class="jxr_string">"same-name"</span>,
+<a class="jxr_linenumber" name="L130" href="#L130">130</a>             <span class="jxr_string">"Duplicate user"</span>,
+<a class="jxr_linenumber" name="L131" href="#L131">131</a>             <span class="jxr_string">"unused-test-hash"</span>,
+<a class="jxr_linenumber" name="L132" href="#L132">132</a>             entityManager.find(Tenant.<strong class="jxr_keyword">class</strong>, first.getId())));
+<a class="jxr_linenumber" name="L133" href="#L133">133</a>     assertThatThrownBy(() -&gt; entityManager.flush()).isInstanceOf(PersistenceException.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L134" href="#L134">134</a>   }
+<a class="jxr_linenumber" name="L135" href="#L135">135</a> 
+<a class="jxr_linenumber" name="L136" href="#L136">136</a>   @Test
+<a class="jxr_linenumber" name="L137" href="#L137">137</a>   <strong class="jxr_keyword">void</strong> aUserMustBelongToAnOrganisation() {
+<a class="jxr_linenumber" name="L138" href="#L138">138</a>     assertThatThrownBy(
+<a class="jxr_linenumber" name="L139" href="#L139">139</a>             () -&gt; {
+<a class="jxr_linenumber" name="L140" href="#L140">140</a>               persist(<strong class="jxr_keyword">new</strong> User(<span class="jxr_string">"orphan"</span>, <span class="jxr_string">"Orphan user"</span>, <span class="jxr_string">"unused-test-hash"</span>, <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L141" href="#L141">141</a>               entityManager.flush();
+<a class="jxr_linenumber" name="L142" href="#L142">142</a>             })
+<a class="jxr_linenumber" name="L143" href="#L143">143</a>         .isInstanceOf(PersistenceException.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L144" href="#L144">144</a>   }
+<a class="jxr_linenumber" name="L145" href="#L145">145</a> 
+<a class="jxr_linenumber" name="L146" href="#L146">146</a>   <strong class="jxr_keyword">private</strong> &lt;T&gt; T persist(T entity) {
+<a class="jxr_linenumber" name="L147" href="#L147">147</a>     entityManager.persist(entity);
+<a class="jxr_linenumber" name="L148" href="#L148">148</a>     <strong class="jxr_keyword">return</strong> entity;
+<a class="jxr_linenumber" name="L149" href="#L149">149</a>   }
+<a class="jxr_linenumber" name="L150" href="#L150">150</a> 
+<a class="jxr_linenumber" name="L151" href="#L151">151</a>   <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> persistVote(User user, VoteProposal proposal) {
+<a class="jxr_linenumber" name="L152" href="#L152">152</a>     Vote vote = <strong class="jxr_keyword">new</strong> Vote();
+<a class="jxr_linenumber" name="L153" href="#L153">153</a>     vote.setVoter(user);
+<a class="jxr_linenumber" name="L154" href="#L154">154</a>     vote.setProposal(proposal);
+<a class="jxr_linenumber" name="L155" href="#L155">155</a>     persist(vote);
+<a class="jxr_linenumber" name="L156" href="#L156">156</a>   }
+<a class="jxr_linenumber" name="L157" href="#L157">157</a> 
+<a class="jxr_linenumber" name="L158" href="#L158">158</a>   <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">long</strong> count(String entity, String reference, UUID id) {
+<a class="jxr_linenumber" name="L159" href="#L159">159</a>     <strong class="jxr_keyword">return</strong> entityManager
+<a class="jxr_linenumber" name="L160" href="#L160">160</a>         .createQuery(
+<a class="jxr_linenumber" name="L161" href="#L161">161</a>             <span class="jxr_string">"select count(e) from "</span> + entity + <span class="jxr_string">" e where e."</span> + reference + <span class="jxr_string">" = :id"</span>, Long.<strong class="jxr_keyword">class</strong>)
+<a class="jxr_linenumber" name="L162" href="#L162">162</a>         .setParameter(<span class="jxr_string">"id"</span>, id)
+<a class="jxr_linenumber" name="L163" href="#L163">163</a>         .getSingleResult();
+<a class="jxr_linenumber" name="L164" href="#L164">164</a>   }
+<a class="jxr_linenumber" name="L165" href="#L165">165</a> }
 </pre>
 <hr/>
 <div id="footer">© 2020–2026 <a href="https://voteeasy.aiki-it.de">VoteEasy</a></div>

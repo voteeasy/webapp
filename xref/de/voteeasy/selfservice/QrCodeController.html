@@ -8,8 +8,8 @@
 <div id="overview"><a href="../../../../apidocs/de/voteeasy/selfservice/QrCodeController.html">View Javadoc</a></div><pre>
 <a class="jxr_linenumber" name="L1" href="#L1">1</a>   <strong class="jxr_keyword">package</strong> de.voteeasy.selfservice;
 <a class="jxr_linenumber" name="L2" href="#L2">2</a>   
-<a class="jxr_linenumber" name="L3" href="#L3">3</a>   
-<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <strong class="jxr_keyword">import</strong> jakarta.servlet.http.HttpServletRequest;
+<a class="jxr_linenumber" name="L3" href="#L3">3</a>   <strong class="jxr_keyword">import</strong> jakarta.servlet.http.HttpServletRequest;
+<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <strong class="jxr_keyword">import</strong> java.util.Optional;
 <a class="jxr_linenumber" name="L5" href="#L5">5</a>   <strong class="jxr_keyword">import</strong> lombok.extern.slf4j.Slf4j;
 <a class="jxr_linenumber" name="L6" href="#L6">6</a>   <strong class="jxr_keyword">import</strong> org.springframework.beans.factory.annotation.Autowired;
 <a class="jxr_linenumber" name="L7" href="#L7">7</a>   <strong class="jxr_keyword">import</strong> org.springframework.http.MediaType;
@@ -21,44 +21,54 @@
 <a class="jxr_linenumber" name="L13" href="#L13">13</a>  <strong class="jxr_keyword">import</strong> org.springframework.web.bind.annotation.RequestMethod;
 <a class="jxr_linenumber" name="L14" href="#L14">14</a>  <strong class="jxr_keyword">import</strong> org.springframework.web.bind.annotation.RequestParam;
 <a class="jxr_linenumber" name="L15" href="#L15">15</a>  
-<a class="jxr_linenumber" name="L16" href="#L16">16</a>  <strong class="jxr_keyword">import</strong> java.util.Optional;
-<a class="jxr_linenumber" name="L17" href="#L17">17</a>  
-<a class="jxr_linenumber" name="L18" href="#L18">18</a>  @Controller
-<a class="jxr_linenumber" name="L19" href="#L19">19</a>  @Slf4j
-<a class="jxr_linenumber" name="L20" href="#L20">20</a>  @RequestMapping(<span class="jxr_string">"qr"</span>)
-<a class="jxr_linenumber" name="L21" href="#L21">21</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">class</strong> <a name="QrCodeController" href="../../../de/voteeasy/selfservice/QrCodeController.html#QrCodeController">QrCodeController</a> {
+<a class="jxr_linenumber" name="L16" href="#L16">16</a>  @Controller
+<a class="jxr_linenumber" name="L17" href="#L17">17</a>  @Slf4j
+<a class="jxr_linenumber" name="L18" href="#L18">18</a>  @RequestMapping(<span class="jxr_string">"qr"</span>)
+<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">class</strong> <a name="QrCodeController" href="../../../de/voteeasy/selfservice/QrCodeController.html#QrCodeController">QrCodeController</a> {
+<a class="jxr_linenumber" name="L20" href="#L20">20</a>  
+<a class="jxr_linenumber" name="L21" href="#L21">21</a>    <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="QrCodeService" href="../../../de/voteeasy/selfservice/QrCodeService.html#QrCodeService">QrCodeService</a> qrCodeService;
 <a class="jxr_linenumber" name="L22" href="#L22">22</a>  
-<a class="jxr_linenumber" name="L23" href="#L23">23</a>      <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="QrCodeService" href="../../../de/voteeasy/selfservice/QrCodeService.html#QrCodeService">QrCodeService</a> qrCodeService;
-<a class="jxr_linenumber" name="L24" href="#L24">24</a>  
-<a class="jxr_linenumber" name="L25" href="#L25">25</a>      @Autowired
-<a class="jxr_linenumber" name="L26" href="#L26">26</a>      <strong class="jxr_keyword">public</strong> <a name="QrCodeController" href="../../../de/voteeasy/selfservice/QrCodeController.html#QrCodeController">QrCodeController</a>(<a name="QrCodeService" href="../../../de/voteeasy/selfservice/QrCodeService.html#QrCodeService">QrCodeService</a> qrCodeService) {
-<a class="jxr_linenumber" name="L27" href="#L27">27</a>          <strong class="jxr_keyword">this</strong>.qrCodeService = qrCodeService;
-<a class="jxr_linenumber" name="L28" href="#L28">28</a>      }
-<a class="jxr_linenumber" name="L29" href="#L29">29</a>  
-<a class="jxr_linenumber" name="L30" href="#L30">30</a>      <em class="jxr_comment">// Query parameters keep slashes and other reserved characters out of path segments.</em>
-<a class="jxr_linenumber" name="L31" href="#L31">31</a>      @GetMapping
-<a class="jxr_linenumber" name="L32" href="#L32">32</a>      <strong class="jxr_keyword">public</strong> ResponseEntity&lt;byte[]&gt; generateQrCode(HttpServletRequest request,
-<a class="jxr_linenumber" name="L33" href="#L33">33</a>                                                 @RequestParam String tenant,
-<a class="jxr_linenumber" name="L34" href="#L34">34</a>                                                 @RequestParam String user,
-<a class="jxr_linenumber" name="L35" href="#L35">35</a>                                                 @RequestParam String password,
-<a class="jxr_linenumber" name="L36" href="#L36">36</a>                                                 @RequestParam Optional&lt;String&gt; ink,
-<a class="jxr_linenumber" name="L37" href="#L37">37</a>                                                 @RequestParam Optional&lt;String&gt; paper) {
-<a class="jxr_linenumber" name="L38" href="#L38">38</a>          <strong class="jxr_keyword">return</strong> generateQrCodeWithExternalParameters(request, tenant, user, password, ink, paper);
-<a class="jxr_linenumber" name="L39" href="#L39">39</a>      }
-<a class="jxr_linenumber" name="L40" href="#L40">40</a>  
-<a class="jxr_linenumber" name="L41" href="#L41">41</a>      <em class="jxr_comment">// Retain existing path-based links for backwards compatibility.</em>
-<a class="jxr_linenumber" name="L42" href="#L42">42</a>      @RequestMapping(method = RequestMethod.GET, value = {
-<a class="jxr_linenumber" name="L43" href="#L43">43</a>              <em class="jxr_comment">// with default/fallback colors</em>
-<a class="jxr_linenumber" name="L44" href="#L44">44</a>              <span class="jxr_string">"/{tenant}/{user}/{password}"</span>,
-<a class="jxr_linenumber" name="L45" href="#L45">45</a>              <em class="jxr_comment">// with custom colors</em>
-<a class="jxr_linenumber" name="L46" href="#L46">46</a>              <span class="jxr_string">"/{tenant}/{user}/{password}/{ink}/{paper}"</span>})
-<a class="jxr_linenumber" name="L47" href="#L47">47</a>      <strong class="jxr_keyword">public</strong> ResponseEntity&lt;byte[]&gt; generateQrCodeWithExternalParameters(HttpServletRequest request, @PathVariable String tenant, @PathVariable String user, @PathVariable String password, @PathVariable Optional&lt;String&gt; ink, @PathVariable Optional&lt;String&gt; paper) {
-<a class="jxr_linenumber" name="L48" href="#L48">48</a>          <strong class="jxr_keyword">return</strong> ResponseEntity.ok().contentType(MediaType.IMAGE_PNG).body( <em class="jxr_comment">//</em>
-<a class="jxr_linenumber" name="L49" href="#L49">49</a>                  <strong class="jxr_keyword">this</strong>.qrCodeService.renderQrCode(request, <em class="jxr_comment">//</em>
-<a class="jxr_linenumber" name="L50" href="#L50">50</a>                          <strong class="jxr_keyword">new</strong> QrCodeService.QrCodeParameter(tenant, user, password, ink, paper)));
-<a class="jxr_linenumber" name="L51" href="#L51">51</a>      }
-<a class="jxr_linenumber" name="L52" href="#L52">52</a>  
-<a class="jxr_linenumber" name="L53" href="#L53">53</a>  }
+<a class="jxr_linenumber" name="L23" href="#L23">23</a>    @Autowired
+<a class="jxr_linenumber" name="L24" href="#L24">24</a>    <strong class="jxr_keyword">public</strong> <a name="QrCodeController" href="../../../de/voteeasy/selfservice/QrCodeController.html#QrCodeController">QrCodeController</a>(<strong class="jxr_keyword">final</strong> <a name="QrCodeService" href="../../../de/voteeasy/selfservice/QrCodeService.html#QrCodeService">QrCodeService</a> qrCodeService) {
+<a class="jxr_linenumber" name="L25" href="#L25">25</a>      <strong class="jxr_keyword">this</strong>.qrCodeService = qrCodeService;
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>    }
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>  
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>    <em class="jxr_comment">// Query parameters keep slashes and other reserved characters out of path segments.</em>
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>    @GetMapping
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>    <strong class="jxr_keyword">public</strong> ResponseEntity&lt;byte[]&gt; generateQrCode(
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>        <strong class="jxr_keyword">final</strong> HttpServletRequest request,
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>        @RequestParam <strong class="jxr_keyword">final</strong> String tenant,
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>        @RequestParam <strong class="jxr_keyword">final</strong> String user,
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>        @RequestParam <strong class="jxr_keyword">final</strong> String password,
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>        @RequestParam <strong class="jxr_keyword">final</strong> Optional&lt;String&gt; ink,
+<a class="jxr_linenumber" name="L36" href="#L36">36</a>        @RequestParam <strong class="jxr_keyword">final</strong> Optional&lt;String&gt; paper) {
+<a class="jxr_linenumber" name="L37" href="#L37">37</a>      <strong class="jxr_keyword">return</strong> generateQrCodeWithExternalParameters(request, tenant, user, password, ink, paper);
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>    }
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>  
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>    <em class="jxr_comment">// Retain existing path-based links for backwards compatibility.</em>
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>    @RequestMapping(
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>        method = RequestMethod.GET,
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>        value = {
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>          <em class="jxr_comment">// with default/fallback colors</em>
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>          <span class="jxr_string">"/{tenant}/{user}/{password}"</span>,
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>          <em class="jxr_comment">// with custom colors</em>
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>          <span class="jxr_string">"/{tenant}/{user}/{password}/{ink}/{paper}"</span>
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>        })
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>    <strong class="jxr_keyword">public</strong> ResponseEntity&lt;byte[]&gt; generateQrCodeWithExternalParameters(
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>        <strong class="jxr_keyword">final</strong> HttpServletRequest request,
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>        @PathVariable <strong class="jxr_keyword">final</strong> String tenant,
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>        @PathVariable <strong class="jxr_keyword">final</strong> String user,
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>        @PathVariable <strong class="jxr_keyword">final</strong> String password,
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>        @PathVariable <strong class="jxr_keyword">final</strong> Optional&lt;String&gt; ink,
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>        @PathVariable <strong class="jxr_keyword">final</strong> Optional&lt;String&gt; paper) {
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>      <strong class="jxr_keyword">return</strong> ResponseEntity.ok()
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>          .contentType(MediaType.IMAGE_PNG)
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>          .body( <em class="jxr_comment">//</em>
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>              <strong class="jxr_keyword">this</strong>.qrCodeService.renderQrCode(
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>                  request, <em class="jxr_comment">//</em>
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>                  <strong class="jxr_keyword">new</strong> QrCodeService.QrCodeParameter(tenant, user, password, ink, paper)));
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>    }
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  }
 </pre>
 <hr/>
 <div id="footer">© 2020–2026 <a href="https://voteeasy.aiki-it.de">VoteEasy</a></div>

@@ -46,6 +46,7 @@
     <li><a href="project-info.html"><span class="icon-chevron-right"></span>Project Information</a></li>
     <li><a href="project-reports.html"><span class="icon-chevron-down"></span>Project Reports</a>
      <ul class="nav nav-list">
+      <li><a href="spotless.html">Spotless</a></li>
       <li><a href="dependency-updates-report.html">Dependency Updates Report</a></li>
       <li><a href="plugin-updates-report.html">Plugin Updates Report</a></li>
       <li><a href="property-updates-report.html">Property Updates Report</a></li>
@@ -219,7 +220,7 @@
 <td>new de.voteeasy.UserAndParticipationControllerAdvice(ApplicationUserService, ParticipationService, HttpServletRequest) may expose internal representation by storing an externally mutable object into UserAndParticipationControllerAdvice.participationService</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/UserAndParticipationControllerAdvice.html#L22">22</a></td>
+<td><a href="xref/de/voteeasy/UserAndParticipationControllerAdvice.html#L25">25</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.admin.AdminService"></a><section>
 <h2>de.voteeasy.admin.AdminService</h2>
 <table class="table table-striped">
@@ -233,25 +234,25 @@
 <td>new de.voteeasy.admin.AdminService(GatheringRepository, UserRepository, RoleRepository, VoteProposalRepository, VoteRepository, TenantRepository, OptionRepository, ParticipationRepository, UserTokenRepository, SettingRepository) may expose internal representation by storing an externally mutable object into AdminService.participationRepository</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/admin/AdminService.html#L44">44</a></td>
+<td><a href="xref/de/voteeasy/admin/AdminService.html#L53">53</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>new de.voteeasy.admin.AdminService(GatheringRepository, UserRepository, RoleRepository, VoteProposalRepository, VoteRepository, TenantRepository, OptionRepository, ParticipationRepository, UserTokenRepository, SettingRepository) may expose internal representation by storing an externally mutable object into AdminService.settingRepository</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/admin/AdminService.html#L46">46</a></td>
+<td><a href="xref/de/voteeasy/admin/AdminService.html#L55">55</a></td>
 <td>Medium</td></tr>
 <tr class="b">
 <td>new de.voteeasy.admin.AdminService(GatheringRepository, UserRepository, RoleRepository, VoteProposalRepository, VoteRepository, TenantRepository, OptionRepository, ParticipationRepository, UserTokenRepository, SettingRepository) may expose internal representation by storing an externally mutable object into AdminService.userRepository</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/admin/AdminService.html#L38">38</a></td>
+<td><a href="xref/de/voteeasy/admin/AdminService.html#L47">47</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>new de.voteeasy.admin.AdminService(GatheringRepository, UserRepository, RoleRepository, VoteProposalRepository, VoteRepository, TenantRepository, OptionRepository, ParticipationRepository, UserTokenRepository, SettingRepository) may expose internal representation by storing an externally mutable object into AdminService.voteRepository</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/admin/AdminService.html#L41">41</a></td>
+<td><a href="xref/de/voteeasy/admin/AdminService.html#L50">50</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.configuration.AuthenticationConfiguration"></a><section>
 <h2>de.voteeasy.configuration.AuthenticationConfiguration</h2>
 <table class="table table-striped">
@@ -265,19 +266,19 @@
 <td>new de.voteeasy.configuration.AuthenticationConfiguration(UserDetailsService, LeaveEventsUponLogoutSuccessHandler, DataSource) may expose internal representation by storing an externally mutable object into AuthenticationConfiguration.dataSource</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/configuration/AuthenticationConfiguration.html#L50">50</a></td>
+<td><a href="xref/de/voteeasy/configuration/AuthenticationConfiguration.html#L52">52</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>new de.voteeasy.configuration.AuthenticationConfiguration(UserDetailsService, LeaveEventsUponLogoutSuccessHandler, DataSource) may expose internal representation by storing an externally mutable object into AuthenticationConfiguration.leaveEventsUponLogoutSuccessHandler</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/configuration/AuthenticationConfiguration.html#L49">49</a></td>
+<td><a href="xref/de/voteeasy/configuration/AuthenticationConfiguration.html#L51">51</a></td>
 <td>Medium</td></tr>
 <tr class="b">
 <td>Null passed for non-null parameter of authenticationManager(HttpSecurity) in de.voteeasy.configuration.AuthenticationConfiguration.loginTenantAuthenticationFilter(RememberMeServices)</td>
 <td>CORRECTNESS</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#NP_NULL_PARAM_DEREF_ALL_TARGETS_DANGEROUS">NP_NULL_PARAM_DEREF_ALL_TARGETS_DANGEROUS</a></td>
-<td><a href="xref/de/voteeasy/configuration/AuthenticationConfiguration.html#L119">119</a></td>
+<td><a href="xref/de/voteeasy/configuration/AuthenticationConfiguration.html#L137">137</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.gathering.Gathering"></a><section>
 <h2>de.voteeasy.gathering.Gathering</h2>
 <table class="table table-striped">
@@ -329,13 +330,13 @@
 <td>Persistent objects as MVC parameter could allow attacker to set fields that the developer never intended to be set via request parameters.</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#ENTITY_MASS_ASSIGNMENT">ENTITY_MASS_ASSIGNMENT</a></td>
-<td><a href="xref/de/voteeasy/gathering/GatheringController.html#L60">60-66</a></td>
+<td><a href="xref/de/voteeasy/gathering/GatheringController.html#L62">62-68</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>Persistent objects as MVC parameter could allow attacker to set fields that the developer never intended to be set via request parameters.</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#ENTITY_MASS_ASSIGNMENT">ENTITY_MASS_ASSIGNMENT</a></td>
-<td><a href="xref/de/voteeasy/gathering/GatheringController.html#L54">54</a></td>
+<td><a href="xref/de/voteeasy/gathering/GatheringController.html#L56">56</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.gathering.GatheringService"></a><section>
 <h2>de.voteeasy.gathering.GatheringService</h2>
 <table class="table table-striped">
@@ -349,31 +350,31 @@
 <td>This use of org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#CRLF_INJECTION_LOGS">CRLF_INJECTION_LOGS</a></td>
-<td><a href="xref/de/voteeasy/gathering/GatheringService.html#L75">75</a></td>
+<td><a href="xref/de/voteeasy/gathering/GatheringService.html#L79">79</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>new de.voteeasy.gathering.GatheringService(GatheringRepository, VoteService, ApplicationUserService, ParticipationService) may expose internal representation by storing an externally mutable object into GatheringService.participationService</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/gathering/GatheringService.html#L40">40</a></td>
+<td><a href="xref/de/voteeasy/gathering/GatheringService.html#L43">43</a></td>
 <td>Medium</td></tr>
 <tr class="b">
 <td>new de.voteeasy.gathering.GatheringService(GatheringRepository, VoteService, ApplicationUserService, ParticipationService) may expose internal representation by storing an externally mutable object into GatheringService.voteService</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/gathering/GatheringService.html#L38">38</a></td>
+<td><a href="xref/de/voteeasy/gathering/GatheringService.html#L41">41</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>Possible null pointer dereference in de.voteeasy.gathering.GatheringService.deleteCascadinglyWithoutTenantCheck(Tenant) due to return value of called method</td>
 <td>STYLE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE">NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE</a></td>
-<td><a href="xref/de/voteeasy/gathering/GatheringService.html#L92">92</a></td>
+<td><a href="xref/de/voteeasy/gathering/GatheringService.html#L100">100</a></td>
 <td>Medium</td></tr>
 <tr class="b">
 <td>Possible null pointer dereference in de.voteeasy.gathering.GatheringService.deleteCascadinglyWithoutTenantCheck(UUID) due to return value of called method</td>
 <td>STYLE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE">NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE</a></td>
-<td><a href="xref/de/voteeasy/gathering/GatheringService.html#L121">121</a></td>
+<td><a href="xref/de/voteeasy/gathering/GatheringService.html#L133">133</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.invitation.UserTokenController"></a><section>
 <h2>de.voteeasy.invitation.UserTokenController</h2>
 <table class="table table-striped">
@@ -387,19 +388,19 @@
 <td>new de.voteeasy.invitation.UserTokenController(UserTokenService, ApplicationUserService, UserTokenCSVService, UserTokenExcelService, TenantService) may expose internal representation by storing an externally mutable object into UserTokenController.tenantService</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/invitation/UserTokenController.html#L46">46</a></td>
+<td><a href="xref/de/voteeasy/invitation/UserTokenController.html#L50">50</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>new de.voteeasy.invitation.UserTokenController(UserTokenService, ApplicationUserService, UserTokenCSVService, UserTokenExcelService, TenantService) may expose internal representation by storing an externally mutable object into UserTokenController.userTokenService</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/invitation/UserTokenController.html#L42">42</a></td>
+<td><a href="xref/de/voteeasy/invitation/UserTokenController.html#L46">46</a></td>
 <td>Medium</td></tr>
 <tr class="b">
 <td>Unrestricted Spring's RequestMapping makes the method vulnerable to CSRF attacks</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#SPRING_CSRF_UNRESTRICTED_REQUEST_MAPPING">SPRING_CSRF_UNRESTRICTED_REQUEST_MAPPING</a></td>
-<td><a href="xref/de/voteeasy/invitation/UserTokenController.html#L51">51-70</a></td>
+<td><a href="xref/de/voteeasy/invitation/UserTokenController.html#L55">55-76</a></td>
 <td>High</td></tr></table></section><a name="de.voteeasy.invitation.UserTokenRegistrationController"></a><section>
 <h2>de.voteeasy.invitation.UserTokenRegistrationController</h2>
 <table class="table table-striped">
@@ -427,7 +428,7 @@
 <td>new de.voteeasy.invitation.UserTokenService(UserTokenRepository, ApplicationUserService, ReadSettingService, TenantService) may expose internal representation by storing an externally mutable object into UserTokenService.tenantService</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/invitation/UserTokenService.html#L45">45</a></td>
+<td><a href="xref/de/voteeasy/invitation/UserTokenService.html#L48">48</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.login.LeaveEventsUponLogoutSuccessHandler"></a><section>
 <h2>de.voteeasy.login.LeaveEventsUponLogoutSuccessHandler</h2>
 <table class="table table-striped">
@@ -453,7 +454,7 @@
 <td>The following redirection could be used by an attacker to redirect users to a phishing website.</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#UNVALIDATED_REDIRECT">UNVALIDATED_REDIRECT</a></td>
-<td><a href="xref/de/voteeasy/login/LeaveEventsUponLogoutSuccessHandler.html#L49">49</a></td>
+<td><a href="xref/de/voteeasy/login/LeaveEventsUponLogoutSuccessHandler.html#L59">59</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.login.TenantRememberMeServices"></a><section>
 <h2>de.voteeasy.login.TenantRememberMeServices</h2>
 <table class="table table-striped">
@@ -495,13 +496,13 @@
 <td>new de.voteeasy.participation.Participation(User, Gathering) may expose internal representation by storing an externally mutable object into Participation.event</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/participation/Participation.html#L50">50</a></td>
+<td><a href="xref/de/voteeasy/participation/Participation.html#L43">43</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>new de.voteeasy.participation.Participation(User, Gathering) may expose internal representation by storing an externally mutable object into Participation.owner</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/participation/Participation.html#L49">49</a></td>
+<td><a href="xref/de/voteeasy/participation/Participation.html#L42">42</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.participation.ParticipationController"></a><section>
 <h2>de.voteeasy.participation.ParticipationController</h2>
 <table class="table table-striped">
@@ -533,7 +534,7 @@
 <td>Unrestricted Spring's RequestMapping makes the method vulnerable to CSRF attacks</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#SPRING_CSRF_UNRESTRICTED_REQUEST_MAPPING">SPRING_CSRF_UNRESTRICTED_REQUEST_MAPPING</a></td>
-<td><a href="xref/de/voteeasy/participation/ParticipationController.html#L67">67-70</a></td>
+<td><a href="xref/de/voteeasy/participation/ParticipationController.html#L72">72-75</a></td>
 <td>High</td></tr></table></section><a name="de.voteeasy.participation.ParticipationService"></a><section>
 <h2>de.voteeasy.participation.ParticipationService</h2>
 <table class="table table-striped">
@@ -547,7 +548,7 @@
 <td>new de.voteeasy.participation.ParticipationService(ApplicationUserService, ParticipationRepository) may expose internal representation by storing an externally mutable object into ParticipationService.participationRepository</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/participation/ParticipationService.html#L27">27</a></td>
+<td><a href="xref/de/voteeasy/participation/ParticipationService.html#L28">28</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.seeding.BootstrapDataCreator"></a><section>
 <h2>de.voteeasy.seeding.BootstrapDataCreator</h2>
 <table class="table table-striped">
@@ -561,13 +562,13 @@
 <td>new de.voteeasy.seeding.BootstrapDataCreator(GatheringService, GatheringRepository, UserRepository, VoteProposalRepository, OptionRepository, RoleRepository, TenantRepository) may expose internal representation by storing an externally mutable object into BootstrapDataCreator.gatheringService</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/seeding/BootstrapDataCreator.html#L32">32</a></td>
+<td><a href="xref/de/voteeasy/seeding/BootstrapDataCreator.html#L39">39</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>new de.voteeasy.seeding.BootstrapDataCreator(GatheringService, GatheringRepository, UserRepository, VoteProposalRepository, OptionRepository, RoleRepository, TenantRepository) may expose internal representation by storing an externally mutable object into BootstrapDataCreator.userRepository</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/seeding/BootstrapDataCreator.html#L34">34</a></td>
+<td><a href="xref/de/voteeasy/seeding/BootstrapDataCreator.html#L41">41</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.seeding.GatheringSeedDataCreator"></a><section>
 <h2>de.voteeasy.seeding.GatheringSeedDataCreator</h2>
 <table class="table table-striped">
@@ -581,7 +582,7 @@
 <td>de.voteeasy.seeding.GatheringSeedDataCreator.bootstrapGatheringData(GatheringRepository, GatheringService, UserRepository, VoteProposalRepository, OptionRepository, TenantRepository) invokes System.exit(...), which shuts down the entire virtual machine</td>
 <td>BAD_PRACTICE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#DM_EXIT">DM_EXIT</a></td>
-<td><a href="xref/de/voteeasy/seeding/GatheringSeedDataCreator.html#L32">32</a></td>
+<td><a href="xref/de/voteeasy/seeding/GatheringSeedDataCreator.html#L37">37</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.seeding.UserSeedDataCreator"></a><section>
 <h2>de.voteeasy.seeding.UserSeedDataCreator</h2>
 <table class="table table-striped">
@@ -595,7 +596,7 @@
 <td>de.voteeasy.seeding.UserSeedDataCreator.bootstrapUserRelatedData(RoleRepository, UserRepository, TenantRepository) invokes System.exit(...), which shuts down the entire virtual machine</td>
 <td>BAD_PRACTICE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#DM_EXIT">DM_EXIT</a></td>
-<td><a href="xref/de/voteeasy/seeding/UserSeedDataCreator.html#L53">53</a></td>
+<td><a href="xref/de/voteeasy/seeding/UserSeedDataCreator.html#L55">55</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.selfservice.CredentialsGenerator"></a><section>
 <h2>de.voteeasy.selfservice.CredentialsGenerator</h2>
 <table class="table table-striped">
@@ -609,7 +610,7 @@
 <td>Random object created and used only once in de.voteeasy.selfservice.CredentialsGenerator.generateSecureRandomBytes()</td>
 <td>BAD_PRACTICE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#DMI_RANDOM_USED_ONLY_ONCE">DMI_RANDOM_USED_ONLY_ONCE</a></td>
-<td><a href="xref/de/voteeasy/selfservice/CredentialsGenerator.html#L19">19</a></td>
+<td><a href="xref/de/voteeasy/selfservice/CredentialsGenerator.html#L18">18</a></td>
 <td>High</td></tr></table></section><a name="de.voteeasy.selfservice.SelfServiceRegistrationController"></a><section>
 <h2>de.voteeasy.selfservice.SelfServiceRegistrationController</h2>
 <table class="table table-striped">
@@ -623,7 +624,7 @@
 <td>Unrestricted Spring's RequestMapping makes the method vulnerable to CSRF attacks</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#SPRING_CSRF_UNRESTRICTED_REQUEST_MAPPING">SPRING_CSRF_UNRESTRICTED_REQUEST_MAPPING</a></td>
-<td><a href="xref/de/voteeasy/selfservice/SelfServiceRegistrationController.html#L31">31-32</a></td>
+<td><a href="xref/de/voteeasy/selfservice/SelfServiceRegistrationController.html#L32">32-33</a></td>
 <td>High</td></tr></table></section><a name="de.voteeasy.settings.tenant.ReadSettingService"></a><section>
 <h2>de.voteeasy.settings.tenant.ReadSettingService</h2>
 <table class="table table-striped">
@@ -637,13 +638,13 @@
 <td>new de.voteeasy.settings.tenant.ReadSettingService(ApplicationUserService, SettingRepository, TenantService) may expose internal representation by storing an externally mutable object into ReadSettingService.settingRepository</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/settings/tenant/ReadSettingService.html#L26">26</a></td>
+<td><a href="xref/de/voteeasy/settings/tenant/ReadSettingService.html#L28">28</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>new de.voteeasy.settings.tenant.ReadSettingService(ApplicationUserService, SettingRepository, TenantService) may expose internal representation by storing an externally mutable object into ReadSettingService.tenantService</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/settings/tenant/ReadSettingService.html#L27">27</a></td>
+<td><a href="xref/de/voteeasy/settings/tenant/ReadSettingService.html#L29">29</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.settings.tenant.SettingController"></a><section>
 <h2>de.voteeasy.settings.tenant.SettingController</h2>
 <table class="table table-striped">
@@ -657,7 +658,7 @@
 <td>This use of org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#CRLF_INJECTION_LOGS">CRLF_INJECTION_LOGS</a></td>
-<td><a href="xref/de/voteeasy/settings/tenant/SettingController.html#L93">93</a></td>
+<td><a href="xref/de/voteeasy/settings/tenant/SettingController.html#L113">113</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>new de.voteeasy.settings.tenant.SettingController(ApplicationUserService, SettingService) may expose internal representation by storing an externally mutable object into SettingController.settingService</td>
@@ -669,7 +670,7 @@
 <td>ModelAndView populated with user controlled parameters</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#SPRING_FILE_DISCLOSURE">SPRING_FILE_DISCLOSURE</a></td>
-<td><a href="xref/de/voteeasy/settings/tenant/SettingController.html#L96">96</a></td>
+<td><a href="xref/de/voteeasy/settings/tenant/SettingController.html#L120">120</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.settings.tenant.SettingService"></a><section>
 <h2>de.voteeasy.settings.tenant.SettingService</h2>
 <table class="table table-striped">
@@ -683,13 +684,13 @@
 <td>new de.voteeasy.settings.tenant.SettingService(ApplicationUserService, SettingRepository, TenantService) may expose internal representation by storing an externally mutable object into SettingService.settingRepository</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/settings/tenant/SettingService.html#L35">35</a></td>
+<td><a href="xref/de/voteeasy/settings/tenant/SettingService.html#L37">37</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>new de.voteeasy.settings.tenant.SettingService(ApplicationUserService, SettingRepository, TenantService) may expose internal representation by storing an externally mutable object into SettingService.tenantService</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/settings/tenant/SettingService.html#L36">36</a></td>
+<td><a href="xref/de/voteeasy/settings/tenant/SettingService.html#L38">38</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.tenant.TenantController"></a><section>
 <h2>de.voteeasy.tenant.TenantController</h2>
 <table class="table table-striped">
@@ -703,7 +704,7 @@
 <td>new de.voteeasy.tenant.TenantController(ApplicationUserService, TenantService, TenantExportService) may expose internal representation by storing an externally mutable object into TenantController.tenantService</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/tenant/TenantController.html#L41">41</a></td>
+<td><a href="xref/de/voteeasy/tenant/TenantController.html#L43">43</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.tenant.TenantService"></a><section>
 <h2>de.voteeasy.tenant.TenantService</h2>
 <table class="table table-striped">
@@ -717,31 +718,31 @@
 <td>This use of org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#CRLF_INJECTION_LOGS">CRLF_INJECTION_LOGS</a></td>
-<td><a href="xref/de/voteeasy/tenant/TenantService.html#L150">150</a></td>
+<td><a href="xref/de/voteeasy/tenant/TenantService.html#L176">176</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>This use of org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#CRLF_INJECTION_LOGS">CRLF_INJECTION_LOGS</a></td>
-<td><a href="xref/de/voteeasy/tenant/TenantService.html#L166">166</a></td>
+<td><a href="xref/de/voteeasy/tenant/TenantService.html#L196">196</a></td>
 <td>Medium</td></tr>
 <tr class="b">
 <td>new de.voteeasy.tenant.TenantService(TenantRepository, GatheringService, UserRepository, RoleService, OptionRepository, VoteProposalRepository, UserTokenRepository, SettingRepository) may expose internal representation by storing an externally mutable object into TenantService.gatheringService</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/tenant/TenantService.html#L62">62</a></td>
+<td><a href="xref/de/voteeasy/tenant/TenantService.html#L68">68</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>new de.voteeasy.tenant.TenantService(TenantRepository, GatheringService, UserRepository, RoleService, OptionRepository, VoteProposalRepository, UserTokenRepository, SettingRepository) may expose internal representation by storing an externally mutable object into TenantService.settingRepository</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/tenant/TenantService.html#L68">68</a></td>
+<td><a href="xref/de/voteeasy/tenant/TenantService.html#L74">74</a></td>
 <td>Medium</td></tr>
 <tr class="b">
 <td>new de.voteeasy.tenant.TenantService(TenantRepository, GatheringService, UserRepository, RoleService, OptionRepository, VoteProposalRepository, UserTokenRepository, SettingRepository) may expose internal representation by storing an externally mutable object into TenantService.userRepository</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/tenant/TenantService.html#L63">63</a></td>
+<td><a href="xref/de/voteeasy/tenant/TenantService.html#L69">69</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.user.ApplicationUser"></a><section>
 <h2>de.voteeasy.user.ApplicationUser</h2>
 <table class="table table-striped">
@@ -755,7 +756,7 @@
 <td>new de.voteeasy.user.ApplicationUser(UserTenant, String, String, Collection) may expose internal representation by storing an externally mutable object into ApplicationUser.tenant</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/user/ApplicationUser.html#L16">16</a></td>
+<td><a href="xref/de/voteeasy/user/ApplicationUser.html#L18">18</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>de.voteeasy.user.ApplicationUser doesn't override org.springframework.security.core.userdetails.User.equals(Object)</td>
@@ -775,7 +776,7 @@
 <td>new de.voteeasy.user.ApplicationUserService(UserRepository) may expose internal representation by storing an externally mutable object into ApplicationUserService.userRepository</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/user/ApplicationUserService.html#L19">19</a></td>
+<td><a href="xref/de/voteeasy/user/ApplicationUserService.html#L18">18</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.user.User"></a><section>
 <h2>de.voteeasy.user.User</h2>
 <table class="table table-striped">
@@ -789,19 +790,19 @@
 <td>new de.voteeasy.user.User(String, String, String, Tenant) may expose internal representation by storing an externally mutable object into User.organisation</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/user/User.html#L93">93</a></td>
+<td><a href="xref/de/voteeasy/user/User.html#L100">100</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>new de.voteeasy.user.User(UUID, String, String, String, Long, boolean, Collection, Tenant) may expose internal representation by storing an externally mutable object into User.organisation</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/user/User.html#L86">86</a></td>
+<td><a href="xref/de/voteeasy/user/User.html#L89">89</a></td>
 <td>Medium</td></tr>
 <tr class="b">
 <td>new de.voteeasy.user.User(UUID, String, String, String, Long, boolean, Collection, Tenant) may expose internal representation by storing an externally mutable object into User.roles</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/user/User.html#L85">85</a></td>
+<td><a href="xref/de/voteeasy/user/User.html#L88">88</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.user.UserRegistrationService"></a><section>
 <h2>de.voteeasy.user.UserRegistrationService</h2>
 <table class="table table-striped">
@@ -815,7 +816,7 @@
 <td>new de.voteeasy.user.UserRegistrationService(UserRepository, UserTokenRepository, RoleRepository) may expose internal representation by storing an externally mutable object into UserRegistrationService.userRepository</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/user/UserRegistrationService.html#L37">37</a></td>
+<td><a href="xref/de/voteeasy/user/UserRegistrationService.html#L43">43</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.user.UserService"></a><section>
 <h2>de.voteeasy.user.UserService</h2>
 <table class="table table-striped">
@@ -843,7 +844,7 @@
 <td>new de.voteeasy.votes.Option(String, VoteProposal) may expose internal representation by storing an externally mutable object into Option.voteProposal</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/votes/Option.html#L51">51</a></td>
+<td><a href="xref/de/voteeasy/votes/Option.html#L49">49</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.votes.VoteController"></a><section>
 <h2>de.voteeasy.votes.VoteController</h2>
 <table class="table table-striped">
@@ -857,19 +858,19 @@
 <td>new de.voteeasy.votes.VoteController(VoteRepository, VoteService, VoteAggregatorService, ApplicationUserService) may expose internal representation by storing an externally mutable object into VoteController.voteRepository</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/votes/VoteController.html#L36">36</a></td>
+<td><a href="xref/de/voteeasy/votes/VoteController.html#L39">39</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>new de.voteeasy.votes.VoteController(VoteRepository, VoteService, VoteAggregatorService, ApplicationUserService) may expose internal representation by storing an externally mutable object into VoteController.voteService</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/votes/VoteController.html#L37">37</a></td>
+<td><a href="xref/de/voteeasy/votes/VoteController.html#L40">40</a></td>
 <td>Medium</td></tr>
 <tr class="b">
 <td>Unrestricted Spring's RequestMapping makes the method vulnerable to CSRF attacks</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#SPRING_CSRF_UNRESTRICTED_REQUEST_MAPPING">SPRING_CSRF_UNRESTRICTED_REQUEST_MAPPING</a></td>
-<td><a href="xref/de/voteeasy/votes/VoteController.html#L44">44-54</a></td>
+<td><a href="xref/de/voteeasy/votes/VoteController.html#L47">47-57</a></td>
 <td>High</td></tr></table></section><a name="de.voteeasy.votes.VoteProposal"></a><section>
 <h2>de.voteeasy.votes.VoteProposal</h2>
 <table class="table table-striped">
@@ -883,13 +884,13 @@
 <td>new de.voteeasy.votes.VoteProposal(UUID, String, String, Long, Long, Long, Boolean, Boolean, Set, Gathering) may expose internal representation by storing an externally mutable object into VoteProposal.gathering</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/votes/VoteProposal.html#L85">85</a></td>
+<td><a href="xref/de/voteeasy/votes/VoteProposal.html#L88">88</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>new de.voteeasy.votes.VoteProposal(UUID, String, String, Long, Long, Long, Boolean, Boolean, Set, Gathering) may expose internal representation by storing an externally mutable object into VoteProposal.options</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/votes/VoteProposal.html#L84">84</a></td>
+<td><a href="xref/de/voteeasy/votes/VoteProposal.html#L87">87</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.votes.VoteService"></a><section>
 <h2>de.voteeasy.votes.VoteService</h2>
 <table class="table table-striped">
@@ -903,49 +904,49 @@
 <td>This use of org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#CRLF_INJECTION_LOGS">CRLF_INJECTION_LOGS</a></td>
-<td><a href="xref/de/voteeasy/votes/VoteService.html#L204">204</a></td>
+<td><a href="xref/de/voteeasy/votes/VoteService.html#L255">255</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>This use of org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#CRLF_INJECTION_LOGS">CRLF_INJECTION_LOGS</a></td>
-<td><a href="xref/de/voteeasy/votes/VoteService.html#L210">210</a></td>
+<td><a href="xref/de/voteeasy/votes/VoteService.html#L264">264</a></td>
 <td>Medium</td></tr>
 <tr class="b">
 <td>This use of org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#CRLF_INJECTION_LOGS">CRLF_INJECTION_LOGS</a></td>
-<td><a href="xref/de/voteeasy/votes/VoteService.html#L213">213</a></td>
+<td><a href="xref/de/voteeasy/votes/VoteService.html#L270">270</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>This use of org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#CRLF_INJECTION_LOGS">CRLF_INJECTION_LOGS</a></td>
-<td><a href="xref/de/voteeasy/votes/VoteService.html#L41">41</a></td>
+<td><a href="xref/de/voteeasy/votes/VoteService.html#L45">45</a></td>
 <td>Medium</td></tr>
 <tr class="b">
 <td>This use of org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#CRLF_INJECTION_LOGS">CRLF_INJECTION_LOGS</a></td>
-<td><a href="xref/de/voteeasy/votes/VoteService.html#L84">84</a></td>
+<td><a href="xref/de/voteeasy/votes/VoteService.html#L93">93</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>This use of org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#CRLF_INJECTION_LOGS">CRLF_INJECTION_LOGS</a></td>
-<td><a href="xref/de/voteeasy/votes/VoteService.html#L97">97</a></td>
+<td><a href="xref/de/voteeasy/votes/VoteService.html#L106">106</a></td>
 <td>Medium</td></tr>
 <tr class="b">
 <td>new de.voteeasy.votes.VoteService(VoteProposalRepository, VoteRepository, OptionRepository, ApplicationUserService) may expose internal representation by storing an externally mutable object into VoteService.voteRepository</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/votes/VoteService.html#L32">32</a></td>
+<td><a href="xref/de/voteeasy/votes/VoteService.html#L35">35</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>Possible null pointer dereference in de.voteeasy.votes.VoteService.lambda$shouldVotesBeShown$1(GrantedAuthority) due to return value of called method</td>
 <td>STYLE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE">NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE</a></td>
-<td><a href="xref/de/voteeasy/votes/VoteService.html#L232">232</a></td>
+<td><a href="xref/de/voteeasy/votes/VoteService.html#L296">296</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.votes.VotingController"></a><section>
 <h2>de.voteeasy.votes.VotingController</h2>
 <table class="table table-striped">
@@ -959,49 +960,49 @@
 <td>This use of org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#CRLF_INJECTION_LOGS">CRLF_INJECTION_LOGS</a></td>
-<td><a href="xref/de/voteeasy/votes/VotingController.html#L78">78</a></td>
+<td><a href="xref/de/voteeasy/votes/VotingController.html#L88">88</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#CRLF_INJECTION_LOGS">CRLF_INJECTION_LOGS</a></td>
-<td><a href="xref/de/voteeasy/votes/VotingController.html#L120">120</a></td>
+<td><a href="xref/de/voteeasy/votes/VotingController.html#L145">145</a></td>
 <td>Medium</td></tr>
 <tr class="b">
 <td>This use of org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#CRLF_INJECTION_LOGS">CRLF_INJECTION_LOGS</a></td>
-<td><a href="xref/de/voteeasy/votes/VotingController.html#L153">153</a></td>
+<td><a href="xref/de/voteeasy/votes/VotingController.html#L190">190</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>new de.voteeasy.votes.VotingController(GatheringService, VotingService, VoteService, ParticipationService) may expose internal representation by storing an externally mutable object into VotingController.gatheringService</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/votes/VotingController.html#L53">53</a></td>
+<td><a href="xref/de/voteeasy/votes/VotingController.html#L59">59</a></td>
 <td>Medium</td></tr>
 <tr class="b">
 <td>new de.voteeasy.votes.VotingController(GatheringService, VotingService, VoteService, ParticipationService) may expose internal representation by storing an externally mutable object into VotingController.participationService</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/votes/VotingController.html#L56">56</a></td>
+<td><a href="xref/de/voteeasy/votes/VotingController.html#L62">62</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>new de.voteeasy.votes.VotingController(GatheringService, VotingService, VoteService, ParticipationService) may expose internal representation by storing an externally mutable object into VotingController.voteService</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/votes/VotingController.html#L55">55</a></td>
+<td><a href="xref/de/voteeasy/votes/VotingController.html#L61">61</a></td>
 <td>Medium</td></tr>
 <tr class="b">
 <td>new de.voteeasy.votes.VotingController(GatheringService, VotingService, VoteService, ParticipationService) may expose internal representation by storing an externally mutable object into VotingController.votingService</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/votes/VotingController.html#L54">54</a></td>
+<td><a href="xref/de/voteeasy/votes/VotingController.html#L60">60</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>ModelAndView populated with user controlled parameters</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#SPRING_FILE_DISCLOSURE">SPRING_FILE_DISCLOSURE</a></td>
-<td><a href="xref/de/voteeasy/votes/VotingController.html#L111">111</a></td>
+<td><a href="xref/de/voteeasy/votes/VotingController.html#L132">132</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.votes.VotingService"></a><section>
 <h2>de.voteeasy.votes.VotingService</h2>
 <table class="table table-striped">
@@ -1015,19 +1016,19 @@
 <td>This use of org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#CRLF_INJECTION_LOGS">CRLF_INJECTION_LOGS</a></td>
-<td><a href="xref/de/voteeasy/votes/VotingService.html#L45">45</a></td>
+<td><a href="xref/de/voteeasy/votes/VotingService.html#L48">48</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>This use of org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#CRLF_INJECTION_LOGS">CRLF_INJECTION_LOGS</a></td>
-<td><a href="xref/de/voteeasy/votes/VotingService.html#L51">51</a></td>
+<td><a href="xref/de/voteeasy/votes/VotingService.html#L56">56</a></td>
 <td>Medium</td></tr>
 <tr class="b">
 <td>new de.voteeasy.votes.VotingService(VoteProposalRepository, OptionRepository, GatheringService, ApplicationUserService) may expose internal representation by storing an externally mutable object into VotingService.gatheringService</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/votes/VotingService.html#L38">38</a></td>
+<td><a href="xref/de/voteeasy/votes/VotingService.html#L41">41</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.votes.result.VoteResultService"></a><section>
 <h2>de.voteeasy.votes.result.VoteResultService</h2>
 <table class="table table-striped">
@@ -1041,13 +1042,13 @@
 <td>new de.voteeasy.votes.result.VoteResultService(VoteRepository, VoteProposalRepository, GatheringService, ApplicationUserService) may expose internal representation by storing an externally mutable object into VoteResultService.gatheringService</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/votes/result/VoteResultService.html#L40">40</a></td>
+<td><a href="xref/de/voteeasy/votes/result/VoteResultService.html#L42">42</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>new de.voteeasy.votes.result.VoteResultService(VoteRepository, VoteProposalRepository, GatheringService, ApplicationUserService) may expose internal representation by storing an externally mutable object into VoteResultService.voteRepository</td>
 <td>MALICIOUS_CODE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#EI_EXPOSE_REP2">EI_EXPOSE_REP2</a></td>
-<td><a href="xref/de/voteeasy/votes/result/VoteResultService.html#L38">38</a></td>
+<td><a href="xref/de/voteeasy/votes/result/VoteResultService.html#L40">40</a></td>
 <td>Medium</td></tr></table></section>        </main>
       </div>
     </div>

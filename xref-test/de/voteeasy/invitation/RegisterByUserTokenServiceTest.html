@@ -8,77 +8,78 @@
 <div id="overview"><a href="../../../../testapidocs/de/voteeasy/invitation/RegisterByUserTokenServiceTest.html">View Javadoc</a></div><pre>
 <a class="jxr_linenumber" name="L1" href="#L1">1</a>   <strong class="jxr_keyword">package</strong> de.voteeasy.invitation;
 <a class="jxr_linenumber" name="L2" href="#L2">2</a>   
-<a class="jxr_linenumber" name="L3" href="#L3">3</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.serviceresult.ServiceResult;
-<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.tenant.Tenant;
-<a class="jxr_linenumber" name="L5" href="#L5">5</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.user.UserRegistrationService;
-<a class="jxr_linenumber" name="L6" href="#L6">6</a>   <strong class="jxr_keyword">import</strong> org.junit.jupiter.api.Test;
-<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <strong class="jxr_keyword">import</strong> org.junit.jupiter.api.extension.ExtendWith;
-<a class="jxr_linenumber" name="L8" href="#L8">8</a>   <strong class="jxr_keyword">import</strong> org.mockito.InjectMocks;
-<a class="jxr_linenumber" name="L9" href="#L9">9</a>   <strong class="jxr_keyword">import</strong> org.mockito.Mock;
-<a class="jxr_linenumber" name="L10" href="#L10">10</a>  <strong class="jxr_keyword">import</strong> org.mockito.junit.jupiter.MockitoExtension;
-<a class="jxr_linenumber" name="L11" href="#L11">11</a>  
-<a class="jxr_linenumber" name="L12" href="#L12">12</a>  <strong class="jxr_keyword">import</strong> java.util.Optional;
-<a class="jxr_linenumber" name="L13" href="#L13">13</a>  
-<a class="jxr_linenumber" name="L14" href="#L14">14</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.assertj.core.api.Assertions.assertThat;
-<a class="jxr_linenumber" name="L15" href="#L15">15</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.mockito.ArgumentMatchers.any;
-<a class="jxr_linenumber" name="L16" href="#L16">16</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.mockito.ArgumentMatchers.eq;
-<a class="jxr_linenumber" name="L17" href="#L17">17</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.mockito.Mockito.when;
-<a class="jxr_linenumber" name="L18" href="#L18">18</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.springframework.http.HttpStatus.FAILED_DEPENDENCY;
-<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.springframework.http.HttpStatus.FORBIDDEN;
-<a class="jxr_linenumber" name="L20" href="#L20">20</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.springframework.http.HttpStatus.FOUND;
-<a class="jxr_linenumber" name="L21" href="#L21">21</a>  
-<a class="jxr_linenumber" name="L22" href="#L22">22</a>  @ExtendWith(MockitoExtension.<strong class="jxr_keyword">class</strong>)
-<a class="jxr_linenumber" name="L23" href="#L23">23</a>  <strong class="jxr_keyword">class</strong> <a name="RegisterByUserTokenServiceTest" href="../../../de/voteeasy/invitation/RegisterByUserTokenServiceTest.html#RegisterByUserTokenServiceTest">RegisterByUserTokenServiceTest</a> {
-<a class="jxr_linenumber" name="L24" href="#L24">24</a>      @Mock
-<a class="jxr_linenumber" name="L25" href="#L25">25</a>      <strong class="jxr_keyword">private</strong> UserTokenRepository userTokenRepository;
-<a class="jxr_linenumber" name="L26" href="#L26">26</a>      @Mock
-<a class="jxr_linenumber" name="L27" href="#L27">27</a>      <strong class="jxr_keyword">private</strong> UserRegistrationService userRegistrationService;
-<a class="jxr_linenumber" name="L28" href="#L28">28</a>  
-<a class="jxr_linenumber" name="L29" href="#L29">29</a>      @InjectMocks
-<a class="jxr_linenumber" name="L30" href="#L30">30</a>      <strong class="jxr_keyword">private</strong> RegisterByUserTokenService registerByUserTokenService;
-<a class="jxr_linenumber" name="L31" href="#L31">31</a>  
-<a class="jxr_linenumber" name="L32" href="#L32">32</a>      @Test
-<a class="jxr_linenumber" name="L33" href="#L33">33</a>      <strong class="jxr_keyword">void</strong> wiringWorkedCorrectly() {
-<a class="jxr_linenumber" name="L34" href="#L34">34</a>          assertThat(registerByUserTokenService).isNotNull();
-<a class="jxr_linenumber" name="L35" href="#L35">35</a>      }
-<a class="jxr_linenumber" name="L36" href="#L36">36</a>  
-<a class="jxr_linenumber" name="L37" href="#L37">37</a>      @Test
-<a class="jxr_linenumber" name="L38" href="#L38">38</a>      <strong class="jxr_keyword">void</strong> redeemTokenEmptyToken() {
-<a class="jxr_linenumber" name="L39" href="#L39">39</a>          RegisterByUserTokenForm form = RegisterByUserTokenForm.builder().build();
-<a class="jxr_linenumber" name="L40" href="#L40">40</a>          assertThat(registerByUserTokenService.redeemToken(form).getStatus()).isEqualTo(FORBIDDEN);
-<a class="jxr_linenumber" name="L41" href="#L41">41</a>      }
-<a class="jxr_linenumber" name="L42" href="#L42">42</a>  
-<a class="jxr_linenumber" name="L43" href="#L43">43</a>      @Test
-<a class="jxr_linenumber" name="L44" href="#L44">44</a>      <strong class="jxr_keyword">void</strong> redeemTokenUnknownUserToken() {
-<a class="jxr_linenumber" name="L45" href="#L45">45</a>          RegisterByUserTokenForm form = RegisterByUserTokenForm.builder().token(<span class="jxr_string">"notFoundInDatabase"</span>).build();
-<a class="jxr_linenumber" name="L46" href="#L46">46</a>          assertThat(registerByUserTokenService.redeemToken(form).getStatus()).isEqualTo(FORBIDDEN);
-<a class="jxr_linenumber" name="L47" href="#L47">47</a>      }
-<a class="jxr_linenumber" name="L48" href="#L48">48</a>  
-<a class="jxr_linenumber" name="L49" href="#L49">49</a>      @Test
-<a class="jxr_linenumber" name="L50" href="#L50">50</a>      <strong class="jxr_keyword">void</strong> redeemTokenWithEnabledTenant() {
-<a class="jxr_linenumber" name="L51" href="#L51">51</a>          String token = <span class="jxr_string">"DEADBEAF"</span>;
-<a class="jxr_linenumber" name="L52" href="#L52">52</a>          Tenant tenant = <strong class="jxr_keyword">new</strong> Tenant(<span class="jxr_string">"TestTenant"</span>);
-<a class="jxr_linenumber" name="L53" href="#L53">53</a>          RegisterByUserTokenForm form = RegisterByUserTokenForm.builder().token(token).build();
-<a class="jxr_linenumber" name="L54" href="#L54">54</a>          when(userTokenRepository.findByTokenIgnoreCaseAndOrganisationEnabledIsTrue(eq(token))).thenReturn(Optional.of(UserToken.builder().token(token).organisation(tenant).build()));
-<a class="jxr_linenumber" name="L55" href="#L55">55</a>          ServiceResult expectedResult = ServiceResult.builder().status(FOUND).build();
-<a class="jxr_linenumber" name="L56" href="#L56">56</a>          when(userRegistrationService.createUserFromToken(eq(form), eq(tenant))).thenReturn(expectedResult);
-<a class="jxr_linenumber" name="L57" href="#L57">57</a>  
-<a class="jxr_linenumber" name="L58" href="#L58">58</a>          ServiceResult result = registerByUserTokenService.redeemToken(form);
-<a class="jxr_linenumber" name="L59" href="#L59">59</a>          assertThat(result).isNotNull();
-<a class="jxr_linenumber" name="L60" href="#L60">60</a>          assertThat(result.getStatus()).isEqualTo(FOUND);
-<a class="jxr_linenumber" name="L61" href="#L61">61</a>      }
-<a class="jxr_linenumber" name="L62" href="#L62">62</a>  
-<a class="jxr_linenumber" name="L63" href="#L63">63</a>      @Test
-<a class="jxr_linenumber" name="L64" href="#L64">64</a>      <strong class="jxr_keyword">void</strong> redeemToken() {
-<a class="jxr_linenumber" name="L65" href="#L65">65</a>          ServiceResult expectedResult = ServiceResult.builder().messageKey(<span class="jxr_string">"foo"</span>).status(FAILED_DEPENDENCY).build();
-<a class="jxr_linenumber" name="L66" href="#L66">66</a>          when(userRegistrationService.createUserFromToken(any(), any())).thenReturn(expectedResult);
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>          when(userTokenRepository.findByTokenIgnoreCaseAndOrganisationEnabledIsTrue(eq(<span class="jxr_string">"LETMEIN"</span>))).thenReturn(Optional.of(UserToken.builder().organisation(<strong class="jxr_keyword">new</strong> Tenant(<span class="jxr_string">"UnderTest"</span>)).build()));
-<a class="jxr_linenumber" name="L68" href="#L68">68</a>  
-<a class="jxr_linenumber" name="L69" href="#L69">69</a>          RegisterByUserTokenForm form = RegisterByUserTokenForm.builder().token(<span class="jxr_string">"LETMEIN"</span>).build();
-<a class="jxr_linenumber" name="L70" href="#L70">70</a>          <strong class="jxr_keyword">final</strong> ServiceResult serviceResult = registerByUserTokenService.redeemToken(form);
-<a class="jxr_linenumber" name="L71" href="#L71">71</a>          assertThat(serviceResult).isNotNull().isEqualTo(expectedResult);
-<a class="jxr_linenumber" name="L72" href="#L72">72</a>      }
-<a class="jxr_linenumber" name="L73" href="#L73">73</a>  }
+<a class="jxr_linenumber" name="L3" href="#L3">3</a>   <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.assertj.core.api.Assertions.assertThat;
+<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.mockito.ArgumentMatchers.any;
+<a class="jxr_linenumber" name="L5" href="#L5">5</a>   <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.mockito.ArgumentMatchers.eq;
+<a class="jxr_linenumber" name="L6" href="#L6">6</a>   <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.mockito.Mockito.when;
+<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.springframework.http.HttpStatus.FAILED_DEPENDENCY;
+<a class="jxr_linenumber" name="L8" href="#L8">8</a>   <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.springframework.http.HttpStatus.FORBIDDEN;
+<a class="jxr_linenumber" name="L9" href="#L9">9</a>   <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.springframework.http.HttpStatus.FOUND;
+<a class="jxr_linenumber" name="L10" href="#L10">10</a>  
+<a class="jxr_linenumber" name="L11" href="#L11">11</a>  <strong class="jxr_keyword">import</strong> de.voteeasy.serviceresult.ServiceResult;
+<a class="jxr_linenumber" name="L12" href="#L12">12</a>  <strong class="jxr_keyword">import</strong> de.voteeasy.tenant.Tenant;
+<a class="jxr_linenumber" name="L13" href="#L13">13</a>  <strong class="jxr_keyword">import</strong> de.voteeasy.user.UserRegistrationService;
+<a class="jxr_linenumber" name="L14" href="#L14">14</a>  <strong class="jxr_keyword">import</strong> java.util.Optional;
+<a class="jxr_linenumber" name="L15" href="#L15">15</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.api.Test;
+<a class="jxr_linenumber" name="L16" href="#L16">16</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.api.extension.ExtendWith;
+<a class="jxr_linenumber" name="L17" href="#L17">17</a>  <strong class="jxr_keyword">import</strong> org.mockito.InjectMocks;
+<a class="jxr_linenumber" name="L18" href="#L18">18</a>  <strong class="jxr_keyword">import</strong> org.mockito.Mock;
+<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> org.mockito.junit.jupiter.MockitoExtension;
+<a class="jxr_linenumber" name="L20" href="#L20">20</a>  
+<a class="jxr_linenumber" name="L21" href="#L21">21</a>  @ExtendWith(MockitoExtension.<strong class="jxr_keyword">class</strong>)
+<a class="jxr_linenumber" name="L22" href="#L22">22</a>  <strong class="jxr_keyword">class</strong> <a name="RegisterByUserTokenServiceTest" href="../../../de/voteeasy/invitation/RegisterByUserTokenServiceTest.html#RegisterByUserTokenServiceTest">RegisterByUserTokenServiceTest</a> {
+<a class="jxr_linenumber" name="L23" href="#L23">23</a>    @Mock <strong class="jxr_keyword">private</strong> UserTokenRepository userTokenRepository;
+<a class="jxr_linenumber" name="L24" href="#L24">24</a>    @Mock <strong class="jxr_keyword">private</strong> UserRegistrationService userRegistrationService;
+<a class="jxr_linenumber" name="L25" href="#L25">25</a>  
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>    @InjectMocks <strong class="jxr_keyword">private</strong> RegisterByUserTokenService registerByUserTokenService;
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>  
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>    @Test
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>    <strong class="jxr_keyword">void</strong> wiringWorkedCorrectly() {
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>      assertThat(registerByUserTokenService).isNotNull();
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>    }
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>  
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>    @Test
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>    <strong class="jxr_keyword">void</strong> redeemTokenEmptyToken() {
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>      RegisterByUserTokenForm form = RegisterByUserTokenForm.builder().build();
+<a class="jxr_linenumber" name="L36" href="#L36">36</a>      assertThat(registerByUserTokenService.redeemToken(form).getStatus()).isEqualTo(FORBIDDEN);
+<a class="jxr_linenumber" name="L37" href="#L37">37</a>    }
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>  
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>    @Test
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>    <strong class="jxr_keyword">void</strong> redeemTokenUnknownUserToken() {
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>      RegisterByUserTokenForm form =
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>          RegisterByUserTokenForm.builder().token(<span class="jxr_string">"notFoundInDatabase"</span>).build();
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>      assertThat(registerByUserTokenService.redeemToken(form).getStatus()).isEqualTo(FORBIDDEN);
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>    }
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>    @Test
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>    <strong class="jxr_keyword">void</strong> redeemTokenWithEnabledTenant() {
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>      String token = <span class="jxr_string">"DEADBEAF"</span>;
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>      Tenant tenant = <strong class="jxr_keyword">new</strong> Tenant(<span class="jxr_string">"TestTenant"</span>);
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>      RegisterByUserTokenForm form = RegisterByUserTokenForm.builder().token(token).build();
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>      when(userTokenRepository.findByTokenIgnoreCaseAndOrganisationEnabledIsTrue(eq(token)))
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>          .thenReturn(Optional.of(UserToken.builder().token(token).organisation(tenant).build()));
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>      ServiceResult expectedResult = ServiceResult.builder().status(FOUND).build();
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>      when(userRegistrationService.createUserFromToken(eq(form), eq(tenant)))
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>          .thenReturn(expectedResult);
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>      ServiceResult result = registerByUserTokenService.redeemToken(form);
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>      assertThat(result).isNotNull();
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>      assertThat(result.getStatus()).isEqualTo(FOUND);
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>    }
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>    @Test
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>    <strong class="jxr_keyword">void</strong> redeemToken() {
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>      ServiceResult expectedResult =
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>          ServiceResult.builder().messageKey(<span class="jxr_string">"foo"</span>).status(FAILED_DEPENDENCY).build();
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>      when(userRegistrationService.createUserFromToken(any(), any())).thenReturn(expectedResult);
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>      when(userTokenRepository.findByTokenIgnoreCaseAndOrganisationEnabledIsTrue(eq(<span class="jxr_string">"LETMEIN"</span>)))
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>          .thenReturn(Optional.of(UserToken.builder().organisation(<strong class="jxr_keyword">new</strong> Tenant(<span class="jxr_string">"UnderTest"</span>)).build()));
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>  
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>      RegisterByUserTokenForm form = RegisterByUserTokenForm.builder().token(<span class="jxr_string">"LETMEIN"</span>).build();
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>      <strong class="jxr_keyword">final</strong> ServiceResult serviceResult = registerByUserTokenService.redeemToken(form);
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>      assertThat(serviceResult).isNotNull().isEqualTo(expectedResult);
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>    }
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>  }
 </pre>
 <hr/>
 <div id="footer">© 2020–2026 <a href="https://voteeasy.aiki-it.de">VoteEasy</a></div>

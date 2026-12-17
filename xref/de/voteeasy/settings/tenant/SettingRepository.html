@@ -9,24 +9,25 @@
 <a class="jxr_linenumber" name="L1" href="#L1">1</a>   <strong class="jxr_keyword">package</strong> de.voteeasy.settings.tenant;
 <a class="jxr_linenumber" name="L2" href="#L2">2</a>   
 <a class="jxr_linenumber" name="L3" href="#L3">3</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.tenant.Tenant;
-<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <strong class="jxr_keyword">import</strong> org.springframework.data.jpa.repository.JpaRepository;
-<a class="jxr_linenumber" name="L5" href="#L5">5</a>   <strong class="jxr_keyword">import</strong> org.springframework.data.jpa.repository.Query;
-<a class="jxr_linenumber" name="L6" href="#L6">6</a>   
-<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <strong class="jxr_keyword">import</strong> java.util.Set;
-<a class="jxr_linenumber" name="L8" href="#L8">8</a>   <strong class="jxr_keyword">import</strong> java.util.UUID;
-<a class="jxr_linenumber" name="L9" href="#L9">9</a>   
-<a class="jxr_linenumber" name="L10" href="#L10">10</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">interface</strong> <a name="SettingRepository" href="../../../../de/voteeasy/settings/tenant/SettingRepository.html#SettingRepository">SettingRepository</a> <strong class="jxr_keyword">extends</strong> JpaRepository&lt;Setting, UUID&gt; {
-<a class="jxr_linenumber" name="L11" href="#L11">11</a>      Long deleteAllByTenant(<a name="Tenant" href="../../../../de/voteeasy/tenant/Tenant.html#Tenant">Tenant</a> tenant);
-<a class="jxr_linenumber" name="L12" href="#L12">12</a>  
-<a class="jxr_linenumber" name="L13" href="#L13">13</a>      Set&lt;Setting&gt; getAllByTenant(<a name="Tenant" href="../../../../de/voteeasy/tenant/Tenant.html#Tenant">Tenant</a> tenant);
-<a class="jxr_linenumber" name="L14" href="#L14">14</a>  
-<a class="jxr_linenumber" name="L15" href="#L15">15</a>      <strong class="jxr_keyword">long</strong> countAllByTenant(<a name="Tenant" href="../../../../de/voteeasy/tenant/Tenant.html#Tenant">Tenant</a> tenant);
-<a class="jxr_linenumber" name="L16" href="#L16">16</a>  
-<a class="jxr_linenumber" name="L17" href="#L17">17</a>      Set&lt;Setting&gt; findAllByKeyIgnoreCaseAndScopeAndTenant(String key, <a name="SettingScope" href="../../../../de/voteeasy/settings/tenant/SettingScope.html#SettingScope">SettingScope</a> scope, <a name="Tenant" href="../../../../de/voteeasy/tenant/Tenant.html#Tenant">Tenant</a> tenant);
+<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <strong class="jxr_keyword">import</strong> java.util.Set;
+<a class="jxr_linenumber" name="L5" href="#L5">5</a>   <strong class="jxr_keyword">import</strong> java.util.UUID;
+<a class="jxr_linenumber" name="L6" href="#L6">6</a>   <strong class="jxr_keyword">import</strong> org.springframework.data.jpa.repository.JpaRepository;
+<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <strong class="jxr_keyword">import</strong> org.springframework.data.jpa.repository.Query;
+<a class="jxr_linenumber" name="L8" href="#L8">8</a>   
+<a class="jxr_linenumber" name="L9" href="#L9">9</a>   <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">interface</strong> <a name="SettingRepository" href="../../../../de/voteeasy/settings/tenant/SettingRepository.html#SettingRepository">SettingRepository</a> <strong class="jxr_keyword">extends</strong> JpaRepository&lt;Setting, UUID&gt; {
+<a class="jxr_linenumber" name="L10" href="#L10">10</a>    Long deleteAllByTenant(<strong class="jxr_keyword">final</strong> <a name="Tenant" href="../../../../de/voteeasy/tenant/Tenant.html#Tenant">Tenant</a> tenant);
+<a class="jxr_linenumber" name="L11" href="#L11">11</a>  
+<a class="jxr_linenumber" name="L12" href="#L12">12</a>    Set&lt;Setting&gt; getAllByTenant(<strong class="jxr_keyword">final</strong> <a name="Tenant" href="../../../../de/voteeasy/tenant/Tenant.html#Tenant">Tenant</a> tenant);
+<a class="jxr_linenumber" name="L13" href="#L13">13</a>  
+<a class="jxr_linenumber" name="L14" href="#L14">14</a>    <strong class="jxr_keyword">long</strong> countAllByTenant(<strong class="jxr_keyword">final</strong> <a name="Tenant" href="../../../../de/voteeasy/tenant/Tenant.html#Tenant">Tenant</a> tenant);
+<a class="jxr_linenumber" name="L15" href="#L15">15</a>  
+<a class="jxr_linenumber" name="L16" href="#L16">16</a>    Set&lt;Setting&gt; findAllByKeyIgnoreCaseAndScopeAndTenant(
+<a class="jxr_linenumber" name="L17" href="#L17">17</a>        <strong class="jxr_keyword">final</strong> String key, <a name="SettingScope" href="../../../../de/voteeasy/settings/tenant/SettingScope.html#SettingScope">SettingScope</a> scope, <strong class="jxr_keyword">final</strong> <a name="Tenant" href="../../../../de/voteeasy/tenant/Tenant.html#Tenant">Tenant</a> tenant);
 <a class="jxr_linenumber" name="L18" href="#L18">18</a>  
-<a class="jxr_linenumber" name="L19" href="#L19">19</a>      @Query(<span class="jxr_string">"SELECT new de.voteeasy.settings.tenant.SettingKeyUsage(s.key, COUNT(s.key), s.scope, s.type) FROM Setting s WHERE s.scope = :scope GROUP BY s.key, s.scope, s.type ORDER BY s.key"</span>)
-<a class="jxr_linenumber" name="L20" href="#L20">20</a>      Set&lt;SettingKeyUsage&gt; getAllByScope(<a name="SettingScope" href="../../../../de/voteeasy/settings/tenant/SettingScope.html#SettingScope">SettingScope</a> scope);
-<a class="jxr_linenumber" name="L21" href="#L21">21</a>  }
+<a class="jxr_linenumber" name="L19" href="#L19">19</a>    @Query(
+<a class="jxr_linenumber" name="L20" href="#L20">20</a>        <span class="jxr_string">"SELECT new de.voteeasy.settings.tenant.SettingKeyUsage(s.key, COUNT(s.key), s.scope, s.type) FROM Setting s WHERE s.scope = :scope GROUP BY s.key, s.scope, s.type ORDER BY s.key"</span>)
+<a class="jxr_linenumber" name="L21" href="#L21">21</a>    Set&lt;SettingKeyUsage&gt; getAllByScope(<strong class="jxr_keyword">final</strong> <a name="SettingScope" href="../../../../de/voteeasy/settings/tenant/SettingScope.html#SettingScope">SettingScope</a> scope);
+<a class="jxr_linenumber" name="L22" href="#L22">22</a>  }
 </pre>
 <hr/>
 <div id="footer">© 2020–2026 <a href="https://voteeasy.aiki-it.de">VoteEasy</a></div>

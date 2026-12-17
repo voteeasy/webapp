@@ -9,31 +9,34 @@
 <a class="jxr_linenumber" name="L1" href="#L1">1</a>   <strong class="jxr_keyword">package</strong> de.voteeasy.user;
 <a class="jxr_linenumber" name="L2" href="#L2">2</a>   
 <a class="jxr_linenumber" name="L3" href="#L3">3</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.tenant.Tenant;
-<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <strong class="jxr_keyword">import</strong> org.springframework.data.jpa.repository.JpaRepository;
-<a class="jxr_linenumber" name="L5" href="#L5">5</a>   <strong class="jxr_keyword">import</strong> org.springframework.data.jpa.repository.Query;
-<a class="jxr_linenumber" name="L6" href="#L6">6</a>   
-<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <strong class="jxr_keyword">import</strong> java.util.Optional;
-<a class="jxr_linenumber" name="L8" href="#L8">8</a>   <strong class="jxr_keyword">import</strong> java.util.UUID;
-<a class="jxr_linenumber" name="L9" href="#L9">9</a>   
-<a class="jxr_linenumber" name="L10" href="#L10">10</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">interface</strong> <a name="UserRepository" href="../../../de/voteeasy/user/UserRepository.html#UserRepository">UserRepository</a> <strong class="jxr_keyword">extends</strong> JpaRepository&lt;User, UUID&gt; {
-<a class="jxr_linenumber" name="L11" href="#L11">11</a>      @Query(<span class="jxr_string">"SELECT u FROM User u, Tenant t WHERE lower(u.userName) = lower(:userName) AND u.organisation = t AND lower(t.name) = lower(:tenantName)"</span>)
-<a class="jxr_linenumber" name="L12" href="#L12">12</a>      Optional&lt;User&gt; getForLogin(String userName, String tenantName);
+<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <strong class="jxr_keyword">import</strong> java.util.Optional;
+<a class="jxr_linenumber" name="L5" href="#L5">5</a>   <strong class="jxr_keyword">import</strong> java.util.UUID;
+<a class="jxr_linenumber" name="L6" href="#L6">6</a>   <strong class="jxr_keyword">import</strong> org.springframework.data.jpa.repository.JpaRepository;
+<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <strong class="jxr_keyword">import</strong> org.springframework.data.jpa.repository.Query;
+<a class="jxr_linenumber" name="L8" href="#L8">8</a>   
+<a class="jxr_linenumber" name="L9" href="#L9">9</a>   <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">interface</strong> <a name="UserRepository" href="../../../de/voteeasy/user/UserRepository.html#UserRepository">UserRepository</a> <strong class="jxr_keyword">extends</strong> JpaRepository&lt;User, UUID&gt; {
+<a class="jxr_linenumber" name="L10" href="#L10">10</a>    @Query(
+<a class="jxr_linenumber" name="L11" href="#L11">11</a>        <span class="jxr_string">"SELECT u FROM User u, Tenant t WHERE lower(u.userName) = lower(:userName) AND u.organisation = t AND lower(t.name) = lower(:tenantName)"</span>)
+<a class="jxr_linenumber" name="L12" href="#L12">12</a>    Optional&lt;User&gt; getForLogin(<strong class="jxr_keyword">final</strong> String userName, String tenantName);
 <a class="jxr_linenumber" name="L13" href="#L13">13</a>  
-<a class="jxr_linenumber" name="L14" href="#L14">14</a>      @Query(<span class="jxr_string">"SELECT u FROM User u, Tenant t WHERE u.userName = :userName AND u.organisation = :tenant"</span>)
-<a class="jxr_linenumber" name="L15" href="#L15">15</a>      Optional&lt;User&gt; getByUserInTenant(String userName, <a name="Tenant" href="../../../de/voteeasy/tenant/Tenant.html#Tenant">Tenant</a> tenant);
+<a class="jxr_linenumber" name="L14" href="#L14">14</a>    @Query(<span class="jxr_string">"SELECT u FROM User u, Tenant t WHERE u.userName = :userName AND u.organisation = :tenant"</span>)
+<a class="jxr_linenumber" name="L15" href="#L15">15</a>    Optional&lt;User&gt; getByUserInTenant(<strong class="jxr_keyword">final</strong> String userName, <a name="Tenant" href="../../../de/voteeasy/tenant/Tenant.html#Tenant">Tenant</a> tenant);
 <a class="jxr_linenumber" name="L16" href="#L16">16</a>  
-<a class="jxr_linenumber" name="L17" href="#L17">17</a>      @Query(value = <span class="jxr_string">"SELECT count(*) FROM public.PERSISTENT_LOGINS"</span>, nativeQuery = <strong class="jxr_keyword">true</strong>)
-<a class="jxr_linenumber" name="L18" href="#L18">18</a>      Long countPersistentLogins();
+<a class="jxr_linenumber" name="L17" href="#L17">17</a>    @Query(value = <span class="jxr_string">"SELECT count(*) FROM public.PERSISTENT_LOGINS"</span>, nativeQuery = <strong class="jxr_keyword">true</strong>)
+<a class="jxr_linenumber" name="L18" href="#L18">18</a>    Long countPersistentLogins();
 <a class="jxr_linenumber" name="L19" href="#L19">19</a>  
-<a class="jxr_linenumber" name="L20" href="#L20">20</a>      @Query(value = <span class="jxr_string">"SELECT COUNT(pl.*) FROM public.PERSISTENT_LOGINS pl , public.User u WHERE u.user_name = pl.username AND u.tenant_name=?1"</span>, nativeQuery = <strong class="jxr_keyword">true</strong>)
-<a class="jxr_linenumber" name="L21" href="#L21">21</a>      <strong class="jxr_keyword">long</strong> countPersistentLoginsByTenant(UUID tenantId);
-<a class="jxr_linenumber" name="L22" href="#L22">22</a>  
-<a class="jxr_linenumber" name="L23" href="#L23">23</a>      Long deleteAllByOrganisation(<a name="Tenant" href="../../../de/voteeasy/tenant/Tenant.html#Tenant">Tenant</a> tenant);
-<a class="jxr_linenumber" name="L24" href="#L24">24</a>  
-<a class="jxr_linenumber" name="L25" href="#L25">25</a>      Optional&lt;User&gt; findByUserNameIgnoreCase(String userName);
-<a class="jxr_linenumber" name="L26" href="#L26">26</a>  
-<a class="jxr_linenumber" name="L27" href="#L27">27</a>      <strong class="jxr_keyword">long</strong> countAllByOrganisation(<a name="Tenant" href="../../../de/voteeasy/tenant/Tenant.html#Tenant">Tenant</a> tenant);
-<a class="jxr_linenumber" name="L28" href="#L28">28</a>  }
+<a class="jxr_linenumber" name="L20" href="#L20">20</a>    @Query(
+<a class="jxr_linenumber" name="L21" href="#L21">21</a>        value =
+<a class="jxr_linenumber" name="L22" href="#L22">22</a>            <span class="jxr_string">"SELECT COUNT(pl.*) FROM public.PERSISTENT_LOGINS pl , public.User u WHERE u.user_name = pl.username AND u.tenant_name=?1"</span>,
+<a class="jxr_linenumber" name="L23" href="#L23">23</a>        nativeQuery = <strong class="jxr_keyword">true</strong>)
+<a class="jxr_linenumber" name="L24" href="#L24">24</a>    <strong class="jxr_keyword">long</strong> countPersistentLoginsByTenant(<strong class="jxr_keyword">final</strong> UUID tenantId);
+<a class="jxr_linenumber" name="L25" href="#L25">25</a>  
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>    Long deleteAllByOrganisation(<strong class="jxr_keyword">final</strong> <a name="Tenant" href="../../../de/voteeasy/tenant/Tenant.html#Tenant">Tenant</a> tenant);
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>  
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>    Optional&lt;User&gt; findByUserNameIgnoreCase(<strong class="jxr_keyword">final</strong> String userName);
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>  
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>    <strong class="jxr_keyword">long</strong> countAllByOrganisation(<strong class="jxr_keyword">final</strong> <a name="Tenant" href="../../../de/voteeasy/tenant/Tenant.html#Tenant">Tenant</a> tenant);
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>  }
 </pre>
 <hr/>
 <div id="footer">© 2020–2026 <a href="https://voteeasy.aiki-it.de">VoteEasy</a></div>

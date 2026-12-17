@@ -1,10 +1,10 @@
 var clover = new Object();
 
 // JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
-clover.pageData = {"classes":[{"el":82,"id":3451,"methods":[{"el":58,"sc":5,"sl":53},{"el":63,"sc":5,"sl":60},{"el":81,"sc":5,"sl":65}],"name":"LeaveEventsUponLogoutSuccessHandlerTest","sl":36}]}
+clover.pageData = {"classes":[{"el":83,"id":3449,"methods":[{"el":51,"sc":3,"sl":46},{"el":56,"sc":3,"sl":53},{"el":82,"sc":3,"sl":58}],"name":"LeaveEventsUponLogoutSuccessHandlerTest","sl":35}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_165":{"methods":[{"sl":53},{"sl":65}],"name":"onLogoutSuccessPerformsLogoutAndEndsAllParticipations","pass":true,"statements":[{"sl":54},{"sl":55},{"sl":56},{"sl":57},{"sl":67},{"sl":68},{"sl":69},{"sl":71},{"sl":72},{"sl":73},{"sl":75},{"sl":76},{"sl":77},{"sl":79},{"sl":80}]},"test_327":{"methods":[{"sl":60}],"name":"wiringWorksOkay","pass":true,"statements":[{"sl":62}]}}
+clover.testTargets = {"test_256":{"methods":[{"sl":46},{"sl":58}],"name":"onLogoutSuccessPerformsLogoutAndEndsAllParticipations","pass":true,"statements":[{"sl":47},{"sl":48},{"sl":49},{"sl":50},{"sl":61},{"sl":62},{"sl":68},{"sl":70},{"sl":71},{"sl":72},{"sl":76},{"sl":77},{"sl":78},{"sl":80},{"sl":81}]},"test_637":{"methods":[{"sl":53}],"name":"wiringWorksOkay","pass":true,"statements":[{"sl":55}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [165], [165], [165], [165], [165], [], [], [327], [], [327], [], [], [165], [], [165], [165], [165], [], [165], [165], [165], [], [165], [165], [165], [], [165], [165], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [256], [256], [256], [256], [256], [], [], [637], [], [637], [], [], [256], [], [], [256], [256], [], [], [], [], [], [256], [], [256], [256], [256], [], [], [], [256], [256], [256], [], [256], [256], [], []]

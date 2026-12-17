@@ -1,10 +1,10 @@
 var clover = new Object();
 
 // JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
-clover.pageData = {"classes":[{"el":30,"id":2532,"methods":[{"el":21,"sc":5,"sl":17},{"el":29,"sc":5,"sl":23}],"name":"PostgreSQLVersionITests","sl":13}]}
+clover.pageData = {"classes":[{"el":30,"id":2530,"methods":[{"el":20,"sc":3,"sl":15},{"el":29,"sc":3,"sl":22}],"name":"PostgreSQLVersionITests","sl":12}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_608":{"methods":[{"sl":23}],"name":"composeUsesTheSameImageAndTheVersionedDataLayout","pass":true,"statements":[{"sl":25},{"sl":26}]},"test_702":{"methods":[{"sl":17}],"name":"integrationDatabaseRunsPostgreSQL19","pass":true,"statements":[{"sl":19},{"sl":20}]}}
+clover.testTargets = {"test_247":{"methods":[{"sl":22}],"name":"composeUsesTheSameImageAndTheVersionedDataLayout","pass":true,"statements":[{"sl":24},{"sl":25}]},"test_462":{"methods":[{"sl":15}],"name":"integrationDatabaseRunsPostgreSQL19","pass":true,"statements":[{"sl":17},{"sl":19}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [702], [], [702], [702], [], [], [608], [], [608], [608], [], [], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [462], [], [462], [], [462], [], [], [247], [], [247], [247], [], [], [], [], []]

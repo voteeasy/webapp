@@ -21,11 +21,11 @@
 <a class="jxr_linenumber" name="L13" href="#L13">13</a>  @Documented
 <a class="jxr_linenumber" name="L14" href="#L14">14</a>  @Constraint(validatedBy = ValidVoteProposalOptionsValidator.<strong class="jxr_keyword">class</strong>)
 <a class="jxr_linenumber" name="L15" href="#L15">15</a>  <strong class="jxr_keyword">public</strong> @<strong class="jxr_keyword">interface</strong> <a name="ValidVoteProposalOptions" href="../../../../de/voteeasy/votes/validation/ValidVoteProposalOptions.html#ValidVoteProposalOptions">ValidVoteProposalOptions</a> {
-<a class="jxr_linenumber" name="L16" href="#L16">16</a>      String message() <strong class="jxr_keyword">default</strong> <span class="jxr_string">"{NotEmpty.option.options}"</span>;
+<a class="jxr_linenumber" name="L16" href="#L16">16</a>    String message() <strong class="jxr_keyword">default</strong> <span class="jxr_string">"{NotEmpty.option.options}"</span>;
 <a class="jxr_linenumber" name="L17" href="#L17">17</a>  
-<a class="jxr_linenumber" name="L18" href="#L18">18</a>      Class&lt;?&gt;[] groups() <strong class="jxr_keyword">default</strong> {};
+<a class="jxr_linenumber" name="L18" href="#L18">18</a>    Class&lt;?&gt;[] groups() <strong class="jxr_keyword">default</strong> {};
 <a class="jxr_linenumber" name="L19" href="#L19">19</a>  
-<a class="jxr_linenumber" name="L20" href="#L20">20</a>      Class&lt;? <strong class="jxr_keyword">extends</strong> Payload&gt;[] payload() <strong class="jxr_keyword">default</strong> {};
+<a class="jxr_linenumber" name="L20" href="#L20">20</a>    Class&lt;? <strong class="jxr_keyword">extends</strong> Payload&gt;[] payload() <strong class="jxr_keyword">default</strong> {};
 <a class="jxr_linenumber" name="L21" href="#L21">21</a>  }
 </pre>
 <hr/>

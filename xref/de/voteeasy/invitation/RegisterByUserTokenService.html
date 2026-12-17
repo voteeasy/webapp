@@ -10,64 +10,73 @@
 <a class="jxr_linenumber" name="L2" href="#L2">2</a>   
 <a class="jxr_linenumber" name="L3" href="#L3">3</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.serviceresult.ServiceResult;
 <a class="jxr_linenumber" name="L4" href="#L4">4</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.user.UserRegistrationService;
-<a class="jxr_linenumber" name="L5" href="#L5">5</a>   <strong class="jxr_keyword">import</strong> lombok.extern.slf4j.Slf4j;
-<a class="jxr_linenumber" name="L6" href="#L6">6</a>   <strong class="jxr_keyword">import</strong> org.apache.commons.lang3.StringUtils;
-<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <strong class="jxr_keyword">import</strong> org.springframework.beans.factory.annotation.Autowired;
-<a class="jxr_linenumber" name="L8" href="#L8">8</a>   <strong class="jxr_keyword">import</strong> org.springframework.http.HttpStatus;
-<a class="jxr_linenumber" name="L9" href="#L9">9</a>   <strong class="jxr_keyword">import</strong> org.springframework.stereotype.Service;
-<a class="jxr_linenumber" name="L10" href="#L10">10</a>  <strong class="jxr_keyword">import</strong> org.springframework.transaction.annotation.Transactional;
-<a class="jxr_linenumber" name="L11" href="#L11">11</a>  <strong class="jxr_keyword">import</strong> org.springframework.validation.annotation.Validated;
-<a class="jxr_linenumber" name="L12" href="#L12">12</a>  
-<a class="jxr_linenumber" name="L13" href="#L13">13</a>  <strong class="jxr_keyword">import</strong> jakarta.validation.Valid;
-<a class="jxr_linenumber" name="L14" href="#L14">14</a>  <strong class="jxr_keyword">import</strong> jakarta.validation.constraints.NotNull;
-<a class="jxr_linenumber" name="L15" href="#L15">15</a>  <strong class="jxr_keyword">import</strong> java.util.Optional;
-<a class="jxr_linenumber" name="L16" href="#L16">16</a>  
-<a class="jxr_linenumber" name="L17" href="#L17">17</a>  @Service
-<a class="jxr_linenumber" name="L18" href="#L18">18</a>  @Slf4j
-<a class="jxr_linenumber" name="L19" href="#L19">19</a>  @Transactional
-<a class="jxr_linenumber" name="L20" href="#L20">20</a>  @Validated
-<a class="jxr_linenumber" name="L21" href="#L21">21</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">class</strong> <a name="RegisterByUserTokenService" href="../../../de/voteeasy/invitation/RegisterByUserTokenService.html#RegisterByUserTokenService">RegisterByUserTokenService</a> {
-<a class="jxr_linenumber" name="L22" href="#L22">22</a>      <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> <a name="ServiceResult" href="../../../de/voteeasy/serviceresult/ServiceResult.html#ServiceResult">ServiceResult</a> ERROR = ServiceResult.builder().status(HttpStatus.FORBIDDEN).messageKey(<span class="jxr_string">"token.redeemedAlready"</span>).build();
-<a class="jxr_linenumber" name="L23" href="#L23">23</a>      <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="UserTokenRepository" href="../../../de/voteeasy/invitation/UserTokenRepository.html#UserTokenRepository">UserTokenRepository</a> userTokenRepository;
-<a class="jxr_linenumber" name="L24" href="#L24">24</a>      <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="UserRegistrationService" href="../../../de/voteeasy/user/UserRegistrationService.html#UserRegistrationService">UserRegistrationService</a> userRegistrationService;
-<a class="jxr_linenumber" name="L25" href="#L25">25</a>  
-<a class="jxr_linenumber" name="L26" href="#L26">26</a>      @Autowired
-<a class="jxr_linenumber" name="L27" href="#L27">27</a>      <strong class="jxr_keyword">public</strong> <a name="RegisterByUserTokenService" href="../../../de/voteeasy/invitation/RegisterByUserTokenService.html#RegisterByUserTokenService">RegisterByUserTokenService</a>(<a name="UserTokenRepository" href="../../../de/voteeasy/invitation/UserTokenRepository.html#UserTokenRepository">UserTokenRepository</a> userTokenRepository, <a name="UserRegistrationService" href="../../../de/voteeasy/user/UserRegistrationService.html#UserRegistrationService">UserRegistrationService</a> userRegistrationService) {
-<a class="jxr_linenumber" name="L28" href="#L28">28</a>          <strong class="jxr_keyword">this</strong>.userTokenRepository = userTokenRepository;
-<a class="jxr_linenumber" name="L29" href="#L29">29</a>          <strong class="jxr_keyword">this</strong>.userRegistrationService = userRegistrationService;
-<a class="jxr_linenumber" name="L30" href="#L30">30</a>      }
-<a class="jxr_linenumber" name="L31" href="#L31">31</a>  
-<a class="jxr_linenumber" name="L32" href="#L32">32</a>      <strong class="jxr_keyword">private</strong> Optional&lt;UserToken&gt; getToken(String token) {
-<a class="jxr_linenumber" name="L33" href="#L33">33</a>          <strong class="jxr_keyword">return</strong> userTokenRepository.findByTokenIgnoreCaseAndOrganisationEnabledIsTrue(token);
-<a class="jxr_linenumber" name="L34" href="#L34">34</a>      }
-<a class="jxr_linenumber" name="L35" href="#L35">35</a>  
-<a class="jxr_linenumber" name="L36" href="#L36">36</a>      <strong class="jxr_keyword">public</strong> <a name="ServiceResult" href="../../../de/voteeasy/serviceresult/ServiceResult.html#ServiceResult">ServiceResult</a> redeemToken(@Valid @NotNull <a name="RegisterByUserTokenForm" href="../../../de/voteeasy/invitation/RegisterByUserTokenForm.html#RegisterByUserTokenForm">RegisterByUserTokenForm</a> form) {
-<a class="jxr_linenumber" name="L37" href="#L37">37</a>          <em class="jxr_comment">// 1.check if token exists with trim to avoid copy&amp;paste errors</em>
-<a class="jxr_linenumber" name="L38" href="#L38">38</a>          String token = form.getToken();
-<a class="jxr_linenumber" name="L39" href="#L39">39</a>          <strong class="jxr_keyword">if</strong> (StringUtils.isEmpty(token)) {
-<a class="jxr_linenumber" name="L40" href="#L40">40</a>              log.info(<span class="jxr_string">"Unable to redeem empty token."</span>);
-<a class="jxr_linenumber" name="L41" href="#L41">41</a>              <strong class="jxr_keyword">return</strong> ERROR;
-<a class="jxr_linenumber" name="L42" href="#L42">42</a>          }
-<a class="jxr_linenumber" name="L43" href="#L43">43</a>  
-<a class="jxr_linenumber" name="L44" href="#L44">44</a>          <em class="jxr_comment">// 2. Only active, unredeemed tokens in an enabled organisation may be used.</em>
-<a class="jxr_linenumber" name="L45" href="#L45">45</a>          Optional&lt;UserToken&gt; userToken = getToken(token.trim());
-<a class="jxr_linenumber" name="L46" href="#L46">46</a>          <strong class="jxr_keyword">if</strong> (userToken.isEmpty() || !userToken.get().isEnabled() || userToken.get().getRedeemedAt() != <strong class="jxr_keyword">null</strong>) {
-<a class="jxr_linenumber" name="L47" href="#L47">47</a>              log.info(<span class="jxr_string">"Token '{}' cannot be redeemed as the organisation or token is disabled, unknown or already redeemed."</span>, maskTokenForLog(token));
-<a class="jxr_linenumber" name="L48" href="#L48">48</a>              <strong class="jxr_keyword">return</strong> ERROR;
-<a class="jxr_linenumber" name="L49" href="#L49">49</a>          }
-<a class="jxr_linenumber" name="L50" href="#L50">50</a>  
-<a class="jxr_linenumber" name="L51" href="#L51">51</a>          <strong class="jxr_keyword">return</strong> userRegistrationService.createUserFromToken(form, userToken.get().getOrganisation());
-<a class="jxr_linenumber" name="L52" href="#L52">52</a>      }
-<a class="jxr_linenumber" name="L53" href="#L53">53</a>  
-<a class="jxr_linenumber" name="L54" href="#L54">54</a>      <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> String maskTokenForLog(String token) {
-<a class="jxr_linenumber" name="L55" href="#L55">55</a>          <em class="jxr_comment">// Never reveal a short token or allow user-supplied line breaks to forge log entries.</em>
-<a class="jxr_linenumber" name="L56" href="#L56">56</a>          String safeToken = token.trim().replaceAll(<span class="jxr_string">"[&#92;&#92;p{Cntrl}&#92;&#92;p{Zl}&#92;&#92;p{Zp}]"</span>, <span class="jxr_string">"?"</span>);
-<a class="jxr_linenumber" name="L57" href="#L57">57</a>          <strong class="jxr_keyword">if</strong> (safeToken.length() &lt; 9) {
-<a class="jxr_linenumber" name="L58" href="#L58">58</a>              <strong class="jxr_keyword">return</strong> <span class="jxr_string">"..."</span>;
-<a class="jxr_linenumber" name="L59" href="#L59">59</a>          }
-<a class="jxr_linenumber" name="L60" href="#L60">60</a>          <strong class="jxr_keyword">return</strong> safeToken.substring(0, 3) + <span class="jxr_string">"..."</span> + safeToken.substring(safeToken.length() - 3);
-<a class="jxr_linenumber" name="L61" href="#L61">61</a>      }
-<a class="jxr_linenumber" name="L62" href="#L62">62</a>  }
+<a class="jxr_linenumber" name="L5" href="#L5">5</a>   <strong class="jxr_keyword">import</strong> jakarta.validation.Valid;
+<a class="jxr_linenumber" name="L6" href="#L6">6</a>   <strong class="jxr_keyword">import</strong> jakarta.validation.constraints.NotNull;
+<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <strong class="jxr_keyword">import</strong> java.util.Optional;
+<a class="jxr_linenumber" name="L8" href="#L8">8</a>   <strong class="jxr_keyword">import</strong> lombok.extern.slf4j.Slf4j;
+<a class="jxr_linenumber" name="L9" href="#L9">9</a>   <strong class="jxr_keyword">import</strong> org.apache.commons.lang3.StringUtils;
+<a class="jxr_linenumber" name="L10" href="#L10">10</a>  <strong class="jxr_keyword">import</strong> org.springframework.beans.factory.annotation.Autowired;
+<a class="jxr_linenumber" name="L11" href="#L11">11</a>  <strong class="jxr_keyword">import</strong> org.springframework.http.HttpStatus;
+<a class="jxr_linenumber" name="L12" href="#L12">12</a>  <strong class="jxr_keyword">import</strong> org.springframework.stereotype.Service;
+<a class="jxr_linenumber" name="L13" href="#L13">13</a>  <strong class="jxr_keyword">import</strong> org.springframework.transaction.annotation.Transactional;
+<a class="jxr_linenumber" name="L14" href="#L14">14</a>  <strong class="jxr_keyword">import</strong> org.springframework.validation.annotation.Validated;
+<a class="jxr_linenumber" name="L15" href="#L15">15</a>  
+<a class="jxr_linenumber" name="L16" href="#L16">16</a>  @Service
+<a class="jxr_linenumber" name="L17" href="#L17">17</a>  @Slf4j
+<a class="jxr_linenumber" name="L18" href="#L18">18</a>  @Transactional
+<a class="jxr_linenumber" name="L19" href="#L19">19</a>  @Validated
+<a class="jxr_linenumber" name="L20" href="#L20">20</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">class</strong> <a name="RegisterByUserTokenService" href="../../../de/voteeasy/invitation/RegisterByUserTokenService.html#RegisterByUserTokenService">RegisterByUserTokenService</a> {
+<a class="jxr_linenumber" name="L21" href="#L21">21</a>    <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> <a name="ServiceResult" href="../../../de/voteeasy/serviceresult/ServiceResult.html#ServiceResult">ServiceResult</a> ERROR =
+<a class="jxr_linenumber" name="L22" href="#L22">22</a>        ServiceResult.builder()
+<a class="jxr_linenumber" name="L23" href="#L23">23</a>            .status(HttpStatus.FORBIDDEN)
+<a class="jxr_linenumber" name="L24" href="#L24">24</a>            .messageKey(<span class="jxr_string">"token.redeemedAlready"</span>)
+<a class="jxr_linenumber" name="L25" href="#L25">25</a>            .build();
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>    <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="UserTokenRepository" href="../../../de/voteeasy/invitation/UserTokenRepository.html#UserTokenRepository">UserTokenRepository</a> userTokenRepository;
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>    <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="UserRegistrationService" href="../../../de/voteeasy/user/UserRegistrationService.html#UserRegistrationService">UserRegistrationService</a> userRegistrationService;
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>  
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>    @Autowired
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>    <strong class="jxr_keyword">public</strong> <a name="RegisterByUserTokenService" href="../../../de/voteeasy/invitation/RegisterByUserTokenService.html#RegisterByUserTokenService">RegisterByUserTokenService</a>(
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>        <strong class="jxr_keyword">final</strong> <a name="UserTokenRepository" href="../../../de/voteeasy/invitation/UserTokenRepository.html#UserTokenRepository">UserTokenRepository</a> userTokenRepository,
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>        <strong class="jxr_keyword">final</strong> <a name="UserRegistrationService" href="../../../de/voteeasy/user/UserRegistrationService.html#UserRegistrationService">UserRegistrationService</a> userRegistrationService) {
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>      <strong class="jxr_keyword">this</strong>.userTokenRepository = userTokenRepository;
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>      <strong class="jxr_keyword">this</strong>.userRegistrationService = userRegistrationService;
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>    }
+<a class="jxr_linenumber" name="L36" href="#L36">36</a>  
+<a class="jxr_linenumber" name="L37" href="#L37">37</a>    <strong class="jxr_keyword">private</strong> Optional&lt;UserToken&gt; getToken(<strong class="jxr_keyword">final</strong> String token) {
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>      <strong class="jxr_keyword">return</strong> userTokenRepository.findByTokenIgnoreCaseAndOrganisationEnabledIsTrue(token);
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>    }
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>    <strong class="jxr_keyword">public</strong> <a name="ServiceResult" href="../../../de/voteeasy/serviceresult/ServiceResult.html#ServiceResult">ServiceResult</a> redeemToken(@Valid @NotNull <strong class="jxr_keyword">final</strong> <a name="RegisterByUserTokenForm" href="../../../de/voteeasy/invitation/RegisterByUserTokenForm.html#RegisterByUserTokenForm">RegisterByUserTokenForm</a> form) {
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>      <em class="jxr_comment">// 1.check if token exists with trim to avoid copy&amp;paste errors</em>
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>      String token = form.getToken();
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>      <strong class="jxr_keyword">if</strong> (StringUtils.isEmpty(token)) {
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>        log.info(<span class="jxr_string">"Unable to redeem empty token."</span>);
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>        <strong class="jxr_keyword">return</strong> ERROR;
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>      }
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>  
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>      <em class="jxr_comment">// 2. Only active, unredeemed tokens in an enabled organisation may be used.</em>
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>      Optional&lt;UserToken&gt; userToken = getToken(token.trim());
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>      <strong class="jxr_keyword">if</strong> (userToken.isEmpty()
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>          || !userToken.get().isEnabled()
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>          || userToken.get().getRedeemedAt() != <strong class="jxr_keyword">null</strong>) {
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>        log.info(
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>            <span class="jxr_string">"Token '{}' cannot be redeemed as the organisation or token is disabled, unknown or already redeemed."</span>,
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>            maskTokenForLog(token));
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>        <strong class="jxr_keyword">return</strong> ERROR;
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>      }
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>      <strong class="jxr_keyword">return</strong> userRegistrationService.createUserFromToken(form, userToken.get().getOrganisation());
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>    }
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>    <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> String maskTokenForLog(<strong class="jxr_keyword">final</strong> String token) {
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>      <em class="jxr_comment">// Never reveal a short token or allow user-supplied line breaks to forge log entries.</em>
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>      String safeToken = token.trim().replaceAll(<span class="jxr_string">"[&#92;&#92;p{Cntrl}&#92;&#92;p{Zl}&#92;&#92;p{Zp}]"</span>, <span class="jxr_string">"?"</span>);
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>      <strong class="jxr_keyword">if</strong> (safeToken.length() &lt; 9) {
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>        <strong class="jxr_keyword">return</strong> <span class="jxr_string">"..."</span>;
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>      }
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>      <strong class="jxr_keyword">return</strong> safeToken.substring(0, 3) + <span class="jxr_string">"..."</span> + safeToken.substring(safeToken.length() - 3);
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>    }
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  }
 </pre>
 <hr/>
 <div id="footer">© 2020–2026 <a href="https://voteeasy.aiki-it.de">VoteEasy</a></div>

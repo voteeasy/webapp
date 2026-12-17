@@ -1,10 +1,10 @@
 var clover = new Object();
 
 // JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
-clover.pageData = {"classes":[{"el":49,"id":5988,"methods":[{"el":29,"sc":5,"sl":26},{"el":36,"sc":5,"sl":31},{"el":41,"sc":5,"sl":38},{"el":48,"sc":5,"sl":43}],"name":"VotingServiceTest","sl":19}]}
+clover.pageData = {"classes":[{"el":52,"id":5986,"methods":[{"el":26,"sc":3,"sl":23},{"el":39,"sc":3,"sl":28},{"el":44,"sc":3,"sl":41},{"el":51,"sc":3,"sl":46}],"name":"VotingServiceTest","sl":18}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_156":{"methods":[{"sl":38}],"name":"getGatheringWithUnknownUUID_returnsEmptyResult","pass":true,"statements":[{"sl":40}]},"test_625":{"methods":[{"sl":26}],"name":"canBeProperlyWired","pass":true,"statements":[{"sl":28}]},"test_79":{"methods":[{"sl":43}],"name":"someoneTriesToRetrieveVoteProposalsFromADifferentTenantsGathering_returnsEmptyResult","pass":true,"statements":[{"sl":45},{"sl":46},{"sl":47}]},"test_99":{"methods":[{"sl":31}],"name":"doVoteWithUnknownGatheringId","pass":true,"statements":[{"sl":33},{"sl":34},{"sl":35}]}}
+clover.testTargets = {"test_277":{"methods":[{"sl":41}],"name":"getGatheringWithUnknownUUID_returnsEmptyResult","pass":true,"statements":[{"sl":43}]},"test_360":{"methods":[{"sl":23}],"name":"canBeProperlyWired","pass":true,"statements":[{"sl":25}]},"test_385":{"methods":[{"sl":46}],"name":"someoneTriesToRetrieveVoteProposalsFromADifferentTenantsGathering_returnsEmptyResult","pass":true,"statements":[{"sl":48},{"sl":49},{"sl":50}]},"test_567":{"methods":[{"sl":28}],"name":"doVoteWithUnknownGatheringId","pass":true,"statements":[{"sl":30},{"sl":37},{"sl":38}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [625], [], [625], [], [], [99], [], [99], [99], [99], [], [], [156], [], [156], [], [], [79], [], [79], [79], [79], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [360], [], [360], [], [], [567], [], [567], [], [], [], [], [], [], [567], [567], [], [], [277], [], [277], [], [], [385], [], [385], [385], [385], [], []]

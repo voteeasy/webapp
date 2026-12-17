@@ -46,6 +46,7 @@
     <li><a href="project-info.html"><span class="icon-chevron-right"></span>Project Information</a></li>
     <li><a href="project-reports.html"><span class="icon-chevron-down"></span>Project Reports</a>
      <ul class="nav nav-list">
+      <li><a href="spotless.html">Spotless</a></li>
       <li><a href="dependency-updates-report.html">Dependency Updates Report</a></li>
       <li><a href="plugin-updates-report.html">Plugin Updates Report</a></li>
       <li class="active"><a>Property Updates Report</a></li>
@@ -81,7 +82,7 @@
 <tr class="b">
 <td>&#x2714; Success</td>
 <td># of properties using the latest version available</td>
-<td>125</td></tr>
+<td>116</td></tr>
 <tr class="a">
 <td>&#x26a0; Warning</td>
 <td># of properties where the next version available is smaller than an incremental version update</td>
@@ -89,7 +90,7 @@
 <tr class="b">
 <td>&#x26a0; Warning</td>
 <td># of properties where the next version available is an incremental version update</td>
-<td>27</td></tr>
+<td>37</td></tr>
 <tr class="a">
 <td>&#x26a0; Warning</td>
 <td># of properties where the next version available is a minor version update</td>
@@ -1414,45 +1415,53 @@
 <td></td></tr>
 <tr class="a">
 <td>&#x2714; Success</td>
+<td>${spotless.version}</td>
+<td>3.12.0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td></tr>
+<tr class="b">
+<td>&#x26a0; Warning</td>
 <td>${spring-amqp.version}</td>
 <td>4.2.0</td>
 <td></td>
-<td></td>
+<td><b>4.2.1</b></td>
 <td></td>
 <td></td></tr>
-<tr class="b">
-<td>&#x2714; Success</td>
+<tr class="a">
+<td>&#x26a0; Warning</td>
 <td>${spring-batch.version}</td>
 <td>6.1.0</td>
 <td></td>
-<td></td>
+<td><b>6.1.1</b></td>
 <td></td>
 <td></td></tr>
-<tr class="a">
-<td>&#x2714; Success</td>
+<tr class="b">
+<td>&#x26a0; Warning</td>
 <td>${spring-data-bom.version}</td>
 <td>2026.1.0</td>
 <td></td>
-<td></td>
-<td></td>
-<td></td></tr>
-<tr class="b">
-<td>&#x2714; Success</td>
-<td>${spring-framework.version}</td>
-<td>7.1.0</td>
-<td></td>
-<td></td>
+<td><b>2026.1.1</b></td>
 <td></td>
 <td></td></tr>
 <tr class="a">
-<td>&#x2714; Success</td>
-<td>${spring-graphql.version}</td>
-<td>2.1.0</td>
+<td>&#x26a0; Warning</td>
+<td>${spring-framework.version}</td>
+<td>7.1.0</td>
 <td></td>
-<td></td>
+<td><b>7.1.1</b></td>
 <td></td>
 <td></td></tr>
 <tr class="b">
+<td>&#x26a0; Warning</td>
+<td>${spring-graphql.version}</td>
+<td>2.1.0</td>
+<td></td>
+<td><b>2.1.1</b></td>
+<td></td>
+<td></td></tr>
+<tr class="a">
 <td>&#x2714; Success</td>
 <td>${spring-grpc.version}</td>
 <td>1.1.2</td>
@@ -1460,7 +1469,7 @@
 <td></td>
 <td></td>
 <td></td></tr>
-<tr class="a">
+<tr class="b">
 <td>&#x2714; Success</td>
 <td>${spring-hateoas.version}</td>
 <td>3.2.0</td>
@@ -1468,31 +1477,31 @@
 <td></td>
 <td></td>
 <td></td></tr>
-<tr class="b">
-<td>&#x2714; Success</td>
+<tr class="a">
+<td>&#x26a0; Warning</td>
 <td>${spring-integration.version}</td>
 <td>7.2.0</td>
 <td></td>
-<td></td>
-<td></td>
-<td></td></tr>
-<tr class="a">
-<td>&#x2714; Success</td>
-<td>${spring-kafka.version}</td>
-<td>4.2.0</td>
-<td></td>
-<td></td>
+<td><b>7.2.1</b></td>
 <td></td>
 <td></td></tr>
 <tr class="b">
-<td>&#x2714; Success</td>
-<td>${spring-ldap.version}</td>
+<td>&#x26a0; Warning</td>
+<td>${spring-kafka.version}</td>
 <td>4.2.0</td>
 <td></td>
-<td></td>
+<td><b>4.2.1</b></td>
 <td></td>
 <td></td></tr>
 <tr class="a">
+<td>&#x26a0; Warning</td>
+<td>${spring-ldap.version}</td>
+<td>4.2.0</td>
+<td></td>
+<td><b>4.2.1</b></td>
+<td></td>
+<td></td></tr>
+<tr class="b">
 <td>&#x2714; Success</td>
 <td>${spring-pulsar.version}</td>
 <td>2.0.8</td>
@@ -1500,7 +1509,7 @@
 <td></td>
 <td></td>
 <td></td></tr>
-<tr class="b">
+<tr class="a">
 <td>&#x2714; Success</td>
 <td>${spring-restdocs.version}</td>
 <td>4.1.0</td>
@@ -1508,15 +1517,15 @@
 <td></td>
 <td></td>
 <td></td></tr>
-<tr class="a">
-<td>&#x2714; Success</td>
+<tr class="b">
+<td>&#x26a0; Warning</td>
 <td>${spring-security.version}</td>
 <td>7.2.0</td>
 <td></td>
-<td></td>
+<td><b>7.2.1</b></td>
 <td></td>
 <td></td></tr>
-<tr class="b">
+<tr class="a">
 <td>&#x26a0; Warning</td>
 <td>${spring-session.version}</td>
 <td>4.2.0</td>
@@ -1524,15 +1533,15 @@
 <td></td>
 <td></td>
 <td><b>2021.2.3</b></td></tr>
-<tr class="a">
-<td>&#x2714; Success</td>
+<tr class="b">
+<td>&#x26a0; Warning</td>
 <td>${spring-ws.version}</td>
 <td>5.1.0</td>
 <td></td>
-<td></td>
+<td><b>5.1.1</b></td>
 <td></td>
 <td></td></tr>
-<tr class="b">
+<tr class="a">
 <td>&#x26a0; Warning</td>
 <td>${sqlite-jdbc.version}</td>
 <td>3.53.4.0</td>
@@ -1540,7 +1549,7 @@
 <td></td>
 <td><b>3.55.0.0</b></td>
 <td></td></tr>
-<tr class="a">
+<tr class="b">
 <td>&#x26a0; Warning</td>
 <td>${testcontainers-redis-module.version}</td>
 <td>2.2.4</td>
@@ -1548,7 +1557,7 @@
 <td></td>
 <td></td>
 <td><b>3.0.1</b></td></tr>
-<tr class="b">
+<tr class="a">
 <td>&#x2714; Success</td>
 <td>${testcontainers.version}</td>
 <td>1.21.4</td>
@@ -1556,7 +1565,7 @@
 <td></td>
 <td></td>
 <td></td></tr>
-<tr class="a">
+<tr class="b">
 <td>&#x2714; Success</td>
 <td>${thymeleaf-extras-data-attribute.version}</td>
 <td>2.0.1</td>
@@ -1564,7 +1573,7 @@
 <td></td>
 <td></td>
 <td></td></tr>
-<tr class="b">
+<tr class="a">
 <td>&#x2714; Success</td>
 <td>${thymeleaf-extras-springsecurity.version}</td>
 <td>3.1.7.RELEASE</td>
@@ -1572,7 +1581,7 @@
 <td></td>
 <td></td>
 <td></td></tr>
-<tr class="a">
+<tr class="b">
 <td>&#x2714; Success</td>
 <td>${thymeleaf-layout-dialect.version}</td>
 <td>4.0.1</td>
@@ -1580,7 +1589,7 @@
 <td></td>
 <td></td>
 <td></td></tr>
-<tr class="b">
+<tr class="a">
 <td>&#x2714; Success</td>
 <td>${thymeleaf.version}</td>
 <td>3.1.7.RELEASE</td>
@@ -1588,7 +1597,7 @@
 <td></td>
 <td></td>
 <td></td></tr>
-<tr class="a">
+<tr class="b">
 <td>&#x26a0; Warning</td>
 <td>${tomcat.version}</td>
 <td>11.0.27</td>
@@ -1596,7 +1605,7 @@
 <td><b>11.0.30</b></td>
 <td></td>
 <td></td></tr>
-<tr class="b">
+<tr class="a">
 <td>&#x26a0; Warning</td>
 <td>${unboundid-ldapsdk.version}</td>
 <td>7.0.6</td>
@@ -1604,7 +1613,7 @@
 <td><b>7.0.7</b></td>
 <td></td>
 <td></td></tr>
-<tr class="a">
+<tr class="b">
 <td>&#x26a0; Warning</td>
 <td>${versions-maven-plugin.version}</td>
 <td>2.23.0</td>
@@ -1612,7 +1621,7 @@
 <td></td>
 <td><b>2.26.0</b></td>
 <td></td></tr>
-<tr class="b">
+<tr class="a">
 <td>&#x26a0; Warning</td>
 <td>${vibur.version}</td>
 <td>26.0</td>
@@ -1620,7 +1629,7 @@
 <td></td>
 <td></td>
 <td><b>27.0</b></td></tr>
-<tr class="a">
+<tr class="b">
 <td>&#x2714; Success</td>
 <td>${webjars-locator-core.version}</td>
 <td>0.59</td>
@@ -1628,7 +1637,7 @@
 <td></td>
 <td></td>
 <td></td></tr>
-<tr class="b">
+<tr class="a">
 <td>&#x2714; Success</td>
 <td>${webjars-locator-lite.version}</td>
 <td>1.1.5</td>
@@ -1636,7 +1645,7 @@
 <td></td>
 <td></td>
 <td></td></tr>
-<tr class="a">
+<tr class="b">
 <td>&#x2714; Success</td>
 <td>${wsdl4j.version}</td>
 <td>1.6.3</td>
@@ -1644,7 +1653,7 @@
 <td></td>
 <td></td>
 <td></td></tr>
-<tr class="b">
+<tr class="a">
 <td>&#x26a0; Warning</td>
 <td>${xml-maven-plugin.version}</td>
 <td>1.2.2</td>
@@ -1652,7 +1661,7 @@
 <td></td>
 <td><b>1.4.1</b></td>
 <td></td></tr>
-<tr class="a">
+<tr class="b">
 <td>&#x2714; Success</td>
 <td>${xmlunit2.version}</td>
 <td>2.14.0</td>
@@ -1660,7 +1669,7 @@
 <td></td>
 <td></td>
 <td></td></tr>
-<tr class="b">
+<tr class="a">
 <td>&#x2714; Success</td>
 <td>${yasson.version}</td>
 <td>3.0.5</td>
@@ -1668,7 +1677,7 @@
 <td></td>
 <td></td>
 <td></td></tr>
-<tr class="a">
+<tr class="b">
 <td>&#x2714; Success</td>
 <td>${zipkin-reporter.version}</td>
 <td>3.5.3</td>
@@ -1676,7 +1685,7 @@
 <td></td>
 <td></td>
 <td></td></tr>
-<tr class="b">
+<tr class="a">
 <th>Status</th>
 <th>Property</th>
 <th>Current Version</th>
@@ -6601,12 +6610,41 @@
 <td style="text-align: left;">Yes</td></tr>
 <tr class="a">
 <th>Always use reactor projects (even if older or -SNAPSHOT)</th>
+<td style="text-align: left;">Yes</td></tr></table></section><section><a id="a.24.7Bspotless.version.7D"></a>
+<h2>${spotless.version}</h2>
+<table class="table table-striped">
+<tr class="a">
+<th>Status</th>
+<td style="text-align: left;">&#x2714; Success&#160;No newer versions available.</td></tr>
+<tr class="b">
+<th>Property</th>
+<td style="text-align: left;">${spotless.version}</td></tr>
+<tr class="a">
+<th>Associated artifacts</th>
+<td style="text-align: left;">com.diffplug.spotless:spotless-maven-plugin</td></tr>
+<tr class="b">
+<th>Current Version</th>
+<td style="text-align: left;">3.12.0</td></tr>
+<tr class="a">
+<th>Allowed version range</th>
+<td style="text-align: left;">3.12.0</td></tr>
+<tr class="b">
+<th>Infer associations from project</th>
+<td style="text-align: left;">Yes</td></tr>
+<tr class="a">
+<th>Only use release versions</th>
+<td style="text-align: left;">No</td></tr>
+<tr class="b">
+<th>Include projects from reactor</th>
+<td style="text-align: left;">Yes</td></tr>
+<tr class="a">
+<th>Always use reactor projects (even if older or -SNAPSHOT)</th>
 <td style="text-align: left;">Yes</td></tr></table></section><section><a id="a.24.7Bspring-amqp.version.7D"></a>
 <h2>${spring-amqp.version}</h2>
 <table class="table table-striped">
 <tr class="a">
 <th>Status</th>
-<td style="text-align: left;">&#x2714; Success&#160;No newer versions available.</td></tr>
+<td style="text-align: left;">&#x26a0; Warning&#160;There is at least one newer incremental version available. Incremental updates are typically passive.</td></tr>
 <tr class="b">
 <th>Property</th>
 <td style="text-align: left;">${spring-amqp.version}</td></tr>
@@ -6617,25 +6655,28 @@
 <th>Current Version</th>
 <td style="text-align: left;">4.2.0</td></tr>
 <tr class="a">
+<th>Newer versions</th>
+<td style="text-align: left;"><b>4.2.1</b>&#160;<i>Latest Incremental</i></td></tr>
+<tr class="b">
 <th>Allowed version range</th>
 <td style="text-align: left;">4.2.0</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Infer associations from project</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Only use release versions</th>
 <td style="text-align: left;">No</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Include projects from reactor</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Always use reactor projects (even if older or -SNAPSHOT)</th>
 <td style="text-align: left;">Yes</td></tr></table></section><section><a id="a.24.7Bspring-batch.version.7D"></a>
 <h2>${spring-batch.version}</h2>
 <table class="table table-striped">
 <tr class="a">
 <th>Status</th>
-<td style="text-align: left;">&#x2714; Success&#160;No newer versions available.</td></tr>
+<td style="text-align: left;">&#x26a0; Warning&#160;There is at least one newer incremental version available. Incremental updates are typically passive.</td></tr>
 <tr class="b">
 <th>Property</th>
 <td style="text-align: left;">${spring-batch.version}</td></tr>
@@ -6646,25 +6687,28 @@
 <th>Current Version</th>
 <td style="text-align: left;">6.1.0</td></tr>
 <tr class="a">
+<th>Newer versions</th>
+<td style="text-align: left;"><b>6.1.1</b>&#160;<i>Latest Incremental</i></td></tr>
+<tr class="b">
 <th>Allowed version range</th>
 <td style="text-align: left;">6.1.0</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Infer associations from project</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Only use release versions</th>
 <td style="text-align: left;">No</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Include projects from reactor</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Always use reactor projects (even if older or -SNAPSHOT)</th>
 <td style="text-align: left;">Yes</td></tr></table></section><section><a id="a.24.7Bspring-data-bom.version.7D"></a>
 <h2>${spring-data-bom.version}</h2>
 <table class="table table-striped">
 <tr class="a">
 <th>Status</th>
-<td style="text-align: left;">&#x2714; Success&#160;No newer versions available.</td></tr>
+<td style="text-align: left;">&#x26a0; Warning&#160;There is at least one newer incremental version available. Incremental updates are typically passive.</td></tr>
 <tr class="b">
 <th>Property</th>
 <td style="text-align: left;">${spring-data-bom.version}</td></tr>
@@ -6675,25 +6719,28 @@
 <th>Current Version</th>
 <td style="text-align: left;">2026.1.0</td></tr>
 <tr class="a">
+<th>Newer versions</th>
+<td style="text-align: left;"><b>2026.1.1</b>&#160;<i>Latest Incremental</i></td></tr>
+<tr class="b">
 <th>Allowed version range</th>
 <td style="text-align: left;">2026.1.0</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Infer associations from project</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Only use release versions</th>
 <td style="text-align: left;">No</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Include projects from reactor</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Always use reactor projects (even if older or -SNAPSHOT)</th>
 <td style="text-align: left;">Yes</td></tr></table></section><section><a id="a.24.7Bspring-framework.version.7D"></a>
 <h2>${spring-framework.version}</h2>
 <table class="table table-striped">
 <tr class="a">
 <th>Status</th>
-<td style="text-align: left;">&#x2714; Success&#160;No newer versions available.</td></tr>
+<td style="text-align: left;">&#x26a0; Warning&#160;There is at least one newer incremental version available. Incremental updates are typically passive.</td></tr>
 <tr class="b">
 <th>Property</th>
 <td style="text-align: left;">${spring-framework.version}</td></tr>
@@ -6704,25 +6751,28 @@
 <th>Current Version</th>
 <td style="text-align: left;">7.1.0</td></tr>
 <tr class="a">
+<th>Newer versions</th>
+<td style="text-align: left;"><b>7.1.1</b>&#160;<i>Latest Incremental</i></td></tr>
+<tr class="b">
 <th>Allowed version range</th>
 <td style="text-align: left;">7.1.0</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Infer associations from project</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Only use release versions</th>
 <td style="text-align: left;">No</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Include projects from reactor</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Always use reactor projects (even if older or -SNAPSHOT)</th>
 <td style="text-align: left;">Yes</td></tr></table></section><section><a id="a.24.7Bspring-graphql.version.7D"></a>
 <h2>${spring-graphql.version}</h2>
 <table class="table table-striped">
 <tr class="a">
 <th>Status</th>
-<td style="text-align: left;">&#x2714; Success&#160;No newer versions available.</td></tr>
+<td style="text-align: left;">&#x26a0; Warning&#160;There is at least one newer incremental version available. Incremental updates are typically passive.</td></tr>
 <tr class="b">
 <th>Property</th>
 <td style="text-align: left;">${spring-graphql.version}</td></tr>
@@ -6733,18 +6783,21 @@
 <th>Current Version</th>
 <td style="text-align: left;">2.1.0</td></tr>
 <tr class="a">
+<th>Newer versions</th>
+<td style="text-align: left;"><b>2.1.1</b>&#160;<i>Latest Incremental</i></td></tr>
+<tr class="b">
 <th>Allowed version range</th>
 <td style="text-align: left;">2.1.0</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Infer associations from project</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Only use release versions</th>
 <td style="text-align: left;">No</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Include projects from reactor</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Always use reactor projects (even if older or -SNAPSHOT)</th>
 <td style="text-align: left;">Yes</td></tr></table></section><section><a id="a.24.7Bspring-grpc.version.7D"></a>
 <h2>${spring-grpc.version}</h2>
@@ -6809,7 +6862,7 @@
 <table class="table table-striped">
 <tr class="a">
 <th>Status</th>
-<td style="text-align: left;">&#x2714; Success&#160;No newer versions available.</td></tr>
+<td style="text-align: left;">&#x26a0; Warning&#160;There is at least one newer incremental version available. Incremental updates are typically passive.</td></tr>
 <tr class="b">
 <th>Property</th>
 <td style="text-align: left;">${spring-integration.version}</td></tr>
@@ -6820,25 +6873,28 @@
 <th>Current Version</th>
 <td style="text-align: left;">7.2.0</td></tr>
 <tr class="a">
+<th>Newer versions</th>
+<td style="text-align: left;"><b>7.2.1</b>&#160;<i>Latest Incremental</i></td></tr>
+<tr class="b">
 <th>Allowed version range</th>
 <td style="text-align: left;">7.2.0</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Infer associations from project</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Only use release versions</th>
 <td style="text-align: left;">No</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Include projects from reactor</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Always use reactor projects (even if older or -SNAPSHOT)</th>
 <td style="text-align: left;">Yes</td></tr></table></section><section><a id="a.24.7Bspring-kafka.version.7D"></a>
 <h2>${spring-kafka.version}</h2>
 <table class="table table-striped">
 <tr class="a">
 <th>Status</th>
-<td style="text-align: left;">&#x2714; Success&#160;No newer versions available.</td></tr>
+<td style="text-align: left;">&#x26a0; Warning&#160;There is at least one newer incremental version available. Incremental updates are typically passive.</td></tr>
 <tr class="b">
 <th>Property</th>
 <td style="text-align: left;">${spring-kafka.version}</td></tr>
@@ -6849,25 +6905,28 @@
 <th>Current Version</th>
 <td style="text-align: left;">4.2.0</td></tr>
 <tr class="a">
+<th>Newer versions</th>
+<td style="text-align: left;"><b>4.2.1</b>&#160;<i>Latest Incremental</i></td></tr>
+<tr class="b">
 <th>Allowed version range</th>
 <td style="text-align: left;">4.2.0</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Infer associations from project</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Only use release versions</th>
 <td style="text-align: left;">No</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Include projects from reactor</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Always use reactor projects (even if older or -SNAPSHOT)</th>
 <td style="text-align: left;">Yes</td></tr></table></section><section><a id="a.24.7Bspring-ldap.version.7D"></a>
 <h2>${spring-ldap.version}</h2>
 <table class="table table-striped">
 <tr class="a">
 <th>Status</th>
-<td style="text-align: left;">&#x2714; Success&#160;No newer versions available.</td></tr>
+<td style="text-align: left;">&#x26a0; Warning&#160;There is at least one newer incremental version available. Incremental updates are typically passive.</td></tr>
 <tr class="b">
 <th>Property</th>
 <td style="text-align: left;">${spring-ldap.version}</td></tr>
@@ -6878,18 +6937,21 @@
 <th>Current Version</th>
 <td style="text-align: left;">4.2.0</td></tr>
 <tr class="a">
+<th>Newer versions</th>
+<td style="text-align: left;"><b>4.2.1</b>&#160;<i>Latest Incremental</i></td></tr>
+<tr class="b">
 <th>Allowed version range</th>
 <td style="text-align: left;">4.2.0</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Infer associations from project</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Only use release versions</th>
 <td style="text-align: left;">No</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Include projects from reactor</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Always use reactor projects (even if older or -SNAPSHOT)</th>
 <td style="text-align: left;">Yes</td></tr></table></section><section><a id="a.24.7Bspring-pulsar.version.7D"></a>
 <h2>${spring-pulsar.version}</h2>
@@ -6954,7 +7016,7 @@
 <table class="table table-striped">
 <tr class="a">
 <th>Status</th>
-<td style="text-align: left;">&#x2714; Success&#160;No newer versions available.</td></tr>
+<td style="text-align: left;">&#x26a0; Warning&#160;There is at least one newer incremental version available. Incremental updates are typically passive.</td></tr>
 <tr class="b">
 <th>Property</th>
 <td style="text-align: left;">${spring-security.version}</td></tr>
@@ -6965,18 +7027,21 @@
 <th>Current Version</th>
 <td style="text-align: left;">7.2.0</td></tr>
 <tr class="a">
+<th>Newer versions</th>
+<td style="text-align: left;"><b>7.2.1</b>&#160;<i>Latest Incremental</i></td></tr>
+<tr class="b">
 <th>Allowed version range</th>
 <td style="text-align: left;">7.2.0</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Infer associations from project</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Only use release versions</th>
 <td style="text-align: left;">No</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Include projects from reactor</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Always use reactor projects (even if older or -SNAPSHOT)</th>
 <td style="text-align: left;">Yes</td></tr></table></section><section><a id="a.24.7Bspring-session.version.7D"></a>
 <h2>${spring-session.version}</h2>
@@ -7015,7 +7080,7 @@
 <table class="table table-striped">
 <tr class="a">
 <th>Status</th>
-<td style="text-align: left;">&#x2714; Success&#160;No newer versions available.</td></tr>
+<td style="text-align: left;">&#x26a0; Warning&#160;There is at least one newer incremental version available. Incremental updates are typically passive.</td></tr>
 <tr class="b">
 <th>Property</th>
 <td style="text-align: left;">${spring-ws.version}</td></tr>
@@ -7026,18 +7091,21 @@
 <th>Current Version</th>
 <td style="text-align: left;">5.1.0</td></tr>
 <tr class="a">
+<th>Newer versions</th>
+<td style="text-align: left;"><b>5.1.1</b>&#160;<i>Latest Incremental</i></td></tr>
+<tr class="b">
 <th>Allowed version range</th>
 <td style="text-align: left;">5.1.0</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Infer associations from project</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Only use release versions</th>
 <td style="text-align: left;">No</td></tr>
-<tr class="b">
+<tr class="a">
 <th>Include projects from reactor</th>
 <td style="text-align: left;">Yes</td></tr>
-<tr class="a">
+<tr class="b">
 <th>Always use reactor projects (even if older or -SNAPSHOT)</th>
 <td style="text-align: left;">Yes</td></tr></table></section><section><a id="a.24.7Bsqlite-jdbc.version.7D"></a>
 <h2>${sqlite-jdbc.version}</h2>

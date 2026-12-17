@@ -1,10 +1,10 @@
 var clover = new Object();
 
 // JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
-clover.pageData = {"classes":[{"el":48,"id":2752,"methods":[{"el":26,"sc":5,"sl":14},{"el":38,"sc":5,"sl":28},{"el":47,"sc":5,"sl":40}],"name":"LocalFrontendAssetsTest","sl":11}]}
+clover.pageData = {"classes":[{"el":62,"id":2750,"methods":[{"el":28,"sc":3,"sl":13},{"el":49,"sc":3,"sl":30},{"el":61,"sc":3,"sl":51}],"name":"LocalFrontendAssetsTest","sl":10}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_384":{"methods":[{"sl":14}],"name":"templatesDoNotDownloadScriptsOrStylesheetsFromOtherOrigins","pass":true,"statements":[{"sl":16},{"sl":17},{"sl":18},{"sl":19},{"sl":20},{"sl":21}]},"test_402":{"methods":[{"sl":28}],"name":"templatesUseBootstrapFiveAttributesAndUtilities","pass":true,"statements":[{"sl":30},{"sl":31},{"sl":32},{"sl":33}]},"test_493":{"methods":[{"sl":40}],"name":"bootstrapCssAndBundleUseTheSameFiveXRelease","pass":true,"statements":[{"sl":42},{"sl":43},{"sl":44},{"sl":45},{"sl":46}]}}
+clover.testTargets = {"test_10":{"methods":[{"sl":51}],"name":"bootstrapCssAndBundleUseTheSameFiveXRelease","pass":true,"statements":[{"sl":53},{"sl":55},{"sl":57},{"sl":58},{"sl":60}]},"test_559":{"methods":[{"sl":30}],"name":"templatesUseBootstrapFiveAttributesAndUtilities","pass":true,"statements":[{"sl":32},{"sl":33},{"sl":34},{"sl":35}]},"test_704":{"methods":[{"sl":13}],"name":"templatesDoNotDownloadScriptsOrStylesheetsFromOtherOrigins","pass":true,"statements":[{"sl":15},{"sl":16},{"sl":17},{"sl":18},{"sl":19},{"sl":20}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [384], [], [384], [384], [384], [384], [384], [384], [], [], [], [], [], [], [402], [], [402], [402], [402], [402], [], [], [], [], [], [], [493], [], [493], [493], [493], [493], [493], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [704], [], [704], [704], [704], [704], [704], [704], [], [], [], [], [], [], [], [], [], [559], [], [559], [559], [559], [559], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [10], [], [10], [], [10], [], [10], [10], [], [10], [], []]

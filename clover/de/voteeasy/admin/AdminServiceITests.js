@@ -1,10 +1,10 @@
 var clover = new Object();
 
 // JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
-clover.pageData = {"classes":[{"el":76,"id":2611,"methods":[{"el":34,"sc":5,"sl":30},{"el":40,"sc":5,"sl":36},{"el":57,"sc":5,"sl":42},{"el":74,"sc":5,"sl":59}],"name":"AdminServiceITests","sl":20}]}
+clover.pageData = {"classes":[{"el":81,"id":2609,"methods":[{"el":30,"sc":3,"sl":26},{"el":36,"sc":3,"sl":32},{"el":63,"sc":3,"sl":38},{"el":80,"sc":3,"sl":65}],"name":"AdminServiceITests","sl":19}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_142":{"methods":[{"sl":36}],"name":"countsForUnknownTenantId","pass":true,"statements":[{"sl":38},{"sl":39}]},"test_250":{"methods":[{"sl":42}],"name":"verifyNativeQueriesForAllTenants","pass":true,"statements":[{"sl":44},{"sl":45},{"sl":46},{"sl":49},{"sl":55}]},"test_593":{"methods":[{"sl":30}],"name":"serviceIsWiredInCorrectly","pass":true,"statements":[{"sl":32},{"sl":33}]},"test_612":{"methods":[{"sl":59}],"name":"verifyNativeQueriesWithSpecificTenant","pass":true,"statements":[{"sl":62},{"sl":63},{"sl":64},{"sl":66},{"sl":67},{"sl":69},{"sl":70},{"sl":71},{"sl":72},{"sl":73}]}}
+clover.testTargets = {"test_388":{"methods":[{"sl":65}],"name":"verifyNativeQueriesWithSpecificTenant","pass":true,"statements":[{"sl":68},{"sl":69},{"sl":70},{"sl":72},{"sl":73},{"sl":75},{"sl":76},{"sl":77},{"sl":78},{"sl":79}]},"test_397":{"methods":[{"sl":32}],"name":"countsForUnknownTenantId","pass":true,"statements":[{"sl":34},{"sl":35}]},"test_455":{"methods":[{"sl":26}],"name":"serviceIsWiredInCorrectly","pass":true,"statements":[{"sl":28},{"sl":29}]},"test_548":{"methods":[{"sl":38}],"name":"verifyNativeQueriesForAllTenants","pass":true,"statements":[{"sl":40},{"sl":41},{"sl":42},{"sl":46},{"sl":59}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [593], [], [593], [593], [], [], [142], [], [142], [142], [], [], [250], [], [250], [250], [250], [], [], [250], [], [], [], [], [], [250], [], [], [], [612], [], [], [612], [612], [612], [], [612], [612], [], [612], [612], [612], [612], [612], [], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [455], [], [455], [455], [], [], [397], [], [397], [397], [], [], [548], [], [548], [548], [548], [], [], [], [548], [], [], [], [], [], [], [], [], [], [], [], [], [548], [], [], [], [], [], [388], [], [], [388], [388], [388], [], [388], [388], [], [388], [388], [388], [388], [388], [], []]

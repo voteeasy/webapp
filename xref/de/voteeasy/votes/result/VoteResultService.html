@@ -17,91 +17,103 @@
 <a class="jxr_linenumber" name="L9" href="#L9">9</a>   <strong class="jxr_keyword">import</strong> de.voteeasy.votes.VoteProposal;
 <a class="jxr_linenumber" name="L10" href="#L10">10</a>  <strong class="jxr_keyword">import</strong> de.voteeasy.votes.VoteProposalRepository;
 <a class="jxr_linenumber" name="L11" href="#L11">11</a>  <strong class="jxr_keyword">import</strong> de.voteeasy.votes.VoteRepository;
-<a class="jxr_linenumber" name="L12" href="#L12">12</a>  <strong class="jxr_keyword">import</strong> lombok.extern.slf4j.Slf4j;
-<a class="jxr_linenumber" name="L13" href="#L13">13</a>  <strong class="jxr_keyword">import</strong> org.springframework.beans.factory.annotation.Autowired;
-<a class="jxr_linenumber" name="L14" href="#L14">14</a>  <strong class="jxr_keyword">import</strong> org.jspecify.annotations.NonNull;
-<a class="jxr_linenumber" name="L15" href="#L15">15</a>  <strong class="jxr_keyword">import</strong> org.springframework.stereotype.Service;
-<a class="jxr_linenumber" name="L16" href="#L16">16</a>  
-<a class="jxr_linenumber" name="L17" href="#L17">17</a>  <strong class="jxr_keyword">import</strong> java.util.ArrayList;
-<a class="jxr_linenumber" name="L18" href="#L18">18</a>  <strong class="jxr_keyword">import</strong> java.util.Collections;
-<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> java.util.HashMap;
-<a class="jxr_linenumber" name="L20" href="#L20">20</a>  <strong class="jxr_keyword">import</strong> java.util.List;
-<a class="jxr_linenumber" name="L21" href="#L21">21</a>  <strong class="jxr_keyword">import</strong> java.util.Map;
-<a class="jxr_linenumber" name="L22" href="#L22">22</a>  <strong class="jxr_keyword">import</strong> java.util.Optional;
-<a class="jxr_linenumber" name="L23" href="#L23">23</a>  <strong class="jxr_keyword">import</strong> java.util.Set;
-<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <strong class="jxr_keyword">import</strong> java.util.UUID;
-<a class="jxr_linenumber" name="L25" href="#L25">25</a>  <strong class="jxr_keyword">import</strong> java.util.concurrent.atomic.AtomicLong;
-<a class="jxr_linenumber" name="L26" href="#L26">26</a>  
-<a class="jxr_linenumber" name="L27" href="#L27">27</a>  @Service
-<a class="jxr_linenumber" name="L28" href="#L28">28</a>  @Slf4j
-<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">class</strong> <a name="VoteResultService" href="../../../../de/voteeasy/votes/result/VoteResultService.html#VoteResultService">VoteResultService</a> {
-<a class="jxr_linenumber" name="L30" href="#L30">30</a>      <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="VoteRepository" href="../../../../de/voteeasy/votes/VoteRepository.html#VoteRepository">VoteRepository</a> voteRepository;
-<a class="jxr_linenumber" name="L31" href="#L31">31</a>      <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="VoteProposalRepository" href="../../../../de/voteeasy/votes/VoteProposalRepository.html#VoteProposalRepository">VoteProposalRepository</a> voteProposalRepository;
-<a class="jxr_linenumber" name="L32" href="#L32">32</a>      <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="GatheringService" href="../../../../de/voteeasy/gathering/GatheringService.html#GatheringService">GatheringService</a> gatheringService;
-<a class="jxr_linenumber" name="L33" href="#L33">33</a>      <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="ApplicationUserService" href="../../../../de/voteeasy/user/ApplicationUserService.html#ApplicationUserService">ApplicationUserService</a> applicationUserService;
-<a class="jxr_linenumber" name="L34" href="#L34">34</a>  
-<a class="jxr_linenumber" name="L35" href="#L35">35</a>  
-<a class="jxr_linenumber" name="L36" href="#L36">36</a>      @Autowired
-<a class="jxr_linenumber" name="L37" href="#L37">37</a>      <strong class="jxr_keyword">public</strong> <a name="VoteResultService" href="../../../../de/voteeasy/votes/result/VoteResultService.html#VoteResultService">VoteResultService</a>(<a name="VoteRepository" href="../../../../de/voteeasy/votes/VoteRepository.html#VoteRepository">VoteRepository</a> voteRepository, <a name="VoteProposalRepository" href="../../../../de/voteeasy/votes/VoteProposalRepository.html#VoteProposalRepository">VoteProposalRepository</a> voteProposalRepository, <a name="GatheringService" href="../../../../de/voteeasy/gathering/GatheringService.html#GatheringService">GatheringService</a> gatheringService, <a name="ApplicationUserService" href="../../../../de/voteeasy/user/ApplicationUserService.html#ApplicationUserService">ApplicationUserService</a> applicationUserService) {
-<a class="jxr_linenumber" name="L38" href="#L38">38</a>          <strong class="jxr_keyword">this</strong>.voteRepository = voteRepository;
-<a class="jxr_linenumber" name="L39" href="#L39">39</a>          <strong class="jxr_keyword">this</strong>.voteProposalRepository = voteProposalRepository;
-<a class="jxr_linenumber" name="L40" href="#L40">40</a>          <strong class="jxr_keyword">this</strong>.gatheringService = gatheringService;
-<a class="jxr_linenumber" name="L41" href="#L41">41</a>          <strong class="jxr_keyword">this</strong>.applicationUserService = applicationUserService;
-<a class="jxr_linenumber" name="L42" href="#L42">42</a>      }
-<a class="jxr_linenumber" name="L43" href="#L43">43</a>  
-<a class="jxr_linenumber" name="L44" href="#L44">44</a>      <strong class="jxr_keyword">public</strong> Optional&lt;VoteResultView&gt; aggregateResult(@NonNull UUID gatheringId) {
-<a class="jxr_linenumber" name="L45" href="#L45">45</a>          <strong class="jxr_keyword">final</strong> Optional&lt;User&gt; user = applicationUserService.currentlyLoggedInUser();
-<a class="jxr_linenumber" name="L46" href="#L46">46</a>          <strong class="jxr_keyword">if</strong> (user.isEmpty()) {
-<a class="jxr_linenumber" name="L47" href="#L47">47</a>              <strong class="jxr_keyword">return</strong> Optional.empty();
-<a class="jxr_linenumber" name="L48" href="#L48">48</a>          }
-<a class="jxr_linenumber" name="L49" href="#L49">49</a>  
-<a class="jxr_linenumber" name="L50" href="#L50">50</a>          <strong class="jxr_keyword">final</strong> Optional&lt;Gathering&gt; gathering = gatheringService.getWithTenantCheck(gatheringId);
-<a class="jxr_linenumber" name="L51" href="#L51">51</a>          <strong class="jxr_keyword">if</strong> (gathering.isEmpty()) {
-<a class="jxr_linenumber" name="L52" href="#L52">52</a>              <strong class="jxr_keyword">return</strong> Optional.empty();
-<a class="jxr_linenumber" name="L53" href="#L53">53</a>          }
-<a class="jxr_linenumber" name="L54" href="#L54">54</a>  
-<a class="jxr_linenumber" name="L55" href="#L55">55</a>          <strong class="jxr_keyword">final</strong> Set&lt;VoteProposal&gt; currentVoteProposals = voteProposalRepository.findByGatheringAndStartedAtNotNullAndStoppedAtNotNullOrderByStoppedAt(gathering.get());
-<a class="jxr_linenumber" name="L56" href="#L56">56</a>          VoteResultView.VoteResultViewBuilder resultBuilder = VoteResultView.builder();
-<a class="jxr_linenumber" name="L57" href="#L57">57</a>          resultBuilder.gathering(RelatedGathering.builder().id(gathering.get().getId()).name(gathering.get().getName()).build());
-<a class="jxr_linenumber" name="L58" href="#L58">58</a>  
-<a class="jxr_linenumber" name="L59" href="#L59">59</a>          List&lt;VoteProposalResult&gt; individualResults = <strong class="jxr_keyword">new</strong> ArrayList&lt;&gt;();
-<a class="jxr_linenumber" name="L60" href="#L60">60</a>          <strong class="jxr_keyword">for</strong> (<a name="VoteProposal" href="../../../../de/voteeasy/votes/VoteProposal.html#VoteProposal">VoteProposal</a> voteProposal : currentVoteProposals) {
-<a class="jxr_linenumber" name="L61" href="#L61">61</a>              VoteProposalResult.VoteProposalResultBuilder proposalResultBuilder = VoteProposalResult.builder();
-<a class="jxr_linenumber" name="L62" href="#L62">62</a>              proposalResultBuilder.itemOfAgenda(voteProposal.getItemOfAgenda());
-<a class="jxr_linenumber" name="L63" href="#L63">63</a>              proposalResultBuilder.name(voteProposal.getName());
-<a class="jxr_linenumber" name="L64" href="#L64">64</a>              proposalResultBuilder.startedAt(voteProposal.getStartedAt());
-<a class="jxr_linenumber" name="L65" href="#L65">65</a>              proposalResultBuilder.stoppedAt(voteProposal.getStoppedAt());
-<a class="jxr_linenumber" name="L66" href="#L66">66</a>              proposalResultBuilder.options(aggregateOptions(voteProposal));
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>              individualResults.add(proposalResultBuilder.build());
-<a class="jxr_linenumber" name="L68" href="#L68">68</a>          }
-<a class="jxr_linenumber" name="L69" href="#L69">69</a>          resultBuilder.voteProposals(individualResults);
-<a class="jxr_linenumber" name="L70" href="#L70">70</a>  
-<a class="jxr_linenumber" name="L71" href="#L71">71</a>          <strong class="jxr_keyword">return</strong> Optional.of(resultBuilder.build());
-<a class="jxr_linenumber" name="L72" href="#L72">72</a>      }
-<a class="jxr_linenumber" name="L73" href="#L73">73</a>  
-<a class="jxr_linenumber" name="L74" href="#L74">74</a>      <strong class="jxr_keyword">private</strong> Map&lt;String, AtomicLong&gt; aggregateOptions(@NonNull <a name="VoteProposal" href="../../../../de/voteeasy/votes/VoteProposal.html#VoteProposal">VoteProposal</a> voteProposal) {
-<a class="jxr_linenumber" name="L75" href="#L75">75</a>          <strong class="jxr_keyword">if</strong> (voteProposal.getOptions().isEmpty()) {
-<a class="jxr_linenumber" name="L76" href="#L76">76</a>              <strong class="jxr_keyword">return</strong> Collections.emptyMap();
-<a class="jxr_linenumber" name="L77" href="#L77">77</a>          }
-<a class="jxr_linenumber" name="L78" href="#L78">78</a>  
-<a class="jxr_linenumber" name="L79" href="#L79">79</a>          <em class="jxr_comment">// init all available options to zero</em>
-<a class="jxr_linenumber" name="L80" href="#L80">80</a>          Set&lt;Option&gt; options = voteProposal.getOptions();
-<a class="jxr_linenumber" name="L81" href="#L81">81</a>          Map&lt;String, AtomicLong&gt; results = <strong class="jxr_keyword">new</strong> HashMap&lt;&gt;(); <em class="jxr_comment">// TreeMap would sort by name not by value first</em>
-<a class="jxr_linenumber" name="L82" href="#L82">82</a>          <strong class="jxr_keyword">for</strong> (<a name="Option" href="../../../../de/voteeasy/votes/Option.html#Option">Option</a> o : options) {
-<a class="jxr_linenumber" name="L83" href="#L83">83</a>              results.put(o.getName(), <strong class="jxr_keyword">new</strong> AtomicLong(0));
-<a class="jxr_linenumber" name="L84" href="#L84">84</a>          }
-<a class="jxr_linenumber" name="L85" href="#L85">85</a>  
-<a class="jxr_linenumber" name="L86" href="#L86">86</a>          <em class="jxr_comment">// count vote options incrementally</em>
-<a class="jxr_linenumber" name="L87" href="#L87">87</a>          <strong class="jxr_keyword">final</strong> Set&lt;Vote&gt; votes = voteRepository.findByProposal(voteProposal);
-<a class="jxr_linenumber" name="L88" href="#L88">88</a>          <strong class="jxr_keyword">for</strong> (<a name="Vote" href="../../../../de/voteeasy/votes/Vote.html#Vote">Vote</a> v : votes) {
-<a class="jxr_linenumber" name="L89" href="#L89">89</a>              <strong class="jxr_keyword">for</strong> (<a name="Option" href="../../../../de/voteeasy/votes/Option.html#Option">Option</a> chosenOption : v.getChosenOptions()) {
-<a class="jxr_linenumber" name="L90" href="#L90">90</a>                  <em class="jxr_comment">// TODO #48 evaluate replacing by LongAdder/LongAdder.sum() as we only add one item per iteration</em>
-<a class="jxr_linenumber" name="L91" href="#L91">91</a>                  results.computeIfPresent(chosenOption.getName(), (key, value) -&gt; <strong class="jxr_keyword">new</strong> AtomicLong(value.incrementAndGet()));
-<a class="jxr_linenumber" name="L92" href="#L92">92</a>              }
-<a class="jxr_linenumber" name="L93" href="#L93">93</a>          }
-<a class="jxr_linenumber" name="L94" href="#L94">94</a>          <strong class="jxr_keyword">return</strong> results;
-<a class="jxr_linenumber" name="L95" href="#L95">95</a>      }
-<a class="jxr_linenumber" name="L96" href="#L96">96</a>  }
+<a class="jxr_linenumber" name="L12" href="#L12">12</a>  <strong class="jxr_keyword">import</strong> java.util.ArrayList;
+<a class="jxr_linenumber" name="L13" href="#L13">13</a>  <strong class="jxr_keyword">import</strong> java.util.Collections;
+<a class="jxr_linenumber" name="L14" href="#L14">14</a>  <strong class="jxr_keyword">import</strong> java.util.HashMap;
+<a class="jxr_linenumber" name="L15" href="#L15">15</a>  <strong class="jxr_keyword">import</strong> java.util.List;
+<a class="jxr_linenumber" name="L16" href="#L16">16</a>  <strong class="jxr_keyword">import</strong> java.util.Map;
+<a class="jxr_linenumber" name="L17" href="#L17">17</a>  <strong class="jxr_keyword">import</strong> java.util.Optional;
+<a class="jxr_linenumber" name="L18" href="#L18">18</a>  <strong class="jxr_keyword">import</strong> java.util.Set;
+<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> java.util.UUID;
+<a class="jxr_linenumber" name="L20" href="#L20">20</a>  <strong class="jxr_keyword">import</strong> java.util.concurrent.atomic.AtomicLong;
+<a class="jxr_linenumber" name="L21" href="#L21">21</a>  <strong class="jxr_keyword">import</strong> lombok.extern.slf4j.Slf4j;
+<a class="jxr_linenumber" name="L22" href="#L22">22</a>  <strong class="jxr_keyword">import</strong> org.jspecify.annotations.NonNull;
+<a class="jxr_linenumber" name="L23" href="#L23">23</a>  <strong class="jxr_keyword">import</strong> org.springframework.beans.factory.annotation.Autowired;
+<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <strong class="jxr_keyword">import</strong> org.springframework.stereotype.Service;
+<a class="jxr_linenumber" name="L25" href="#L25">25</a>  
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>  @Service
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>  @Slf4j
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">class</strong> <a name="VoteResultService" href="../../../../de/voteeasy/votes/result/VoteResultService.html#VoteResultService">VoteResultService</a> {
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>    <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="VoteRepository" href="../../../../de/voteeasy/votes/VoteRepository.html#VoteRepository">VoteRepository</a> voteRepository;
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>    <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="VoteProposalRepository" href="../../../../de/voteeasy/votes/VoteProposalRepository.html#VoteProposalRepository">VoteProposalRepository</a> voteProposalRepository;
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>    <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="GatheringService" href="../../../../de/voteeasy/gathering/GatheringService.html#GatheringService">GatheringService</a> gatheringService;
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>    <strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="ApplicationUserService" href="../../../../de/voteeasy/user/ApplicationUserService.html#ApplicationUserService">ApplicationUserService</a> applicationUserService;
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>  
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>    @Autowired
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>    <strong class="jxr_keyword">public</strong> <a name="VoteResultService" href="../../../../de/voteeasy/votes/result/VoteResultService.html#VoteResultService">VoteResultService</a>(
+<a class="jxr_linenumber" name="L36" href="#L36">36</a>        <strong class="jxr_keyword">final</strong> <a name="VoteRepository" href="../../../../de/voteeasy/votes/VoteRepository.html#VoteRepository">VoteRepository</a> voteRepository,
+<a class="jxr_linenumber" name="L37" href="#L37">37</a>        <strong class="jxr_keyword">final</strong> <a name="VoteProposalRepository" href="../../../../de/voteeasy/votes/VoteProposalRepository.html#VoteProposalRepository">VoteProposalRepository</a> voteProposalRepository,
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>        <strong class="jxr_keyword">final</strong> <a name="GatheringService" href="../../../../de/voteeasy/gathering/GatheringService.html#GatheringService">GatheringService</a> gatheringService,
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>        <strong class="jxr_keyword">final</strong> <a name="ApplicationUserService" href="../../../../de/voteeasy/user/ApplicationUserService.html#ApplicationUserService">ApplicationUserService</a> applicationUserService) {
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>      <strong class="jxr_keyword">this</strong>.voteRepository = voteRepository;
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>      <strong class="jxr_keyword">this</strong>.voteProposalRepository = voteProposalRepository;
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>      <strong class="jxr_keyword">this</strong>.gatheringService = gatheringService;
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>      <strong class="jxr_keyword">this</strong>.applicationUserService = applicationUserService;
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>    }
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>    <strong class="jxr_keyword">public</strong> Optional&lt;VoteResultView&gt; aggregateResult(@NonNull <strong class="jxr_keyword">final</strong> UUID gatheringId) {
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>      <strong class="jxr_keyword">final</strong> Optional&lt;User&gt; user = applicationUserService.currentlyLoggedInUser();
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>      <strong class="jxr_keyword">if</strong> (user.isEmpty()) {
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>        <strong class="jxr_keyword">return</strong> Optional.empty();
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>      }
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>      <strong class="jxr_keyword">final</strong> Optional&lt;Gathering&gt; gathering = gatheringService.getWithTenantCheck(gatheringId);
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>      <strong class="jxr_keyword">if</strong> (gathering.isEmpty()) {
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>        <strong class="jxr_keyword">return</strong> Optional.empty();
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>      }
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>      <strong class="jxr_keyword">final</strong> Set&lt;VoteProposal&gt; currentVoteProposals =
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>          voteProposalRepository
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>              .findByGatheringAndStartedAtNotNullAndStoppedAtNotNullOrderByStoppedAt(gathering.get());
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>      VoteResultView.VoteResultViewBuilder resultBuilder = VoteResultView.builder();
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>      resultBuilder.gathering(
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>          RelatedGathering.builder()
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>              .id(gathering.get().getId())
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>              .name(gathering.get().getName())
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>              .build());
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>      List&lt;VoteProposalResult&gt; individualResults = <strong class="jxr_keyword">new</strong> ArrayList&lt;&gt;();
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>      <strong class="jxr_keyword">for</strong> (<a name="VoteProposal" href="../../../../de/voteeasy/votes/VoteProposal.html#VoteProposal">VoteProposal</a> voteProposal : currentVoteProposals) {
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>        VoteProposalResult.VoteProposalResultBuilder proposalResultBuilder =
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>            VoteProposalResult.builder();
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>        proposalResultBuilder.itemOfAgenda(voteProposal.getItemOfAgenda());
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>        proposalResultBuilder.name(voteProposal.getName());
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>        proposalResultBuilder.startedAt(voteProposal.getStartedAt());
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>        proposalResultBuilder.stoppedAt(voteProposal.getStoppedAt());
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>        proposalResultBuilder.options(aggregateOptions(voteProposal));
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>        individualResults.add(proposalResultBuilder.build());
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>      }
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>      resultBuilder.voteProposals(individualResults);
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>      <strong class="jxr_keyword">return</strong> Optional.of(resultBuilder.build());
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>    }
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>    <strong class="jxr_keyword">private</strong> Map&lt;String, AtomicLong&gt; aggregateOptions(@NonNull <strong class="jxr_keyword">final</strong> <a name="VoteProposal" href="../../../../de/voteeasy/votes/VoteProposal.html#VoteProposal">VoteProposal</a> voteProposal) {
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>      <strong class="jxr_keyword">if</strong> (voteProposal.getOptions().isEmpty()) {
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>        <strong class="jxr_keyword">return</strong> Collections.emptyMap();
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>      }
+<a class="jxr_linenumber" name="L87" href="#L87">87</a>  
+<a class="jxr_linenumber" name="L88" href="#L88">88</a>      <em class="jxr_comment">// init all available options to zero</em>
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>      Set&lt;Option&gt; options = voteProposal.getOptions();
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>      Map&lt;String, AtomicLong&gt; results =
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>          <strong class="jxr_keyword">new</strong> HashMap&lt;&gt;(); <em class="jxr_comment">// TreeMap would sort by name not by value first</em>
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>      <strong class="jxr_keyword">for</strong> (<a name="Option" href="../../../../de/voteeasy/votes/Option.html#Option">Option</a> o : options) {
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>        results.put(o.getName(), <strong class="jxr_keyword">new</strong> AtomicLong(0));
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>      }
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>  
+<a class="jxr_linenumber" name="L96" href="#L96">96</a>      <em class="jxr_comment">// count vote options incrementally</em>
+<a class="jxr_linenumber" name="L97" href="#L97">97</a>      <strong class="jxr_keyword">final</strong> Set&lt;Vote&gt; votes = voteRepository.findByProposal(voteProposal);
+<a class="jxr_linenumber" name="L98" href="#L98">98</a>      <strong class="jxr_keyword">for</strong> (<a name="Vote" href="../../../../de/voteeasy/votes/Vote.html#Vote">Vote</a> v : votes) {
+<a class="jxr_linenumber" name="L99" href="#L99">99</a>        <strong class="jxr_keyword">for</strong> (<a name="Option" href="../../../../de/voteeasy/votes/Option.html#Option">Option</a> chosenOption : v.getChosenOptions()) {
+<a class="jxr_linenumber" name="L100" href="#L100">100</a>         <em class="jxr_comment">// TODO #48 evaluate replacing by LongAdder/LongAdder.sum() as we only add one item per</em>
+<a class="jxr_linenumber" name="L101" href="#L101">101</a>         <em class="jxr_comment">// iteration</em>
+<a class="jxr_linenumber" name="L102" href="#L102">102</a>         results.computeIfPresent(
+<a class="jxr_linenumber" name="L103" href="#L103">103</a>             chosenOption.getName(), (key, value) -&gt; <strong class="jxr_keyword">new</strong> AtomicLong(value.incrementAndGet()));
+<a class="jxr_linenumber" name="L104" href="#L104">104</a>       }
+<a class="jxr_linenumber" name="L105" href="#L105">105</a>     }
+<a class="jxr_linenumber" name="L106" href="#L106">106</a>     <strong class="jxr_keyword">return</strong> results;
+<a class="jxr_linenumber" name="L107" href="#L107">107</a>   }
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> }
 </pre>
 <hr/>
 <div id="footer">© 2020–2026 <a href="https://voteeasy.aiki-it.de">VoteEasy</a></div>

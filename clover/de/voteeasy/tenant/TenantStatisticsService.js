@@ -1,10 +1,10 @@
 var clover = new Object();
 
 // JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
-clover.pageData = {"classes":[{"el":44,"id":1596,"methods":[{"el":23,"sc":5,"sl":19},{"el":27,"sc":5,"sl":25},{"el":31,"sc":5,"sl":29},{"el":35,"sc":5,"sl":33},{"el":39,"sc":5,"sl":37},{"el":43,"sc":5,"sl":41}],"name":"TenantStatisticsService","sl":15}]}
+clover.pageData = {"classes":[{"el":45,"id":1594,"methods":[{"el":24,"sc":3,"sl":19},{"el":28,"sc":3,"sl":26},{"el":32,"sc":3,"sl":30},{"el":36,"sc":3,"sl":34},{"el":40,"sc":3,"sl":38},{"el":44,"sc":3,"sl":42}],"name":"TenantStatisticsService","sl":15}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_180":{"methods":[{"sl":37}],"name":"getDisabledUserTokenCount","pass":true,"statements":[{"sl":38}]},"test_207":{"methods":[{"sl":29}],"name":"getActiveUserCount","pass":true,"statements":[{"sl":30}]},"test_347":{"methods":[{"sl":33}],"name":"getAvailableUserTokenCount","pass":true,"statements":[{"sl":34}]},"test_514":{"methods":[{"sl":41}],"name":"getAlreadyRedeemedUserTokenCount","pass":true,"statements":[{"sl":42}]},"test_610":{"methods":[{"sl":25}],"name":"getUserTokenCount","pass":true,"statements":[{"sl":26}]}}
+clover.testTargets = {"test_156":{"methods":[{"sl":26}],"name":"getUserTokenCount","pass":true,"statements":[{"sl":27}]},"test_246":{"methods":[{"sl":42}],"name":"getAlreadyRedeemedUserTokenCount","pass":true,"statements":[{"sl":43}]},"test_27":{"methods":[{"sl":30}],"name":"getActiveUserCount","pass":true,"statements":[{"sl":31}]},"test_284":{"methods":[{"sl":34}],"name":"getAvailableUserTokenCount","pass":true,"statements":[{"sl":35}]},"test_88":{"methods":[{"sl":38}],"name":"getDisabledUserTokenCount","pass":true,"statements":[{"sl":39}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [610], [610], [], [], [207], [207], [], [], [347], [347], [], [], [180], [180], [], [], [514], [514], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [156], [156], [], [], [27], [27], [], [], [284], [284], [], [], [88], [88], [], [], [246], [246], [], []]

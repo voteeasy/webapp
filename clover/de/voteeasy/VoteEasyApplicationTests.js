@@ -1,10 +1,10 @@
 var clover = new Object();
 
 // JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
-clover.pageData = {"classes":[{"el":19,"id":2580,"methods":[{"el":13,"sc":5,"sl":10},{"el":18,"sc":5,"sl":15}],"name":"VoteEasyApplicationTests","sl":8}]}
+clover.pageData = {"classes":[{"el":20,"id":2578,"methods":[{"el":14,"sc":3,"sl":11},{"el":19,"sc":3,"sl":16}],"name":"VoteEasyApplicationTests","sl":9}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_583":{"methods":[{"sl":10}],"name":"connectionToTestcontainersDatabaseHasBeenEstabilshed","pass":true,"statements":[{"sl":12}]},"test_587":{"methods":[{"sl":15}],"name":"contextLoads","pass":true,"statements":[{"sl":17}]}}
+clover.testTargets = {"test_605":{"methods":[{"sl":16}],"name":"contextLoads","pass":true,"statements":[{"sl":18}]},"test_628":{"methods":[{"sl":11}],"name":"connectionToTestcontainersDatabaseHasBeenEstabilshed","pass":true,"statements":[{"sl":13}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [583], [], [583], [], [], [587], [], [587], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [628], [], [628], [], [], [605], [], [605], [], []]
