@@ -10,8 +10,8 @@ import lombok.Setter;
 @AllArgsConstructor
 @Builder
 public class SettingKeyUsage {
-    private String key;
-    private Long count;
-    private SettingScope scope;
-    private SettingType type;
+  private String key;
+  private Long count;
+  private SettingScope scope;
+  private SettingType type;
 }

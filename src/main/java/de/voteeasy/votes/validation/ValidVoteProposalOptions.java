@@ -13,9 +13,9 @@ import java.lang.annotation.Target;
 @Documented
 @Constraint(validatedBy = ValidVoteProposalOptionsValidator.class)
 public @interface ValidVoteProposalOptions {
-    String message() default "{NotEmpty.option.options}";
+  String message() default "{NotEmpty.option.options}";
 
-    Class<?>[] groups() default {};
+  Class<?>[] groups() default {};
 
-    Class<? extends Payload>[] payload() default {};
+  Class<? extends Payload>[] payload() default {};
 }

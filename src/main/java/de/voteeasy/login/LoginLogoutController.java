@@ -9,14 +9,14 @@ import org.springframework.web.servlet.ModelAndView;
 @Controller
 @Slf4j
 public class LoginLogoutController {
-    @PreAuthorize("isAuthenticated()")
-    @GetMapping("/")
-    public ModelAndView showAppWelcomePage() {
-        return new ModelAndView("app/index.html");
-    }
+  @PreAuthorize("isAuthenticated()")
+  @GetMapping("/")
+  public ModelAndView showAppWelcomePage() {
+    return new ModelAndView("app/index.html");
+  }
 
-    @GetMapping("/login")
-    public ModelAndView login() {
-        return new ModelAndView("login.html");
-    }
+  @GetMapping("/login")
+  public ModelAndView login() {
+    return new ModelAndView("login.html");
+  }
 }

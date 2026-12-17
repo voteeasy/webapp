@@ -1,7 +1,6 @@
 package de.voteeasy.validation;
 
 import de.voteeasy.settings.PasswordConstraintValidator;
-
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
 import java.lang.annotation.Documented;
@@ -15,10 +14,9 @@ import java.lang.annotation.Target;
 @Constraint(validatedBy = PasswordConstraintValidator.class)
 @Documented
 public @interface ValidPasswordConstraint {
-    String message() default "changepassword.passwordequal.error";
+  String message() default "changepassword.passwordequal.error";
 
-    Class<?>[] groups() default {};
+  Class<?>[] groups() default {};
 
-    Class<? extends Payload>[] payload() default {};
-
+  Class<? extends Payload>[] payload() default {};
 }
