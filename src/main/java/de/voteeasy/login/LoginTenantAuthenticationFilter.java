@@ -19,13 +19,9 @@ public class LoginTenantAuthenticationFilter extends UsernamePasswordAuthenticat
     public static final String USER_TENANT_SEPARATOR = "\u2028";
 
     // for testing and consistent usage
-    public static String toUserNameWithTenant(@Nullable final String userName, @Nullable final String tenantName) {
-        if (userName == null) {
-            userName = "";
-        }
-        if (tenantName == null) {
-            tenantName = "";
-        }
+    public static String toUserNameWithTenant(@Nullable final String user, @Nullable final String tenant) {
+        final String userName = user == null ? "" : user;
+        final String tenantName = tenant == null ? "" : tenant;
 
         if (userName.contains(USER_TENANT_SEPARATOR) || tenantName.contains(USER_TENANT_SEPARATOR)) {
             throw new BadCredentialsException("Username and organisation must not contain the reserved login separator.");

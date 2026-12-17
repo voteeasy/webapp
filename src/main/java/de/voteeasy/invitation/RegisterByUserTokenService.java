@@ -24,7 +24,7 @@ public class RegisterByUserTokenService {
     private final UserRegistrationService userRegistrationService;
 
     @Autowired
-    public RegisterByUserTokenService(final UserTokenRepository userTokenRepository, final final UserRegistrationService userRegistrationService) {
+    public RegisterByUserTokenService(final UserTokenRepository userTokenRepository, final UserRegistrationService userRegistrationService) {
         this.userTokenRepository = userTokenRepository;
         this.userRegistrationService = userRegistrationService;
     }
@@ -33,7 +33,7 @@ public class RegisterByUserTokenService {
         return userTokenRepository.findByTokenIgnoreCaseAndOrganisationEnabledIsTrue(token);
     }
 
-    public ServiceResult redeemToken(@Valid @NotNull final final RegisterByUserTokenForm form) {
+    public ServiceResult redeemToken(@Valid @NotNull final RegisterByUserTokenForm form) {
         // 1.check if token exists with trim to avoid copy&paste errors
         String token = form.getToken();
         if (StringUtils.isEmpty(token)) {
