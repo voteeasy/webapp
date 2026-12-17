@@ -13,6 +13,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -40,7 +41,7 @@ public class LoginController {
         return new ModelAndView("app/index.html", model.asMap());
     }
 
-    @RequestMapping("/username")
+    @RequestMapping(method = RequestMethod.GET, value = "/username")
     public @ResponseBody
     String getUserName(@AuthenticationPrincipal final String userName, final Principal p) {
         log.info("Just for debugging purposes: User {}", userName);
