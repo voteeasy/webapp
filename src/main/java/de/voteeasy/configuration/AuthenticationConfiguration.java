@@ -77,39 +77,43 @@ public class AuthenticationConfiguration {
     http.securityContext(
         securityContext -> securityContext.securityContextRepository(securityContextRepository()));
 
-    http.authorizeHttpRequests(authorizeRequests ->
-        authorizeRequests
-            .requestMatchers(
-                HttpMethod.GET, "/actuator/health/liveness", "/actuator/health/readiness")
-            .permitAll()
-            .requestMatchers(permitAllUris())
-            .permitAll()
-            .anyRequest()
-            .authenticated());
+    http.authorizeHttpRequests(
+        authorizeRequests ->
+            authorizeRequests
+                .requestMatchers(
+                    HttpMethod.GET, "/actuator/health/liveness", "/actuator/health/readiness")
+                .permitAll()
+                .requestMatchers(permitAllUris())
+                .permitAll()
+                .anyRequest()
+                .authenticated());
 
     http.csrf(AbstractHttpConfigurer::disable);
 
-    http.formLogin(formLogin ->
-        formLogin
-            .loginPage("/login")
-            .defaultSuccessUrl("/")
-            .failureHandler(failureHandler())
-            .permitAll());
+    http.formLogin(
+        formLogin ->
+            formLogin
+                .loginPage("/login")
+                .defaultSuccessUrl("/")
+                .failureHandler(failureHandler())
+                .permitAll());
 
     http.userDetailsService(userDetailsService);
 
-    http.logout(logoutConfiguration ->
-        logoutConfiguration
-            .permitAll()
-            .logoutSuccessUrl("/login?success") // does not work with custom handler
-            .logoutSuccessHandler(leaveEventsUponLogoutSuccessHandler)
-            .logoutRequestMatcher(PathPatternRequestMatcher.withDefaults().matcher("/logout"))
-            .clearAuthentication(true)
-            .invalidateHttpSession(true)
-            .deleteCookies("remember-me", "JSESSIONID"));
+    http.logout(
+        logoutConfiguration ->
+            logoutConfiguration
+                .permitAll()
+                .logoutSuccessUrl("/login?success") // does not work with custom handler
+                .logoutSuccessHandler(leaveEventsUponLogoutSuccessHandler)
+                .logoutRequestMatcher(PathPatternRequestMatcher.withDefaults().matcher("/logout"))
+                .clearAuthentication(true)
+                .invalidateHttpSession(true)
+                .deleteCookies("remember-me", "JSESSIONID"));
 
-    http.rememberMe(rememberMeConfiguration ->
-        rememberMeConfiguration.key(REMEMBER_ME_KEY).rememberMeServices(rememberMeServices));
+    http.rememberMe(
+        rememberMeConfiguration ->
+            rememberMeConfiguration.key(REMEMBER_ME_KEY).rememberMeServices(rememberMeServices));
 
     return http.build();
   }

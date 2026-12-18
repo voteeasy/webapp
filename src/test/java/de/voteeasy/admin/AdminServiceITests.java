@@ -56,10 +56,11 @@ public class AdminServiceITests extends AbstractIT {
             Map.entry("PersistentLogins", "persistent_logins"),
             Map.entry("UserToken", "user_token"),
             Map.entry("Setting", "setting"));
-    tables.forEach((name, table) ->
-        assertThat(result.getTableCardinalities().get(name))
-            .as("cardinality of %s", name)
-            .isEqualTo(jdbc.queryForObject("select count(*) from " + table, Long.class)));
+    tables.forEach(
+        (name, table) ->
+            assertThat(result.getTableCardinalities().get(name))
+                .as("cardinality of %s", name)
+                .isEqualTo(jdbc.queryForObject("select count(*) from " + table, Long.class)));
   }
 
   @Test

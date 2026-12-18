@@ -161,13 +161,14 @@ class UserTokenServiceTest {
   private Set<UserToken> createTokens(int max) {
     Set<UserToken> tokens = new TreeSet<>();
     IntStream.range(0, max)
-        .forEach(c ->
-            tokens.add(
-                UserToken.builder()
-                    .id(UUID.randomUUID())
-                    .token(String.valueOf(c))
-                    .organisation(TENANT)
-                    .build()));
+        .forEach(
+            c ->
+                tokens.add(
+                    UserToken.builder()
+                        .id(UUID.randomUUID())
+                        .token(String.valueOf(c))
+                        .organisation(TENANT)
+                        .build()));
 
     assertThat(tokens.size()).isEqualTo(max);
     return tokens;
