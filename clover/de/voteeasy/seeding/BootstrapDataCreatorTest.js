@@ -4,7 +4,7 @@ var clover = new Object();
 clover.pageData = {"classes":[{"el":45,"id":3674,"methods":[{"el":44,"sc":3,"sl":29}],"name":"BootstrapDataCreatorTest","sl":20}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_34":{"methods":[{"sl":29}],"name":"bootstrapExampleAndBaseData","pass":false,"statements":[{"sl":32},{"sl":42},{"sl":43}]}}
+clover.testTargets = {"test_688":{"methods":[{"sl":29}],"name":"bootstrapExampleAndBaseData","pass":false,"statements":[{"sl":32},{"sl":42},{"sl":43}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [34], [], [], [34], [], [], [], [], [], [], [], [], [], [34], [34], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [688], [], [], [688], [], [], [], [], [], [], [], [], [], [688], [688], [], []]
