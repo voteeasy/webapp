@@ -1,7 +1,7 @@
 var clover = new Object();
 
 // JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
-clover.pageData = {"classes":[{"el":160,"id":146,"methods":[{"el":53,"sc":3,"sl":45},{"el":68,"sc":3,"sl":55},{"el":115,"sc":3,"sl":70},{"el":124,"sc":3,"sl":117},{"el":131,"sc":3,"sl":126},{"el":142,"sc":3,"sl":133},{"el":147,"sc":3,"sl":144},{"el":154,"sc":3,"sl":149},{"el":159,"sc":3,"sl":156}],"name":"AuthenticationConfiguration","sl":36}]}
+clover.pageData = {"classes":[{"el":160,"id":6184,"methods":[{"el":53,"sc":3,"sl":45},{"el":68,"sc":3,"sl":55},{"el":115,"sc":3,"sl":70},{"el":124,"sc":3,"sl":117},{"el":131,"sc":3,"sl":126},{"el":142,"sc":3,"sl":133},{"el":147,"sc":3,"sl":144},{"el":154,"sc":3,"sl":149},{"el":159,"sc":3,"sl":156}],"name":"AuthenticationConfiguration","sl":36}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
 clover.testTargets = {}
