@@ -449,7 +449,9 @@
                 <exclude>target/**</exclude>
               </excludes>
               <endWithNewline/>
-              <googleJavaFormat/>
+              <googleJavaFormat>
+                <version>1.17.0</version>
+              </googleJavaFormat>
               <trimTrailingWhitespace/>
               <removeUnusedImports/>
               <forbidWildcardImports/>
