@@ -54,15 +54,14 @@ class VoteProposalFormValidationTest {
     Set<ConstraintViolation<VoteProposalForm>> violations = validator.validate(form);
     assertThat(violations.size()).isEqualTo(3);
 
-    violations.forEach(
-        violation -> {
-          switch (violation.getMessageTemplate()) {
-            case "{NotEmpty.option.options}": // will occur twice
-            case "{jakarta.validation.constraints.Size.message}":
-              break;
-            default:
-              throw new AssertionError("Unknown message found, should not happen.");
-          }
-        });
+    violations.forEach(violation -> {
+      switch (violation.getMessageTemplate()) {
+        case "{NotEmpty.option.options}": // will occur twice
+        case "{jakarta.validation.constraints.Size.message}":
+          break;
+        default:
+          throw new AssertionError("Unknown message found, should not happen.");
+      }
+    });
   }
 }

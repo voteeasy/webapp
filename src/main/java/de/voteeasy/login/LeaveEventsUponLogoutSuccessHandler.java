@@ -43,12 +43,11 @@ public class LeaveEventsUponLogoutSuccessHandler extends SimpleUrlLogoutSuccessH
       Optional<User> user =
           userRepository.getForLogin(
               userDetails.getUsername(), userDetails.getTenant().getTenantName());
-      user.ifPresent(
-          u ->
-              log.info(
-                  "User {} has been logged out {}.",
-                  u.getId(),
-                  participationService.leave(u).getStatus().name()));
+      user.ifPresent(u ->
+          log.info(
+              "User {} has been logged out {}.",
+              u.getId(),
+              participationService.leave(u).getStatus().name()));
     } else {
       log.info(
           "Unable to perform proper logout due to wrong class of UserCredentials, this is okay during test runs.");

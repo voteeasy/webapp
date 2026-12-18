@@ -21,10 +21,9 @@ class GatheringValidationTest extends AbstractIT {
 
   @Test
   void whenNameIsTooLong_thenExceptionIsThrown() {
-    assertThatThrownBy(
-            () ->
-                gatheringService.saveWithTenantAndUser(
-                    new Gathering(StringUtils.repeat("a", 300), new Tenant())))
+    assertThatThrownBy(() ->
+            gatheringService.saveWithTenantAndUser(
+                new Gathering(StringUtils.repeat("a", 300), new Tenant())))
         .isInstanceOf(ConstraintViolationException.class);
   }
 }

@@ -136,16 +136,14 @@ class VotingSecurityRegressionITests extends AbstractIT {
             .andExpect(authenticated().withUsername(user.getUserName()))
             .andExpect(
                 authenticated()
-                    .withAuthentication(
-                        authentication -> {
-                          ApplicationUser principal =
-                              (ApplicationUser) authentication.getPrincipal();
-                          assertThat(principal.getTenant().getTenantId()).isEqualTo(owner.getId());
-                          assertThat(
-                                  principal.getAuthorities().stream()
-                                      .anyMatch(role -> role.getAuthority().equals("ROLE_ADMIN")))
-                              .isEqualTo(admin);
-                        }))
+                    .withAuthentication(authentication -> {
+                      ApplicationUser principal = (ApplicationUser) authentication.getPrincipal();
+                      assertThat(principal.getTenant().getTenantId()).isEqualTo(owner.getId());
+                      assertThat(
+                              principal.getAuthorities().stream()
+                                  .anyMatch(role -> role.getAuthority().equals("ROLE_ADMIN")))
+                          .isEqualTo(admin);
+                    }))
             .andReturn();
     MockHttpSession session = (MockHttpSession) restored.getRequest().getSession(false);
     MvcResult loggedOut =
@@ -321,11 +319,10 @@ class VotingSecurityRegressionITests extends AbstractIT {
     entityManager.clear();
     assertThat(votes.findByProposal(proposals.findById(proposal.getId()).orElseThrow()))
         .singleElement()
-        .satisfies(
-            vote -> {
-              assertThat(vote.getVoter().getId()).isEqualTo(voter.getId());
-              assertThat(vote.getChosenOptions()).extracting(Option::getName).containsExactly("Ja");
-            });
+        .satisfies(vote -> {
+          assertThat(vote.getVoter().getId()).isEqualTo(voter.getId());
+          assertThat(vote.getChosenOptions()).extracting(Option::getName).containsExactly("Ja");
+        });
   }
 
   @Test
@@ -570,9 +567,8 @@ class VotingSecurityRegressionITests extends AbstractIT {
       assertThat(after.get("participations"))
           .hasSize(operation.equals("proposal") ? 2 : operation.equals("meeting") ? 1 : 0);
       if (operation.equals("organisation")) {
-        after.forEach(
-            (table, rows) ->
-                assertThat(rows).as("removed organisation rows in %s", table).isEmpty());
+        after.forEach((table, rows) ->
+            assertThat(rows).as("removed organisation rows in %s", table).isEmpty());
       } else {
         for (String table : List.of("users", "roles", "tokens", "settings", "tenant")) {
           assertThat(after.get(table))
@@ -725,11 +721,10 @@ class VotingSecurityRegressionITests extends AbstractIT {
                 PasswordEncoderFactories.createDelegatingPasswordEncoder().encode(PASSWORD))
             .roles(
                 Arrays.stream(roleNames)
-                    .map(
-                        name ->
-                            roles
-                                .findByName("ROLE_" + name)
-                                .orElseGet(() -> roles.save(new Role("ROLE_" + name))))
+                    .map(name ->
+                        roles
+                            .findByName("ROLE_" + name)
+                            .orElseGet(() -> roles.save(new Role("ROLE_" + name))))
                     .toList())
             .build());
   }
