@@ -77,7 +77,7 @@ var Packages = {
     "text": "invitation",
     "package": "de.voteeasy.invitation",
     "url": "de/voteeasy/invitation/pkg-summary.html",
-            "coverage": "99.1%",
+            "coverage": "98.9%",
         "icon": "aui-icon aui-icon-small aui-iconfont-devtools-folder-closed",
             "li_attr": {"data-is-link": "true"},
         "a_attr": {"href": "de/voteeasy/invitation/pkg-summary.html"},
