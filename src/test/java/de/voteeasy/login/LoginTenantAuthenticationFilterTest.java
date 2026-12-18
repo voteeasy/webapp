@@ -68,13 +68,15 @@ class LoginTenantAuthenticationFilterTest {
 
   @Test
   void separatorInEitherInputIsRejected() {
-    assertThatThrownBy(() ->
-            LoginTenantAuthenticationFilter.toUserNameWithTenant(
-                "user" + USER_TENANT_SEPARATOR, "tenant"))
+    assertThatThrownBy(
+            () ->
+                LoginTenantAuthenticationFilter.toUserNameWithTenant(
+                    "user" + USER_TENANT_SEPARATOR, "tenant"))
         .isInstanceOf(BadCredentialsException.class);
-    assertThatThrownBy(() ->
-            LoginTenantAuthenticationFilter.toUserNameWithTenant(
-                "user", USER_TENANT_SEPARATOR + "tenant"))
+    assertThatThrownBy(
+            () ->
+                LoginTenantAuthenticationFilter.toUserNameWithTenant(
+                    "user", USER_TENANT_SEPARATOR + "tenant"))
         .isInstanceOf(BadCredentialsException.class);
   }
 

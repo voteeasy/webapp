@@ -75,12 +75,13 @@ class RegisterByUserTokenLoggingTest {
         .isEqualTo(FORBIDDEN);
     assertThat(appender.list)
         .singleElement()
-        .satisfies(event -> {
-          assertThat(event.getArgumentArray()).containsExactly(expected);
-          assertThat(event.getFormattedMessage())
-              .contains("Token '" + expected + "' cannot be redeemed")
-              .doesNotContain(token, "\n", "\r", "\u2028", "\u2029");
-        });
+        .satisfies(
+            event -> {
+              assertThat(event.getArgumentArray()).containsExactly(expected);
+              assertThat(event.getFormattedMessage())
+                  .contains("Token '" + expected + "' cannot be redeemed")
+                  .doesNotContain(token, "\n", "\r", "\u2028", "\u2029");
+            });
     // Masking must affect logging only, not the value used for the database lookup.
     verify(tokens).findByTokenIgnoreCaseAndOrganisationEnabledIsTrue(token.trim());
     verifyNoInteractions(registration);
@@ -103,10 +104,11 @@ class RegisterByUserTokenLoggingTest {
         .isEqualTo(FORBIDDEN);
     assertThat(appender.list)
         .singleElement()
-        .satisfies(event -> {
-          assertThat(event.getArgumentArray()).containsExactly("ABC...345");
-          assertThat(event.getFormattedMessage()).doesNotContain(token);
-        });
+        .satisfies(
+            event -> {
+              assertThat(event.getArgumentArray()).containsExactly("ABC...345");
+              assertThat(event.getFormattedMessage()).doesNotContain(token);
+            });
     verifyNoInteractions(registration);
   }
 
@@ -118,8 +120,9 @@ class RegisterByUserTokenLoggingTest {
         .isEqualTo(FORBIDDEN);
     assertThat(appender.list)
         .singleElement()
-        .satisfies(event ->
-            assertThat(event.getFormattedMessage()).isEqualTo("Unable to redeem empty token."));
+        .satisfies(
+            event ->
+                assertThat(event.getFormattedMessage()).isEqualTo("Unable to redeem empty token."));
     verifyNoInteractions(tokens, registration);
   }
 }

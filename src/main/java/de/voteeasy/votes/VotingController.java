@@ -159,8 +159,9 @@ public class VotingController {
 
     Optional<VoteProposal> proposal = voteService.getVoteProposalByIdWithTenantCheck(proposalId);
     return proposal
-        .map(voteProposal ->
-            new RedirectView("/votings/proposals/" + proposal.get().getGathering().getId()))
+        .map(
+            voteProposal ->
+                new RedirectView("/votings/proposals/" + proposal.get().getGathering().getId()))
         .orElse(new RedirectView("/gatherings/"));
   }
 
@@ -173,8 +174,9 @@ public class VotingController {
 
     Optional<VoteProposal> proposal = voteService.getVoteProposalByIdWithTenantCheck(proposalId);
     return proposal
-        .map(voteProposal ->
-            new RedirectView("/votings/proposals/" + voteProposal.getGathering().getId()))
+        .map(
+            voteProposal ->
+                new RedirectView("/votings/proposals/" + voteProposal.getGathering().getId()))
         .orElse(new RedirectView("/gatherings/"));
   }
 
@@ -275,8 +277,9 @@ public class VotingController {
     Optional<VoteProposal> proposal =
         voteService.getVoteProposalByIdWithTenantCheck(vote.getVoteProposalId());
     return proposal
-        .map(voteProposalVotedFor ->
-            "redirect:/votings/proposals/" + proposal.get().getGathering().getId())
+        .map(
+            voteProposalVotedFor ->
+                "redirect:/votings/proposals/" + proposal.get().getGathering().getId())
         .orElse("redirect:/gatherings/");
   }
 }
