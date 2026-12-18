@@ -18,24 +18,27 @@ public class VoteAggregatorService {
     }
 
     Map<String, AtomicLong> voteCardinalities = new HashMap<>();
-    votes.forEach(v -> {
+    votes.forEach(
+        v -> {
 
-      // add existing keys
-      v.getChosenOptions()
-          .forEach(o -> {
-            String option = o.getName();
+          // add existing keys
+          v.getChosenOptions()
+              .forEach(
+                  o -> {
+                    String option = o.getName();
 
-            if (voteCardinalities.containsKey(option)) {
-              voteCardinalities.put(
-                  option, new AtomicLong(voteCardinalities.get(option).incrementAndGet()));
-            } else {
-              voteCardinalities.put(option, new AtomicLong(1));
-            }
-          });
+                    if (voteCardinalities.containsKey(option)) {
+                      voteCardinalities.put(
+                          option, new AtomicLong(voteCardinalities.get(option).incrementAndGet()));
+                    } else {
+                      voteCardinalities.put(option, new AtomicLong(1));
+                    }
+                  });
 
-      // if you want to add non-existing keys to be shown in the legend: we need to iterate through
-      // all options of the corresponding voteProposal
-    });
+          // if you want to add non-existing keys to be shown in the legend: we need to iterate
+          // through
+          // all options of the corresponding voteProposal
+        });
 
     List<Object> rowElements = new ArrayList<>(votes.size());
     for (Map.Entry<String, AtomicLong> element : voteCardinalities.entrySet()) {
