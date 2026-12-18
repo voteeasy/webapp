@@ -4,7 +4,7 @@ var clover = new Object();
 clover.pageData = {"classes":[{"el":28,"id":2915,"methods":[{"el":17,"sc":3,"sl":14},{"el":22,"sc":3,"sl":19},{"el":27,"sc":3,"sl":24}],"name":"GatheringServiceTests","sl":10}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_213":{"methods":[{"sl":24}],"name":"getWithUnknownIdDoesNotThrowException","pass":true,"statements":[{"sl":26}]},"test_257":{"methods":[{"sl":14}],"name":"ensureGatheringTableIsEmptyAfterBootup","pass":true,"statements":[{"sl":16}]},"test_538":{"methods":[{"sl":19}],"name":"deleteWithUnknownIdDoesNotThrowException","pass":true,"statements":[{"sl":21}]}}
+clover.testTargets = {"test_334":{"methods":[{"sl":24}],"name":"getWithUnknownIdDoesNotThrowException","pass":true,"statements":[{"sl":26}]},"test_341":{"methods":[{"sl":14}],"name":"ensureGatheringTableIsEmptyAfterBootup","pass":true,"statements":[{"sl":16}]},"test_570":{"methods":[{"sl":19}],"name":"deleteWithUnknownIdDoesNotThrowException","pass":true,"statements":[{"sl":21}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [257], [], [257], [], [], [538], [], [538], [], [], [213], [], [213], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [341], [], [341], [], [], [570], [], [570], [], [], [334], [], [334], [], []]
