@@ -18,13 +18,12 @@ public final class VoteProposalFormMapper {
       Set<Option> options = new TreeSet<>();
       fromForm
           .getOptions()
-          .forEach(
-              name -> {
-                String trimmed = name.trim();
-                if (!trimmed.isEmpty()) {
-                  options.add(new Option(trimmed));
-                }
-              });
+          .forEach(name -> {
+            String trimmed = name.trim();
+            if (!trimmed.isEmpty()) {
+              options.add(new Option(trimmed));
+            }
+          });
       voteProposalBuilder.options(options);
     }
 
