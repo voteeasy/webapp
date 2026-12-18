@@ -4,7 +4,7 @@ var clover = new Object();
 clover.pageData = {"classes":[{"el":19,"id":3827,"methods":[{"el":12,"sc":3,"sl":9},{"el":18,"sc":3,"sl":14}],"name":"CredentialsGeneratorTest","sl":7}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_172":{"methods":[{"sl":9}],"name":"generateSecureRandomString","pass":true,"statements":[{"sl":11}]},"test_648":{"methods":[{"sl":14}],"name":"asBcryptHashAddsPrefixCorrectly","pass":true,"statements":[{"sl":16},{"sl":17}]}}
+clover.testTargets = {"test_311":{"methods":[{"sl":9}],"name":"generateSecureRandomString","pass":true,"statements":[{"sl":11}]},"test_489":{"methods":[{"sl":14}],"name":"asBcryptHashAddsPrefixCorrectly","pass":true,"statements":[{"sl":16},{"sl":17}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [172], [], [172], [], [], [648], [], [648], [648], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [311], [], [311], [], [], [489], [], [489], [489], [], []]
