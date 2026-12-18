@@ -444,6 +444,12 @@
           </executions>
           <configuration>
             <lineEndings>UNIX</lineEndings>
+            <includes>
+              <include>src/**/*.java</include>
+            </includes>
+            <excludes>
+              <exclude>target/**</exclude>
+            </excludes>
             <java>
               <googleJavaFormat/>
               <trimTrailingWhitespace/>
