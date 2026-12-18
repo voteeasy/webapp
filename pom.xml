@@ -450,7 +450,8 @@
               </excludes>
               <endWithNewline/>
               <googleJavaFormat>
-                <version>1.17.0</version>
+                <!-- last compatible version with JDK17 is 1.28.0; https://mvnrepository.com/artifact/com.google.googlejavaformat/google-java-format -->
+                <version>1.28.0</version>
               </googleJavaFormat>
               <trimTrailingWhitespace/>
               <removeUnusedImports/>
