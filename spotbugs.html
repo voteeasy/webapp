@@ -278,7 +278,7 @@
 <td>Null passed for non-null parameter of authenticationManager(HttpSecurity) in de.voteeasy.configuration.AuthenticationConfiguration.loginTenantAuthenticationFilter(RememberMeServices)</td>
 <td>CORRECTNESS</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#NP_NULL_PARAM_DEREF_ALL_TARGETS_DANGEROUS">NP_NULL_PARAM_DEREF_ALL_TARGETS_DANGEROUS</a></td>
-<td><a href="xref/de/voteeasy/configuration/AuthenticationConfiguration.html#L141">141</a></td>
+<td><a href="xref/de/voteeasy/configuration/AuthenticationConfiguration.html#L137">137</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.gathering.Gathering"></a><section>
 <h2>de.voteeasy.gathering.Gathering</h2>
 <table class="table table-striped">
@@ -454,7 +454,7 @@
 <td>The following redirection could be used by an attacker to redirect users to a phishing website.</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#UNVALIDATED_REDIRECT">UNVALIDATED_REDIRECT</a></td>
-<td><a href="xref/de/voteeasy/login/LeaveEventsUponLogoutSuccessHandler.html#L60">60</a></td>
+<td><a href="xref/de/voteeasy/login/LeaveEventsUponLogoutSuccessHandler.html#L59">59</a></td>
 <td>Medium</td></tr></table></section><a name="de.voteeasy.login.TenantRememberMeServices"></a><section>
 <h2>de.voteeasy.login.TenantRememberMeServices</h2>
 <table class="table table-striped">
@@ -943,7 +943,7 @@
 <td><a href="xref/de/voteeasy/votes/VoteService.html#L35">35</a></td>
 <td>Medium</td></tr>
 <tr class="a">
-<td>Possible null pointer dereference in de.voteeasy.votes.VoteService.lambda$shouldVotesBeShown$1(GrantedAuthority) due to return value of called method</td>
+<td>Possible null pointer dereference in de.voteeasy.votes.VoteService.lambda$shouldVotesBeShown$0(GrantedAuthority) due to return value of called method</td>
 <td>STYLE</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE">NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE</a></td>
 <td><a href="xref/de/voteeasy/votes/VoteService.html#L296">296</a></td>
@@ -972,7 +972,7 @@
 <td>This use of org/slf4j/Logger.warn(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</td>
 <td>SECURITY</td>
 <td><a class="externalLink" href="https://spotbugs.readthedocs.io/en/latest/bugDescriptions.html#CRLF_INJECTION_LOGS">CRLF_INJECTION_LOGS</a></td>
-<td><a href="xref/de/voteeasy/votes/VotingController.html#L192">192</a></td>
+<td><a href="xref/de/voteeasy/votes/VotingController.html#L190">190</a></td>
 <td>Medium</td></tr>
 <tr class="a">
 <td>new de.voteeasy.votes.VotingController(GatheringService, VotingService, VoteService, ParticipationService) may expose internal representation by storing an externally mutable object into VotingController.gatheringService</td>

@@ -1,10 +1,10 @@
 var clover = new Object();
 
 // JSON: {classes : [{name, id, sl, el,  methods : [{sl, el}, ...]}, ...]}
-clover.pageData = {"classes":[{"el":55,"id":6393,"methods":[{"el":37,"sc":3,"sl":14},{"el":54,"sc":3,"sl":39}],"name":"VoteProposalFormMapper","sl":12}]}
+clover.pageData = {"classes":[{"el":54,"id":1985,"methods":[{"el":36,"sc":3,"sl":14},{"el":53,"sc":3,"sl":38}],"name":"VoteProposalFormMapper","sl":12}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {}
+clover.testTargets = {"test_126":{"methods":[{"sl":14}],"name":"ensureValidationWorks","pass":true,"statements":[{"sl":15},{"sl":17},{"sl":30},{"sl":31},{"sl":32},{"sl":33},{"sl":35}]},"test_215":{"methods":[{"sl":14}],"name":"toEntityPreservesPunctuationAndStillTrimsOptions","pass":true,"statements":[{"sl":15},{"sl":17},{"sl":18},{"sl":19},{"sl":22},{"sl":23},{"sl":24},{"sl":27},{"sl":30},{"sl":31},{"sl":32},{"sl":33},{"sl":35}]},"test_263":{"methods":[{"sl":14}],"name":"addProposalSuccessfulFlow","pass":true,"statements":[{"sl":15},{"sl":17},{"sl":30},{"sl":31},{"sl":32},{"sl":33},{"sl":35}]},"test_385":{"methods":[{"sl":14}],"name":"fromFormToDatabase","pass":true,"statements":[{"sl":15},{"sl":17},{"sl":18},{"sl":19},{"sl":22},{"sl":23},{"sl":24},{"sl":27},{"sl":30},{"sl":31},{"sl":32},{"sl":33},{"sl":35}]},"test_57":{"methods":[{"sl":38}],"name":"fromDatabaseToForm","pass":true,"statements":[{"sl":39},{"sl":41},{"sl":42},{"sl":47},{"sl":48},{"sl":49},{"sl":50},{"sl":52}]},"test_644":{"methods":[{"sl":14},{"sl":38}],"name":"preserveCommasAndSpecialCharactersInAgendaAndOptions","pass":true,"statements":[{"sl":15},{"sl":17},{"sl":18},{"sl":19},{"sl":22},{"sl":23},{"sl":24},{"sl":27},{"sl":30},{"sl":31},{"sl":32},{"sl":33},{"sl":35},{"sl":39},{"sl":41},{"sl":42},{"sl":47},{"sl":48},{"sl":49},{"sl":50},{"sl":52}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [644, 215, 126, 263, 385], [644, 215, 126, 263, 385], [], [644, 215, 126, 263, 385], [644, 215, 385], [644, 215, 385], [], [], [644, 215, 385], [644, 215, 385], [644, 215, 385], [], [], [644, 215, 385], [], [], [644, 215, 126, 263, 385], [644, 215, 126, 263, 385], [644, 215, 126, 263, 385], [644, 215, 126, 263, 385], [], [644, 215, 126, 263, 385], [], [], [644, 57], [644, 57], [], [644, 57], [644, 57], [], [], [], [], [644, 57], [644, 57], [644, 57], [644, 57], [], [644, 57], [], []]
