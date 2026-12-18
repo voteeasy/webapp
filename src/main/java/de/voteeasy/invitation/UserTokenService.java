@@ -208,27 +208,23 @@ public class UserTokenService {
 
   long getRedeemedTokenCount() {
     Optional<User> user = applicationUserService.currentlyLoggedInUser();
-    return user.map(
-            value ->
-                userTokenRepository.countByRedeemedAtIsNotNullAndOrganisation(
-                    value.getOrganisation()))
+    return user.map(value ->
+            userTokenRepository.countByRedeemedAtIsNotNullAndOrganisation(value.getOrganisation()))
         .orElse(0L);
   }
 
   long getOpenTokenCount() {
     Optional<User> user = applicationUserService.currentlyLoggedInUser();
-    return user.map(
-            value ->
-                userTokenRepository.countByEnabledIsTrueAndRedeemedAtIsNullAndOrganisation(
-                    value.getOrganisation()))
+    return user.map(value ->
+            userTokenRepository.countByEnabledIsTrueAndRedeemedAtIsNullAndOrganisation(
+                value.getOrganisation()))
         .orElse(0L);
   }
 
   long getDisabledTokenCount() {
     Optional<User> user = applicationUserService.currentlyLoggedInUser();
-    return user.map(
-            value ->
-                userTokenRepository.countByEnabledIsFalseAndOrganisation(value.getOrganisation()))
+    return user.map(value ->
+            userTokenRepository.countByEnabledIsFalseAndOrganisation(value.getOrganisation()))
         .orElse(0L);
   }
 }
