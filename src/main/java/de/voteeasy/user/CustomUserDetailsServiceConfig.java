@@ -34,40 +34,37 @@ public class CustomUserDetailsServiceConfig {
 
       return userRepository
           .getForLogin(usernameTenant[0], usernameTenant[1])
-          .map(
-              entity -> {
-                if (entity.getOrganisation() == null
-                    || entity.getOrganisation().getId() == null
-                    || entity.getOrganisation().getName() == null) {
-                  log.error(
-                      "LOGIN ATTEMPT: Illegal tenant configuration for username {}", username);
-                  throw new UsernameNotFoundException(
-                      "Illegal tenant configuration for " + username);
-                }
+          .map(entity -> {
+            if (entity.getOrganisation() == null
+                || entity.getOrganisation().getId() == null
+                || entity.getOrganisation().getName() == null) {
+              log.error("LOGIN ATTEMPT: Illegal tenant configuration for username {}", username);
+              throw new UsernameNotFoundException("Illegal tenant configuration for " + username);
+            }
 
-                if (entity.getRoles() == null || entity.getRoles().isEmpty()) {
-                  log.error("LOGIN ATTEMPT: Illegal role configuration for username {}", username);
-                  throw new UsernameNotFoundException(
-                      "Corrupt user setup, no roles defined for " + username);
-                }
+            if (entity.getRoles() == null || entity.getRoles().isEmpty()) {
+              log.error("LOGIN ATTEMPT: Illegal role configuration for username {}", username);
+              throw new UsernameNotFoundException(
+                  "Corrupt user setup, no roles defined for " + username);
+            }
 
-                if (!entity.getOrganisation().isEnabled()) {
-                  log.error(
-                      "LOGIN ATTEMPT: Tenant is disabled - login not accepted for tenant {} and user {}",
-                      entity.getOrganisation().getId(),
-                      entity.getId());
-                  throw new UsernameNotFoundException("Tenant is disabled");
-                }
+            if (!entity.getOrganisation().isEnabled()) {
+              log.error(
+                  "LOGIN ATTEMPT: Tenant is disabled - login not accepted for tenant {} and user {}",
+                  entity.getOrganisation().getId(),
+                  entity.getId());
+              throw new UsernameNotFoundException("Tenant is disabled");
+            }
 
-                return new ApplicationUser(
-                    UserTenant.builder()
-                        .tenantId(entity.getOrganisation().getId())
-                        .tenantName(entity.getOrganisation().getName())
-                        .build(),
-                    entity.getUserName(),
-                    entity.getPasswordHash(),
-                    getAuthorities(entity.getRoles()));
-              })
+            return new ApplicationUser(
+                UserTenant.builder()
+                    .tenantId(entity.getOrganisation().getId())
+                    .tenantName(entity.getOrganisation().getName())
+                    .build(),
+                entity.getUserName(),
+                entity.getPasswordHash(),
+                getAuthorities(entity.getRoles()));
+          })
           .orElseThrow(() -> new UsernameNotFoundException("No such user " + username));
     };
   }
