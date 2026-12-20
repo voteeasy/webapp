@@ -690,7 +690,7 @@
               <goal>install-node-and-npm</goal>
             </goals>
             <configuration>
-              <nodeVersion>v26.15.0</nodeVersion>
+              <nodeVersion>v26.15.1</nodeVersion>
             </configuration>
           </execution>
           <execution>
