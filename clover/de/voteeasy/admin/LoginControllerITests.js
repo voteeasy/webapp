@@ -4,7 +4,7 @@ var clover = new Object();
 clover.pageData = {"classes":[{"el":57,"id":2676,"methods":[{"el":27,"sc":3,"sl":24},{"el":34,"sc":3,"sl":29},{"el":46,"sc":3,"sl":36},{"el":56,"sc":3,"sl":48}],"name":"LoginControllerITests","sl":19}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_17":{"methods":[{"sl":36}],"name":"flashmessageIsTransmittedAndSetInTheModel","pass":true,"statements":[{"sl":41}]},"test_339":{"methods":[{"sl":48}],"name":"retrieveUsernameViaRepositoryWithoutMocks","pass":true,"statements":[{"sl":53}]},"test_454":{"methods":[{"sl":24}],"name":"controllerIsCorrectlyWired","pass":true,"statements":[{"sl":26}]},"test_704":{"methods":[{"sl":29}],"name":"controllerNeedsAuthentication","pass":true,"statements":[{"sl":31}]}}
+clover.testTargets = {"test_188":{"methods":[{"sl":36}],"name":"flashmessageIsTransmittedAndSetInTheModel","pass":true,"statements":[{"sl":41}]},"test_437":{"methods":[{"sl":48}],"name":"retrieveUsernameViaRepositoryWithoutMocks","pass":true,"statements":[{"sl":53}]},"test_64":{"methods":[{"sl":24}],"name":"controllerIsCorrectlyWired","pass":true,"statements":[{"sl":26}]},"test_682":{"methods":[{"sl":29}],"name":"controllerNeedsAuthentication","pass":true,"statements":[{"sl":31}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [454], [], [454], [], [], [704], [], [704], [], [], [], [], [17], [], [], [], [], [17], [], [], [], [], [], [], [339], [], [], [], [], [339], [], [], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [64], [], [64], [], [], [682], [], [682], [], [], [], [], [188], [], [], [], [], [188], [], [], [], [], [], [], [437], [], [], [], [], [437], [], [], [], []]
