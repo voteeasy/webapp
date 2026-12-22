@@ -4,7 +4,7 @@ var clover = new Object();
 clover.pageData = {"classes":[{"el":33,"id":2370,"methods":[{"el":25,"sc":3,"sl":22},{"el":32,"sc":3,"sl":27}],"name":"VoteResultController","sl":19}]}
 
 // JSON: {test_ID : {"methods": [ID1, ID2, ID3...], "name" : "testXXX() void"}, ...};
-clover.testTargets = {"test_160":{"methods":[{"sl":27}],"name":"showResultsForGathering","pass":true,"statements":[{"sl":30},{"sl":31}]},"test_436":{"methods":[{"sl":27}],"name":"resultOverviewExplainsWhyCastVotesAreHiddenUntilClosing","pass":true,"statements":[{"sl":30},{"sl":31}]},"test_452":{"methods":[{"sl":27}],"name":"resultOverviewExplainsWhyCastVotesAreHiddenUntilClosing","pass":true,"statements":[{"sl":30},{"sl":31}]}}
+clover.testTargets = {"test_279":{"methods":[{"sl":27}],"name":"resultOverviewExplainsWhyCastVotesAreHiddenUntilClosing","pass":true,"statements":[{"sl":30},{"sl":31}]},"test_651":{"methods":[{"sl":27}],"name":"showResultsForGathering","pass":true,"statements":[{"sl":30},{"sl":31}]},"test_84":{"methods":[{"sl":27}],"name":"resultOverviewExplainsWhyCastVotesAreHiddenUntilClosing","pass":true,"statements":[{"sl":30},{"sl":31}]}}
 
 // JSON: { lines : [{tests : [testid1, testid2, testid3, ...]}, ...]};
-clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [436, 160, 452], [], [], [436, 160, 452], [436, 160, 452], [], []]
+clover.srcFileLines = [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [84, 279, 651], [], [], [84, 279, 651], [84, 279, 651], [], []]
