@@ -446,6 +446,8 @@
             <lineEndings>UNIX</lineEndings>
             <java>
               <excludes>
+                <exclude>mvnw</exclude>
+                <exclude>mvnw.cmd</exclude>
                 <exclude>target/**</exclude>
               </excludes>
               <endWithNewline/>
